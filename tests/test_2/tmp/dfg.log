@@ -1,0 +1,936 @@
+id: 0 logic_time: 0 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 0] * B[0, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 0] * B[0, 0], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})->(0, 0)
+	 NetIn: (1, 0)->(0, 1)
+	NetOut:(0, 0)->(2, 0)
+id: 1 logic_time: 0 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[0, 0], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(1, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[0, 0], {i: n0_i})->(1, 1)
+	NetOut:(1, 0)->(0, 1)
+id: 2 logic_time: 1 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 1] * B[1, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 1] * B[1, 0], {i: n0_i})']
+	 NetIn: (3, 0)->(2, 1)
+	 NetIn: (0, 0)->(2, 0)
+	NetOut:(2, 0)->(4, 0)
+	NetOut:(2, 0)->(4, 0)
+id: 3 logic_time: 1 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[1, 0], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(3, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[1, 0], {i: n0_i})->(3, 1)
+	NetOut:(3, 0)->(2, 1)
+id: 4 logic_time: 2 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 2] * B[2, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 2] * B[2, 0], {i: n0_i})']
+	 NetIn: (5, 0)->(4, 1)
+	 NetIn: (2, 0)->(4, 0)
+	NetOut:(4, 0)->(6, 0)
+	NetOut:(4, 0)->(6, 0)
+	NetOut:(4, 0)->(6, 0)
+id: 5 logic_time: 2 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[2, 0], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(5, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[2, 0], {i: n0_i})->(5, 1)
+	NetOut:(5, 0)->(4, 1)
+id: 6 logic_time: 3 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 3] * B[3, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 3] * B[3, 0], {i: n0_i})']
+	 NetIn: (7, 0)->(6, 1)
+	 NetIn: (4, 0)->(6, 0)
+	NetOut:(6, 0)->(8, 0)
+	NetOut:(6, 0)->(8, 0)
+	NetOut:(6, 0)->(8, 0)
+	NetOut:(6, 0)->(8, 0)
+id: 7 logic_time: 3 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[3, 0], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(7, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[3, 0], {i: n0_i})->(7, 1)
+	NetOut:(7, 0)->(6, 1)
+id: 8 logic_time: 4 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 4] * B[4, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 4] * B[4, 0], {i: n0_i})']
+	 NetIn: (9, 0)->(8, 1)
+	 NetIn: (6, 0)->(8, 0)
+	NetOut:(8, 0)->(10, 0)
+	NetOut:(8, 0)->(10, 0)
+	NetOut:(8, 0)->(10, 0)
+	NetOut:(8, 0)->(10, 0)
+	NetOut:(8, 0)->(10, 0)
+id: 9 logic_time: 4 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[4, 0], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(9, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[4, 0], {i: n0_i})->(9, 1)
+	NetOut:(9, 0)->(8, 1)
+id: 10 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 5] * B[5, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 5] * B[5, 0], {i: n0_i})']
+	 NetIn: (11, 0)->(10, 1)
+	 NetIn: (8, 0)->(10, 0)
+	NetOut:(10, 0)->(12, 0)
+	NetOut:(10, 0)->(12, 0)
+	NetOut:(10, 0)->(12, 0)
+	NetOut:(10, 0)->(12, 0)
+	NetOut:(10, 0)->(12, 0)
+	NetOut:(10, 0)->(12, 0)
+id: 11 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[5, 0], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(11, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[5, 0], {i: n0_i})->(11, 1)
+	NetOut:(11, 0)->(10, 1)
+id: 12 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 6] * B[6, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 6] * B[6, 0], {i: n0_i})']
+	 NetIn: (13, 0)->(12, 1)
+	 NetIn: (10, 0)->(12, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+	NetOut:(12, 0)->(14, 0)
+id: 13 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[6, 0], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(13, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[6, 0], {i: n0_i})->(13, 1)
+	NetOut:(13, 0)->(12, 1)
+id: 14 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0], {i: n0_i})', A[i, 7] * B[7, 0]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 7] * B[7, 0], {i: n0_i})']
+	 NetIn: (15, 0)->(14, 1)
+	 NetIn: (12, 0)->(14, 0)
+	NetOut:(14, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 0 - C_axis_1 == 0, C[i, 0] + A[i, 7] * B[7, 0], {i: n0_i})
+id: 15 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[7, 0], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 0]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(15, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 0 - B_axis_1 == 0, B[7, 0], {i: n0_i})->(15, 1)
+	NetOut:(15, 0)->(14, 1)
+id: 16 logic_time: 1 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 0] * B[0, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 0] * B[0, 1], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})->(16, 0)
+	 NetIn: (17, 0)->(16, 1)
+	NetOut:(16, 0)->(18, 0)
+id: 17 logic_time: 1 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[0, 1], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(17, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[0, 1], {i: n0_i})->(17, 1)
+	NetOut:(17, 0)->(16, 1)
+id: 18 logic_time: 2 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 1] * B[1, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 1] * B[1, 1], {i: n0_i})']
+	 NetIn: (19, 0)->(18, 1)
+	 NetIn: (16, 0)->(18, 0)
+	NetOut:(18, 0)->(20, 0)
+	NetOut:(18, 0)->(20, 0)
+id: 19 logic_time: 2 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[1, 1], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(19, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[1, 1], {i: n0_i})->(19, 1)
+	NetOut:(19, 0)->(18, 1)
+id: 20 logic_time: 3 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 2] * B[2, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 2] * B[2, 1], {i: n0_i})']
+	 NetIn: (21, 0)->(20, 1)
+	 NetIn: (18, 0)->(20, 0)
+	NetOut:(20, 0)->(22, 0)
+	NetOut:(20, 0)->(22, 0)
+	NetOut:(20, 0)->(22, 0)
+id: 21 logic_time: 3 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[2, 1], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(21, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[2, 1], {i: n0_i})->(21, 1)
+	NetOut:(21, 0)->(20, 1)
+id: 22 logic_time: 4 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 3] * B[3, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 3] * B[3, 1], {i: n0_i})']
+	 NetIn: (23, 0)->(22, 1)
+	 NetIn: (20, 0)->(22, 0)
+	NetOut:(22, 0)->(24, 0)
+	NetOut:(22, 0)->(24, 0)
+	NetOut:(22, 0)->(24, 0)
+	NetOut:(22, 0)->(24, 0)
+id: 23 logic_time: 4 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[3, 1], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(23, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[3, 1], {i: n0_i})->(23, 1)
+	NetOut:(23, 0)->(22, 1)
+id: 24 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 4] * B[4, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 4] * B[4, 1], {i: n0_i})']
+	 NetIn: (25, 0)->(24, 1)
+	 NetIn: (22, 0)->(24, 0)
+	NetOut:(24, 0)->(26, 0)
+	NetOut:(24, 0)->(26, 0)
+	NetOut:(24, 0)->(26, 0)
+	NetOut:(24, 0)->(26, 0)
+	NetOut:(24, 0)->(26, 0)
+id: 25 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[4, 1], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(25, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[4, 1], {i: n0_i})->(25, 1)
+	NetOut:(25, 0)->(24, 1)
+id: 26 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 5] * B[5, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 5] * B[5, 1], {i: n0_i})']
+	 NetIn: (27, 0)->(26, 1)
+	 NetIn: (24, 0)->(26, 0)
+	NetOut:(26, 0)->(28, 0)
+	NetOut:(26, 0)->(28, 0)
+	NetOut:(26, 0)->(28, 0)
+	NetOut:(26, 0)->(28, 0)
+	NetOut:(26, 0)->(28, 0)
+	NetOut:(26, 0)->(28, 0)
+id: 27 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[5, 1], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(27, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[5, 1], {i: n0_i})->(27, 1)
+	NetOut:(27, 0)->(26, 1)
+id: 28 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 6] * B[6, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 6] * B[6, 1], {i: n0_i})']
+	 NetIn: (29, 0)->(28, 1)
+	 NetIn: (26, 0)->(28, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+	NetOut:(28, 0)->(30, 0)
+id: 29 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[6, 1], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(29, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[6, 1], {i: n0_i})->(29, 1)
+	NetOut:(29, 0)->(28, 1)
+id: 30 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1], {i: n0_i})', A[i, 7] * B[7, 1]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 7] * B[7, 1], {i: n0_i})']
+	 NetIn: (31, 0)->(30, 1)
+	 NetIn: (28, 0)->(30, 0)
+	NetOut:(30, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 1 - C_axis_1 == 0, C[i, 1] + A[i, 7] * B[7, 1], {i: n0_i})
+id: 31 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[7, 1], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 1]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(31, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 1 - B_axis_1 == 0, B[7, 1], {i: n0_i})->(31, 1)
+	NetOut:(31, 0)->(30, 1)
+id: 32 logic_time: 2 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 0] * B[0, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 0] * B[0, 2], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})->(32, 0)
+	 NetIn: (33, 0)->(32, 1)
+	NetOut:(32, 0)->(34, 0)
+id: 33 logic_time: 2 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[0, 2], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(33, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[0, 2], {i: n0_i})->(33, 1)
+	NetOut:(33, 0)->(32, 1)
+id: 34 logic_time: 3 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 1] * B[1, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 1] * B[1, 2], {i: n0_i})']
+	 NetIn: (35, 0)->(34, 1)
+	 NetIn: (32, 0)->(34, 0)
+	NetOut:(34, 0)->(36, 0)
+	NetOut:(34, 0)->(36, 0)
+id: 35 logic_time: 3 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[1, 2], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(35, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[1, 2], {i: n0_i})->(35, 1)
+	NetOut:(35, 0)->(34, 1)
+id: 36 logic_time: 4 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 2] * B[2, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 2] * B[2, 2], {i: n0_i})']
+	 NetIn: (37, 0)->(36, 1)
+	 NetIn: (34, 0)->(36, 0)
+	NetOut:(36, 0)->(38, 0)
+	NetOut:(36, 0)->(38, 0)
+	NetOut:(36, 0)->(38, 0)
+id: 37 logic_time: 4 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[2, 2], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(37, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[2, 2], {i: n0_i})->(37, 1)
+	NetOut:(37, 0)->(36, 1)
+id: 38 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 3] * B[3, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 3] * B[3, 2], {i: n0_i})']
+	 NetIn: (39, 0)->(38, 1)
+	 NetIn: (36, 0)->(38, 0)
+	NetOut:(38, 0)->(40, 0)
+	NetOut:(38, 0)->(40, 0)
+	NetOut:(38, 0)->(40, 0)
+	NetOut:(38, 0)->(40, 0)
+id: 39 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[3, 2], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(39, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[3, 2], {i: n0_i})->(39, 1)
+	NetOut:(39, 0)->(38, 1)
+id: 40 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 4] * B[4, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 4] * B[4, 2], {i: n0_i})']
+	 NetIn: (41, 0)->(40, 1)
+	 NetIn: (38, 0)->(40, 0)
+	NetOut:(40, 0)->(42, 0)
+	NetOut:(40, 0)->(42, 0)
+	NetOut:(40, 0)->(42, 0)
+	NetOut:(40, 0)->(42, 0)
+	NetOut:(40, 0)->(42, 0)
+id: 41 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[4, 2], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(41, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[4, 2], {i: n0_i})->(41, 1)
+	NetOut:(41, 0)->(40, 1)
+id: 42 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 5] * B[5, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 5] * B[5, 2], {i: n0_i})']
+	 NetIn: (43, 0)->(42, 1)
+	 NetIn: (40, 0)->(42, 0)
+	NetOut:(42, 0)->(44, 0)
+	NetOut:(42, 0)->(44, 0)
+	NetOut:(42, 0)->(44, 0)
+	NetOut:(42, 0)->(44, 0)
+	NetOut:(42, 0)->(44, 0)
+	NetOut:(42, 0)->(44, 0)
+id: 43 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[5, 2], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(43, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[5, 2], {i: n0_i})->(43, 1)
+	NetOut:(43, 0)->(42, 1)
+id: 44 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 6] * B[6, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 6] * B[6, 2], {i: n0_i})']
+	 NetIn: (45, 0)->(44, 1)
+	 NetIn: (42, 0)->(44, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+	NetOut:(44, 0)->(46, 0)
+id: 45 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[6, 2], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(45, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[6, 2], {i: n0_i})->(45, 1)
+	NetOut:(45, 0)->(44, 1)
+id: 46 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2], {i: n0_i})', A[i, 7] * B[7, 2]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 7] * B[7, 2], {i: n0_i})']
+	 NetIn: (47, 0)->(46, 1)
+	 NetIn: (44, 0)->(46, 0)
+	NetOut:(46, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 2 - C_axis_1 == 0, C[i, 2] + A[i, 7] * B[7, 2], {i: n0_i})
+id: 47 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[7, 2], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 2]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(47, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 2 - B_axis_1 == 0, B[7, 2], {i: n0_i})->(47, 1)
+	NetOut:(47, 0)->(46, 1)
+id: 48 logic_time: 3 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 0] * B[0, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 0] * B[0, 3], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})->(48, 0)
+	 NetIn: (49, 0)->(48, 1)
+	NetOut:(48, 0)->(50, 0)
+id: 49 logic_time: 3 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[0, 3], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(49, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[0, 3], {i: n0_i})->(49, 1)
+	NetOut:(49, 0)->(48, 1)
+id: 50 logic_time: 4 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 1] * B[1, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 1] * B[1, 3], {i: n0_i})']
+	 NetIn: (51, 0)->(50, 1)
+	 NetIn: (48, 0)->(50, 0)
+	NetOut:(50, 0)->(52, 0)
+	NetOut:(50, 0)->(52, 0)
+id: 51 logic_time: 4 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[1, 3], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(51, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[1, 3], {i: n0_i})->(51, 1)
+	NetOut:(51, 0)->(50, 1)
+id: 52 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 2] * B[2, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 2] * B[2, 3], {i: n0_i})']
+	 NetIn: (53, 0)->(52, 1)
+	 NetIn: (50, 0)->(52, 0)
+	NetOut:(52, 0)->(54, 0)
+	NetOut:(52, 0)->(54, 0)
+	NetOut:(52, 0)->(54, 0)
+id: 53 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[2, 3], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(53, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[2, 3], {i: n0_i})->(53, 1)
+	NetOut:(53, 0)->(52, 1)
+id: 54 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 3] * B[3, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 3] * B[3, 3], {i: n0_i})']
+	 NetIn: (55, 0)->(54, 1)
+	 NetIn: (52, 0)->(54, 0)
+	NetOut:(54, 0)->(56, 0)
+	NetOut:(54, 0)->(56, 0)
+	NetOut:(54, 0)->(56, 0)
+	NetOut:(54, 0)->(56, 0)
+id: 55 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[3, 3], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(55, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[3, 3], {i: n0_i})->(55, 1)
+	NetOut:(55, 0)->(54, 1)
+id: 56 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 4] * B[4, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 4] * B[4, 3], {i: n0_i})']
+	 NetIn: (57, 0)->(56, 1)
+	 NetIn: (54, 0)->(56, 0)
+	NetOut:(56, 0)->(58, 0)
+	NetOut:(56, 0)->(58, 0)
+	NetOut:(56, 0)->(58, 0)
+	NetOut:(56, 0)->(58, 0)
+	NetOut:(56, 0)->(58, 0)
+id: 57 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[4, 3], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(57, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[4, 3], {i: n0_i})->(57, 1)
+	NetOut:(57, 0)->(56, 1)
+id: 58 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 5] * B[5, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 5] * B[5, 3], {i: n0_i})']
+	 NetIn: (59, 0)->(58, 1)
+	 NetIn: (56, 0)->(58, 0)
+	NetOut:(58, 0)->(60, 0)
+	NetOut:(58, 0)->(60, 0)
+	NetOut:(58, 0)->(60, 0)
+	NetOut:(58, 0)->(60, 0)
+	NetOut:(58, 0)->(60, 0)
+	NetOut:(58, 0)->(60, 0)
+id: 59 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[5, 3], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(59, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[5, 3], {i: n0_i})->(59, 1)
+	NetOut:(59, 0)->(58, 1)
+id: 60 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 6] * B[6, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 6] * B[6, 3], {i: n0_i})']
+	 NetIn: (61, 0)->(60, 1)
+	 NetIn: (58, 0)->(60, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+	NetOut:(60, 0)->(62, 0)
+id: 61 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[6, 3], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(61, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[6, 3], {i: n0_i})->(61, 1)
+	NetOut:(61, 0)->(60, 1)
+id: 62 logic_time: 10 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3], {i: n0_i})', A[i, 7] * B[7, 3]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 7] * B[7, 3], {i: n0_i})']
+	 NetIn: (63, 0)->(62, 1)
+	 NetIn: (60, 0)->(62, 0)
+	NetOut:(62, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 3 - C_axis_1 == 0, C[i, 3] + A[i, 7] * B[7, 3], {i: n0_i})
+id: 63 logic_time: 10 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[7, 3], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 3]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(63, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 3 - B_axis_1 == 0, B[7, 3], {i: n0_i})->(63, 1)
+	NetOut:(63, 0)->(62, 1)
+id: 64 logic_time: 4 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 0] * B[0, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 0] * B[0, 4], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})->(64, 0)
+	 NetIn: (65, 0)->(64, 1)
+	NetOut:(64, 0)->(66, 0)
+id: 65 logic_time: 4 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[0, 4], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(65, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[0, 4], {i: n0_i})->(65, 1)
+	NetOut:(65, 0)->(64, 1)
+id: 66 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 1] * B[1, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 1] * B[1, 4], {i: n0_i})']
+	 NetIn: (67, 0)->(66, 1)
+	 NetIn: (64, 0)->(66, 0)
+	NetOut:(66, 0)->(68, 0)
+	NetOut:(66, 0)->(68, 0)
+id: 67 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[1, 4], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(67, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[1, 4], {i: n0_i})->(67, 1)
+	NetOut:(67, 0)->(66, 1)
+id: 68 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 2] * B[2, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 2] * B[2, 4], {i: n0_i})']
+	 NetIn: (69, 0)->(68, 1)
+	 NetIn: (66, 0)->(68, 0)
+	NetOut:(68, 0)->(70, 0)
+	NetOut:(68, 0)->(70, 0)
+	NetOut:(68, 0)->(70, 0)
+id: 69 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[2, 4], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(69, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[2, 4], {i: n0_i})->(69, 1)
+	NetOut:(69, 0)->(68, 1)
+id: 70 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 3] * B[3, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 3] * B[3, 4], {i: n0_i})']
+	 NetIn: (71, 0)->(70, 1)
+	 NetIn: (68, 0)->(70, 0)
+	NetOut:(70, 0)->(72, 0)
+	NetOut:(70, 0)->(72, 0)
+	NetOut:(70, 0)->(72, 0)
+	NetOut:(70, 0)->(72, 0)
+id: 71 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[3, 4], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(71, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[3, 4], {i: n0_i})->(71, 1)
+	NetOut:(71, 0)->(70, 1)
+id: 72 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 4] * B[4, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 4] * B[4, 4], {i: n0_i})']
+	 NetIn: (73, 0)->(72, 1)
+	 NetIn: (70, 0)->(72, 0)
+	NetOut:(72, 0)->(74, 0)
+	NetOut:(72, 0)->(74, 0)
+	NetOut:(72, 0)->(74, 0)
+	NetOut:(72, 0)->(74, 0)
+	NetOut:(72, 0)->(74, 0)
+id: 73 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[4, 4], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(73, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[4, 4], {i: n0_i})->(73, 1)
+	NetOut:(73, 0)->(72, 1)
+id: 74 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 5] * B[5, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 5] * B[5, 4], {i: n0_i})']
+	 NetIn: (75, 0)->(74, 1)
+	 NetIn: (72, 0)->(74, 0)
+	NetOut:(74, 0)->(76, 0)
+	NetOut:(74, 0)->(76, 0)
+	NetOut:(74, 0)->(76, 0)
+	NetOut:(74, 0)->(76, 0)
+	NetOut:(74, 0)->(76, 0)
+	NetOut:(74, 0)->(76, 0)
+id: 75 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[5, 4], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(75, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[5, 4], {i: n0_i})->(75, 1)
+	NetOut:(75, 0)->(74, 1)
+id: 76 logic_time: 10 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 6] * B[6, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 6] * B[6, 4], {i: n0_i})']
+	 NetIn: (77, 0)->(76, 1)
+	 NetIn: (74, 0)->(76, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+	NetOut:(76, 0)->(78, 0)
+id: 77 logic_time: 10 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[6, 4], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(77, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[6, 4], {i: n0_i})->(77, 1)
+	NetOut:(77, 0)->(76, 1)
+id: 78 logic_time: 11 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4], {i: n0_i})', A[i, 7] * B[7, 4]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 7] * B[7, 4], {i: n0_i})']
+	 NetIn: (79, 0)->(78, 1)
+	 NetIn: (76, 0)->(78, 0)
+	NetOut:(78, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 4 - C_axis_1 == 0, C[i, 4] + A[i, 7] * B[7, 4], {i: n0_i})
+id: 79 logic_time: 11 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[7, 4], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 4]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(79, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 4 - B_axis_1 == 0, B[7, 4], {i: n0_i})->(79, 1)
+	NetOut:(79, 0)->(78, 1)
+id: 80 logic_time: 5 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 0] * B[0, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 0] * B[0, 5], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})->(80, 0)
+	 NetIn: (81, 0)->(80, 1)
+	NetOut:(80, 0)->(82, 0)
+id: 81 logic_time: 5 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[0, 5], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(81, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[0, 5], {i: n0_i})->(81, 1)
+	NetOut:(81, 0)->(80, 1)
+id: 82 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 1] * B[1, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 1] * B[1, 5], {i: n0_i})']
+	 NetIn: (83, 0)->(82, 1)
+	 NetIn: (80, 0)->(82, 0)
+	NetOut:(82, 0)->(84, 0)
+	NetOut:(82, 0)->(84, 0)
+id: 83 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[1, 5], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(83, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[1, 5], {i: n0_i})->(83, 1)
+	NetOut:(83, 0)->(82, 1)
+id: 84 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 2] * B[2, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 2] * B[2, 5], {i: n0_i})']
+	 NetIn: (85, 0)->(84, 1)
+	 NetIn: (82, 0)->(84, 0)
+	NetOut:(84, 0)->(86, 0)
+	NetOut:(84, 0)->(86, 0)
+	NetOut:(84, 0)->(86, 0)
+id: 85 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[2, 5], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(85, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[2, 5], {i: n0_i})->(85, 1)
+	NetOut:(85, 0)->(84, 1)
+id: 86 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 3] * B[3, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 3] * B[3, 5], {i: n0_i})']
+	 NetIn: (87, 0)->(86, 1)
+	 NetIn: (84, 0)->(86, 0)
+	NetOut:(86, 0)->(88, 0)
+	NetOut:(86, 0)->(88, 0)
+	NetOut:(86, 0)->(88, 0)
+	NetOut:(86, 0)->(88, 0)
+id: 87 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[3, 5], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(87, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[3, 5], {i: n0_i})->(87, 1)
+	NetOut:(87, 0)->(86, 1)
+id: 88 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 4] * B[4, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 4] * B[4, 5], {i: n0_i})']
+	 NetIn: (89, 0)->(88, 1)
+	 NetIn: (86, 0)->(88, 0)
+	NetOut:(88, 0)->(90, 0)
+	NetOut:(88, 0)->(90, 0)
+	NetOut:(88, 0)->(90, 0)
+	NetOut:(88, 0)->(90, 0)
+	NetOut:(88, 0)->(90, 0)
+id: 89 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[4, 5], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(89, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[4, 5], {i: n0_i})->(89, 1)
+	NetOut:(89, 0)->(88, 1)
+id: 90 logic_time: 10 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 5] * B[5, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 5] * B[5, 5], {i: n0_i})']
+	 NetIn: (91, 0)->(90, 1)
+	 NetIn: (88, 0)->(90, 0)
+	NetOut:(90, 0)->(92, 0)
+	NetOut:(90, 0)->(92, 0)
+	NetOut:(90, 0)->(92, 0)
+	NetOut:(90, 0)->(92, 0)
+	NetOut:(90, 0)->(92, 0)
+	NetOut:(90, 0)->(92, 0)
+id: 91 logic_time: 10 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[5, 5], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(91, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[5, 5], {i: n0_i})->(91, 1)
+	NetOut:(91, 0)->(90, 1)
+id: 92 logic_time: 11 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 6] * B[6, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 6] * B[6, 5], {i: n0_i})']
+	 NetIn: (93, 0)->(92, 1)
+	 NetIn: (90, 0)->(92, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+	NetOut:(92, 0)->(94, 0)
+id: 93 logic_time: 11 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[6, 5], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(93, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[6, 5], {i: n0_i})->(93, 1)
+	NetOut:(93, 0)->(92, 1)
+id: 94 logic_time: 12 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5], {i: n0_i})', A[i, 7] * B[7, 5]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 7] * B[7, 5], {i: n0_i})']
+	 NetIn: (95, 0)->(94, 1)
+	 NetIn: (92, 0)->(94, 0)
+	NetOut:(94, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 5 - C_axis_1 == 0, C[i, 5] + A[i, 7] * B[7, 5], {i: n0_i})
+id: 95 logic_time: 12 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[7, 5], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 5]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(95, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 5 - B_axis_1 == 0, B[7, 5], {i: n0_i})->(95, 1)
+	NetOut:(95, 0)->(94, 1)
+id: 96 logic_time: 6 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 0] * B[0, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 0] * B[0, 6], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})->(96, 0)
+	 NetIn: (97, 0)->(96, 1)
+	NetOut:(96, 0)->(98, 0)
+id: 97 logic_time: 6 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[0, 6], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(97, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[0, 6], {i: n0_i})->(97, 1)
+	NetOut:(97, 0)->(96, 1)
+id: 98 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 1] * B[1, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 1] * B[1, 6], {i: n0_i})']
+	 NetIn: (99, 0)->(98, 1)
+	 NetIn: (96, 0)->(98, 0)
+	NetOut:(98, 0)->(100, 0)
+	NetOut:(98, 0)->(100, 0)
+id: 99 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[1, 6], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(99, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[1, 6], {i: n0_i})->(99, 1)
+	NetOut:(99, 0)->(98, 1)
+id: 100 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 2] * B[2, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 2] * B[2, 6], {i: n0_i})']
+	 NetIn: (101, 0)->(100, 1)
+	 NetIn: (98, 0)->(100, 0)
+	NetOut:(100, 0)->(102, 0)
+	NetOut:(100, 0)->(102, 0)
+	NetOut:(100, 0)->(102, 0)
+id: 101 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[2, 6], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(101, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[2, 6], {i: n0_i})->(101, 1)
+	NetOut:(101, 0)->(100, 1)
+id: 102 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 3] * B[3, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 3] * B[3, 6], {i: n0_i})']
+	 NetIn: (103, 0)->(102, 1)
+	 NetIn: (100, 0)->(102, 0)
+	NetOut:(102, 0)->(104, 0)
+	NetOut:(102, 0)->(104, 0)
+	NetOut:(102, 0)->(104, 0)
+	NetOut:(102, 0)->(104, 0)
+id: 103 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[3, 6], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(103, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[3, 6], {i: n0_i})->(103, 1)
+	NetOut:(103, 0)->(102, 1)
+id: 104 logic_time: 10 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 4] * B[4, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 4] * B[4, 6], {i: n0_i})']
+	 NetIn: (105, 0)->(104, 1)
+	 NetIn: (102, 0)->(104, 0)
+	NetOut:(104, 0)->(106, 0)
+	NetOut:(104, 0)->(106, 0)
+	NetOut:(104, 0)->(106, 0)
+	NetOut:(104, 0)->(106, 0)
+	NetOut:(104, 0)->(106, 0)
+id: 105 logic_time: 10 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[4, 6], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(105, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[4, 6], {i: n0_i})->(105, 1)
+	NetOut:(105, 0)->(104, 1)
+id: 106 logic_time: 11 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 5] * B[5, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 5] * B[5, 6], {i: n0_i})']
+	 NetIn: (107, 0)->(106, 1)
+	 NetIn: (104, 0)->(106, 0)
+	NetOut:(106, 0)->(108, 0)
+	NetOut:(106, 0)->(108, 0)
+	NetOut:(106, 0)->(108, 0)
+	NetOut:(106, 0)->(108, 0)
+	NetOut:(106, 0)->(108, 0)
+	NetOut:(106, 0)->(108, 0)
+id: 107 logic_time: 11 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[5, 6], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(107, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[5, 6], {i: n0_i})->(107, 1)
+	NetOut:(107, 0)->(106, 1)
+id: 108 logic_time: 12 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 6] * B[6, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 6] * B[6, 6], {i: n0_i})']
+	 NetIn: (109, 0)->(108, 1)
+	 NetIn: (106, 0)->(108, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+	NetOut:(108, 0)->(110, 0)
+id: 109 logic_time: 12 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[6, 6], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(109, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[6, 6], {i: n0_i})->(109, 1)
+	NetOut:(109, 0)->(108, 1)
+id: 110 logic_time: 13 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6], {i: n0_i})', A[i, 7] * B[7, 6]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 7] * B[7, 6], {i: n0_i})']
+	 NetIn: (111, 0)->(110, 1)
+	 NetIn: (108, 0)->(110, 0)
+	NetOut:(110, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 6 - C_axis_1 == 0, C[i, 6] + A[i, 7] * B[7, 6], {i: n0_i})
+id: 111 logic_time: 13 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[7, 6], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 6]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(111, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 6 - B_axis_1 == 0, B[7, 6], {i: n0_i})->(111, 1)
+	NetOut:(111, 0)->(110, 1)
+id: 112 logic_time: 7 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 0] * B[0, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 0] * B[0, 7], {i: n0_i})']
+	 NetIn: BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})->(112, 0)
+	 NetIn: (113, 0)->(112, 1)
+	NetOut:(112, 0)->(114, 0)
+id: 113 logic_time: 7 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})', 'BufferTouch(B, Read, 0 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[0, 7], {i: n0_i})']
+	outputs: [A[i, 0] * B[0, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 0 - A_axis_1 == 0, A[i, 0], {i: n0_i})->(113, 0)
+	 NetIn: BufferTouch(B, Read, 0 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[0, 7], {i: n0_i})->(113, 1)
+	NetOut:(113, 0)->(112, 1)
+id: 114 logic_time: 8 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 1] * B[1, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 1] * B[1, 7], {i: n0_i})']
+	 NetIn: (115, 0)->(114, 1)
+	 NetIn: (112, 0)->(114, 0)
+	NetOut:(114, 0)->(116, 0)
+	NetOut:(114, 0)->(116, 0)
+id: 115 logic_time: 8 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})', 'BufferTouch(B, Read, 1 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[1, 7], {i: n0_i})']
+	outputs: [A[i, 1] * B[1, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 1 - A_axis_1 == 0, A[i, 1], {i: n0_i})->(115, 0)
+	 NetIn: BufferTouch(B, Read, 1 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[1, 7], {i: n0_i})->(115, 1)
+	NetOut:(115, 0)->(114, 1)
+id: 116 logic_time: 9 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 2] * B[2, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 2] * B[2, 7], {i: n0_i})']
+	 NetIn: (117, 0)->(116, 1)
+	 NetIn: (114, 0)->(116, 0)
+	NetOut:(116, 0)->(118, 0)
+	NetOut:(116, 0)->(118, 0)
+	NetOut:(116, 0)->(118, 0)
+id: 117 logic_time: 9 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})', 'BufferTouch(B, Read, 2 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[2, 7], {i: n0_i})']
+	outputs: [A[i, 2] * B[2, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 2 - A_axis_1 == 0, A[i, 2], {i: n0_i})->(117, 0)
+	 NetIn: BufferTouch(B, Read, 2 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[2, 7], {i: n0_i})->(117, 1)
+	NetOut:(117, 0)->(116, 1)
+id: 118 logic_time: 10 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 3] * B[3, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 3] * B[3, 7], {i: n0_i})']
+	 NetIn: (119, 0)->(118, 1)
+	 NetIn: (116, 0)->(118, 0)
+	NetOut:(118, 0)->(120, 0)
+	NetOut:(118, 0)->(120, 0)
+	NetOut:(118, 0)->(120, 0)
+	NetOut:(118, 0)->(120, 0)
+id: 119 logic_time: 10 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})', 'BufferTouch(B, Read, 3 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[3, 7], {i: n0_i})']
+	outputs: [A[i, 3] * B[3, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 3 - A_axis_1 == 0, A[i, 3], {i: n0_i})->(119, 0)
+	 NetIn: BufferTouch(B, Read, 3 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[3, 7], {i: n0_i})->(119, 1)
+	NetOut:(119, 0)->(118, 1)
+id: 120 logic_time: 11 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 4] * B[4, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 4] * B[4, 7], {i: n0_i})']
+	 NetIn: (121, 0)->(120, 1)
+	 NetIn: (118, 0)->(120, 0)
+	NetOut:(120, 0)->(122, 0)
+	NetOut:(120, 0)->(122, 0)
+	NetOut:(120, 0)->(122, 0)
+	NetOut:(120, 0)->(122, 0)
+	NetOut:(120, 0)->(122, 0)
+id: 121 logic_time: 11 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})', 'BufferTouch(B, Read, 4 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[4, 7], {i: n0_i})']
+	outputs: [A[i, 4] * B[4, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 4 - A_axis_1 == 0, A[i, 4], {i: n0_i})->(121, 0)
+	 NetIn: BufferTouch(B, Read, 4 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[4, 7], {i: n0_i})->(121, 1)
+	NetOut:(121, 0)->(120, 1)
+id: 122 logic_time: 12 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 5] * B[5, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 5] * B[5, 7], {i: n0_i})']
+	 NetIn: (123, 0)->(122, 1)
+	 NetIn: (120, 0)->(122, 0)
+	NetOut:(122, 0)->(124, 0)
+	NetOut:(122, 0)->(124, 0)
+	NetOut:(122, 0)->(124, 0)
+	NetOut:(122, 0)->(124, 0)
+	NetOut:(122, 0)->(124, 0)
+	NetOut:(122, 0)->(124, 0)
+id: 123 logic_time: 12 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})', 'BufferTouch(B, Read, 5 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[5, 7], {i: n0_i})']
+	outputs: [A[i, 5] * B[5, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 5 - A_axis_1 == 0, A[i, 5], {i: n0_i})->(123, 0)
+	 NetIn: BufferTouch(B, Read, 5 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[5, 7], {i: n0_i})->(123, 1)
+	NetOut:(123, 0)->(122, 1)
+id: 124 logic_time: 13 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 6] * B[6, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 6] * B[6, 7], {i: n0_i})']
+	 NetIn: (125, 0)->(124, 1)
+	 NetIn: (122, 0)->(124, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+	NetOut:(124, 0)->(126, 0)
+id: 125 logic_time: 13 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})', 'BufferTouch(B, Read, 6 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[6, 7], {i: n0_i})']
+	outputs: [A[i, 6] * B[6, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 6 - A_axis_1 == 0, A[i, 6], {i: n0_i})->(125, 0)
+	 NetIn: BufferTouch(B, Read, 6 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[6, 7], {i: n0_i})->(125, 1)
+	NetOut:(125, 0)->(124, 1)
+id: 126 logic_time: 14 operation: Add32
+	operads: ['BufferTouch(C, Read, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7], {i: n0_i})', A[i, 7] * B[7, 7]]
+	outputs: ['BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 7] * B[7, 7], {i: n0_i})']
+	 NetIn: (127, 0)->(126, 1)
+	 NetIn: (124, 0)->(126, 0)
+	NetOut:(126, 0)->BufferTouch(C, Write, i - C_axis_0 == 0 and 7 - C_axis_1 == 0, C[i, 7] + A[i, 7] * B[7, 7], {i: n0_i})
+id: 127 logic_time: 14 operation: Mul32
+	operads: ['BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})', 'BufferTouch(B, Read, 7 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[7, 7], {i: n0_i})']
+	outputs: [A[i, 7] * B[7, 7]]
+	 NetIn: BufferTouch(A, Read, i - A_axis_0 == 0 and 7 - A_axis_1 == 0, A[i, 7], {i: n0_i})->(127, 0)
+	 NetIn: BufferTouch(B, Read, 7 - B_axis_0 == 0 and 7 - B_axis_1 == 0, B[7, 7], {i: n0_i})->(127, 1)
+	NetOut:(127, 0)->(126, 1)

@@ -1,0 +1,410 @@
+package rsat.mem
+
+import rsat.mem.bundle.{UBCfgInfoWrapper, NxtUBCfgInfoWrapper, AggBundle}
+import rsat.mem.module.{AddrGen,ForLoop,SchGen}
+import rsat.top.dsl.IRPrintable
+import rsat.util.config._
+import rsat.top.config.DefaultConfig
+import chisel3._
+import chisel3.util._
+import scala.collection.mutable
+import rsat.ctrl.CoreKey
+import rsat.comp.CompKey
+
+import scala.math.max
+/**
+* @param num_ports
+* @param max_dim
+* @param addr_width
+* @param data_width
+* @param mem_width number of bits in a word
+* @param capacity number of words that can be sotred at an address in SRAM
+*/
+class Aggregator(prop:mutable.Map[String,Any],debug:Boolean=false)(implicit val p: Parameters) extends Module with IRPrintable{
+
+    apply(prop)
+    val mp = p(MemKey).aggrParams
+    private val id = getValue(getPropByKey("id")).asInstanceOf[Int]
+    private val num_node = getPropByKey("num_node").asInstanceOf[Int]
+    private val num_ports = getPropByKey("num_input").asInstanceOf[Int]
+
+    private val data_width = p(CompKey).data_width
+    private val config_width = p(MemKey).configBits
+    private val max_dim = mp.ndim
+    private val addr_width = p(CoreKey).ubAddrBits
+    private val mem_width = p(CoreKey).vectorSize * data_width
+    private val agg_height = p(MemKey).ub_height
+    private val mask_bits = p(CoreKey).maskBits
+    private val config_type = mp.config_type
+
+    // create IO
+    val io = IO(new AggBundle(num_ports, p(CoreKey).vectorSize, data_width, data_width, config_width))
+
+
+    println(s"Aggregator - id ${id} - num_ports ${num_ports}" )
+    // -----------------------------------------------------------------------
+    // local parametare
+    require(num_node > 1)
+    require(config_type == 3)
+    require(num_ports >= 1, s"The number of ports of Aggregator must have at least one, but num_ports is ${num_ports}")
+    val fetch_width: Int = mem_width / data_width
+    val dims_bit: Int = log2Ceil(max_dim)   
+    val fetch_addr_width = max(log2Ceil(fetch_width), 1)
+    val height_addr_width = max(log2Ceil(agg_height),1)
+    val num_port_width = max(log2Ceil(num_ports),1)
+    val agg_rd_wr_addr_width: Int = height_addr_width + fetch_addr_width
+
+    private val num_id_bit : Int = log2Ceil(num_node)
+    private val config_type_bit: Int = log2Ceil(config_type)
+    private val cfg_need_bits = num_ports*(3*max_dim + 2)*agg_rd_wr_addr_width + log2Ceil(max_dim)*(num_ports) + 2 //mode
+    private val unit_cfg_bits = (config_width - num_id_bit - mask_bits - config_type_bit)
+    private val cfg_index = (cfg_need_bits / unit_cfg_bits) + 1
+    private val sel_cfg_need_bits = (3*max_dim + 2)*num_port_width + log2Ceil(max_dim)
+    private val sel_unit_cfg_bits = (config_width - num_id_bit - mask_bits - config_type_bit)
+    private val sel_cfg_index = (sel_cfg_need_bits / sel_unit_cfg_bits) + 1
+    require(mask_bits >= log2Ceil(cfg_index), s"mask bits must larger than ${log2Ceil(cfg_index)}")
+
+
+    val valid: Vec[UInt] = WireInit(VecInit(Seq.fill(num_ports)(0.U(1.W))))
+    val wrCycleCount = RegInit(0.U(agg_rd_wr_addr_width.W))
+    val rdCycleCount = RegInit(0.U(agg_rd_wr_addr_width.W))
+
+    val read_start = RegInit(false.B)
+
+
+    val configInfoRegs = RegInit(
+        VecInit(Seq.fill(2)(
+                VecInit(Seq.fill(cfg_index)(0.U(unit_cfg_bits.W))))))
+    val configSelInfoRegs = RegInit(VecInit(Seq.fill(sel_cfg_index)(0.U(sel_unit_cfg_bits.W))))
+
+
+    val nxt_config_info = NxtUBCfgInfoWrapper(id, num_node, mask_bits, config_width, config_type,
+                                                io.config.valid,
+                                                io.config.bits)
+
+    when(io.flush){
+        wrCycleCount := 0.U
+    }.elsewhen(io.en){
+        wrCycleCount := wrCycleCount + 1.U
+    }
+
+    when(io.flush){
+        rdCycleCount := 0.U
+    }.elsewhen(read_start){
+        rdCycleCount := rdCycleCount + 1.U
+    }
+    when(nxt_config_info.config_this){
+        when(nxt_config_info.cfg_type === 2.U){
+            configSelInfoRegs(nxt_config_info.mask) := nxt_config_info.stored_config_info
+        }.otherwise{
+            configInfoRegs(nxt_config_info.cfg_type)(nxt_config_info.mask) := nxt_config_info.stored_config_info
+        }
+    }
+
+
+    // val agg_rd_addr_gen_width: Int = 8
+    val agg_write = WireInit(VecInit(Seq.fill(num_ports)(false.B)))
+    val agg_read = WireInit(VecInit(Seq.fill(num_ports)(false.B)))
+    val read = Wire(Bool())
+    val agg_write_addr = Wire(Vec(num_ports, UInt(agg_rd_wr_addr_width.W)))
+    val agg_read_addr = Wire(Vec(num_ports, UInt(agg_rd_wr_addr_width.W)))
+    // val agg_rd_addr_gen_out = Wire(Vec(num_ports, UInt((agg_rd_addr_gen_width).W)))
+    val input_port_sel_addr = Wire(UInt(max(num_port_width, fetch_addr_width).W))
+    // val input_port_sel_addr = Wire(UInt((max(log2Ceil(num_ports),1) + max(log2Ceil(fetch_width), 1))).W)
+    val in2aggInfo = UBCfgInfoWrapper(num_ports, max_dim, agg_rd_wr_addr_width, configInfoRegs(0).asUInt)
+    val aggr2outInfo = UBCfgInfoWrapper(num_ports, max_dim, agg_rd_wr_addr_width, configInfoRegs(1).asUInt)
+    val portSelInfo = UBCfgInfoWrapper(1, max_dim, num_port_width, configSelInfoRegs.asUInt)
+
+    //--------------------------------------------------------------------
+    // aggregator buffer [num_ports][agg_height][fetch_width]
+    val aggBuffer: Vec[Vec[Vec[UInt]]] = RegInit(
+        VecInit(Seq.fill(num_ports)(
+            VecInit(Seq.fill(agg_height)(
+                VecInit(Seq.fill(fetch_width)(0.U(data_width.W)))
+                ))
+            ))
+    )
+
+    if(debug){
+        printf(p"in2agg configure infomation\n ${in2aggInfo.toPrintable}")
+        printf(p"aggr2out configure infomation\n ${aggr2outInfo.toPrintable}")
+        printf(p"portSel configure infomation\n ${portSelInfo.toPrintable}")        
+    }
+
+    //--------------------------------------------------------------------
+    // Create an input to agg write scheduler + addressor for each input
+    // Also need an addressor for the mux in addition to the read addr
+    // create IteratorDomain
+    val aggWriteLoops = for(i <- 0 until num_ports)yield{
+        val for_loop = Module(new ForLoop(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_write_loops_${i}")
+        for_loop
+    }
+
+    // create AddressGenerator
+    val aggWriteAddrGen = for(i <- 0 until num_ports)yield{
+        val addr = Module(new AddrGen(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_write_addr_gen_${i}")
+        addr
+    }
+
+    // create ScheduleGenerator
+    val aggWriteSchedGen = for(i <- 0 until num_ports)yield{
+        val sch = Module(new SchGen(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_write_sched_gen_${i}")
+        sch
+    }
+
+    // Create an agg to output read scheduler + addressor 
+    val aggReadLoops = for(i <- 0 until num_ports)yield{
+        val for_loop = Module(new ForLoop(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_read_loops_${i}")
+        for_loop
+    }
+
+    val aggReadAddrGen = for(i <- 0 until num_ports)yield{
+        val addr = Module(new AddrGen(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_read_addr_gen_${i}")
+        addr
+    }
+
+    val aggReadSchedGen = for(i <- 0 until num_ports)yield{
+        val sch = Module(new SchGen(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_read_Sch_gen_${i}")
+        sch
+    }
+
+    // Addr for port select should be driven on agg to sram read sched
+    val aggSelectSchedGen = Module(new SchGen(max_dim, agg_rd_wr_addr_width)).suggestName(s"agg_Select_sched_gen")
+    
+
+    val data_fifo = for(i <- 0 until num_ports)yield{
+        val fifo = Module(new Queue(UInt(data_width.W), 4))
+        fifo
+    }
+
+    val input_data_valid: Seq[Bool] = for(idx <- 0 until num_ports)yield{
+      val valid = data_fifo(idx).io.enq.fire()
+      valid
+    }
+    
+    val tmp_valid = VecInit(input_data_valid).asUInt().orR()
+    when(io.flush){
+        read_start := false.B
+    }.elsewhen(io.en && tmp_valid){
+        read_start := true.B
+    }
+
+    for(i <- 0 until num_ports){
+        data_fifo(i).io.enq.valid := io.input_ports(i).valid
+        data_fifo(i).io.enq.bits := io.input_ports(i).bits
+        io.input_ports(i).ready := data_fifo(i).io.enq.ready
+        // data_fifo(i).io.deq.ready := true.B
+    }
+
+
+    for(i <- 0 until num_ports){
+        data_fifo(i).io.deq.ready := agg_write(i)
+
+        aggWriteLoops(i).io.step := agg_write(i) && data_fifo(i).io.deq.valid
+
+        aggWriteAddrGen(i).io.step := agg_write(i) && data_fifo(i).io.deq.valid
+        aggWriteAddrGen(i).io.flush := io.flush
+        aggWriteAddrGen(i).io.restart := aggWriteLoops(i).io.restart
+        aggWriteAddrGen(i).io.mux_sel := aggWriteLoops(i).io.mux_sel
+        agg_write_addr(i) := aggWriteAddrGen(i).io.addr_out
+
+        aggWriteSchedGen(i).io.flush := io.flush
+        aggWriteSchedGen(i).io.enable := io.en
+        agg_write(i) := aggWriteSchedGen(i).io.valid_output
+        aggWriteSchedGen(i).io.mux_sel := aggWriteLoops(i).io.mux_sel
+        aggWriteSchedGen(i).io.finished := aggWriteLoops(i).io.restart
+        aggWriteSchedGen(i).io.cycle_count := wrCycleCount
+
+        aggReadLoops(i).io.step := agg_read(i) 
+        
+        aggReadAddrGen(i).io.step := agg_read(i) 
+        aggReadAddrGen(i).io.flush := io.flush
+        aggReadAddrGen(i).io.mux_sel := aggReadLoops(i).io.mux_sel        
+        aggReadAddrGen(i).io.restart := aggReadLoops(i).io.restart
+
+        aggReadSchedGen(i).io.flush := io.flush
+        aggReadSchedGen(i).io.enable := io.en & read_start
+        agg_read(i) := aggReadSchedGen(i).io.valid_output
+        aggReadSchedGen(i).io.mux_sel := aggReadLoops(i).io.mux_sel
+        aggReadSchedGen(i).io.finished := aggReadLoops(i).io.restart
+        aggReadSchedGen(i).io.cycle_count := rdCycleCount
+
+        // agg_rd_addr_gen_out(i) := aggReadAddrGen(i).io.addr_out
+        // agg_read_addr(i) := agg_rd_addr_gen_out(i)(agg_rd_wr_addr_width-1, 0)
+        agg_read_addr(i) := aggReadAddrGen(i).io.addr_out
+
+    }
+
+    for(i <- 0 until num_ports){
+        // write: input to aggr
+        aggWriteAddrGen(i).io.strides.zipWithIndex.foreach{case(stride,idx)=>
+            stride := in2aggInfo.addrStrides(i)(idx)
+        }
+        aggWriteAddrGen(i).io.start_addr := in2aggInfo.addrStartAddr(i)
+        aggWriteLoops(i).io.range.zipWithIndex.foreach{case(range,idx)=>
+            range := in2aggInfo.forRange(i)(idx)
+        }
+        aggWriteLoops(i).io.dimensionality := in2aggInfo.forDimensionality(i)
+        aggWriteSchedGen(i).io.strides.zipWithIndex.foreach{case(stride,idx)=>
+            stride := in2aggInfo.schStrides(i)(idx)
+        }
+        aggWriteSchedGen(i).io.start_addr := in2aggInfo.schStartAddr(i)
+
+        // read: aggr to output
+        aggReadSchedGen(i).io.strides.zipWithIndex.foreach{case(stride,idx)=>
+            stride := aggr2outInfo.schStrides(i)(idx)
+        }
+        aggReadSchedGen(i).io.start_addr := aggr2outInfo.schStartAddr(i)
+
+        aggReadAddrGen(i).io.strides.zipWithIndex.foreach{case(stride,idx)=>
+            stride := aggr2outInfo.addrStrides(i)(idx)
+        }
+        aggReadAddrGen(i).io.start_addr := aggr2outInfo.addrStartAddr(i)
+        aggReadLoops(i).io.range.zipWithIndex.foreach{case(range,idx)=>
+            range := aggr2outInfo.forRange(i)(idx)
+        }
+        aggReadLoops(i).io.dimensionality := aggr2outInfo.forDimensionality(i)
+
+        // io.input_ports(i).ready := io.en
+    }
+
+    aggSelectSchedGen.io.flush := io.flush
+    aggSelectSchedGen.io.enable := io.en & read_start
+    aggSelectSchedGen.io.cycle_count := rdCycleCount
+    aggSelectSchedGen.io.strides.zipWithIndex.foreach{case(stride,idx)=>
+        stride := portSelInfo.schStrides(0)(idx)
+        }
+    aggSelectSchedGen.io.start_addr := portSelInfo.schStartAddr(0)
+
+    /* Now we determine what data goes through to the sram...
+        If we have more than one port, we can generate a selector to pick which input port should go through
+        then we send the step signal to the appropriate input port
+    */
+
+    if(num_ports > 1){
+
+        // Create for loop counters that can be shared across the input port selection and SRAM read
+        val aggSelectLoops = Module(new ForLoop(max_dim, num_port_width)).suggestName(s"agg_select_loops")
+        aggSelectLoops.io.step := read
+
+        val portSelAddr = Module(new AddrGen(max_dim, num_port_width)).suggestName(s"port_sel_addr")
+
+        portSelAddr.io.step := read
+        portSelAddr.io.flush := io.flush
+        portSelAddr.io.mux_sel := aggSelectLoops.io.mux_sel
+        portSelAddr.io.restart := aggSelectLoops.io.restart
+        input_port_sel_addr := portSelAddr.io.addr_out
+
+        aggSelectSchedGen.io.mux_sel := aggSelectLoops.io.mux_sel
+        aggSelectSchedGen.io.finished := aggSelectLoops.io.restart
+        read := aggSelectSchedGen.io.valid_output
+
+        portSelAddr.io.strides.zipWithIndex.foreach{case(stride,idx)=>
+            stride := portSelInfo.addrStrides(0)(idx)
+        }
+        portSelAddr.io.start_addr := portSelInfo.addrStartAddr(0)
+        aggSelectLoops.io.range.zipWithIndex.foreach{case(range,idx)=>
+            range := portSelInfo.forRange(0)(idx)
+        }
+        aggSelectLoops.io.dimensionality := portSelInfo.forDimensionality(0)
+
+    }else{
+        input_port_sel_addr := 0.U
+        aggSelectSchedGen.io.mux_sel := aggReadLoops(num_ports-1).io.mux_sel
+        aggSelectSchedGen.io.finished := aggReadLoops(num_ports-1).io.restart
+        read := aggSelectSchedGen.io.valid_output
+    }
+    
+    // val writeAddrPipe = ShiftRegister(agg_write_addr, 1, en = true.B)
+    // val writePipe = ShiftRegister(agg_write, 1, en = true.B)
+
+    if(agg_height == 1){
+        for(i <- 0 until num_ports){
+            when(agg_write(i) /**&& data_fifo(i).io.deq.fire()*/){
+                val fetch_addr: UInt = agg_write_addr(i)(fetch_addr_width-1, 0)
+                aggBuffer(i.U)(0)(fetch_addr) := data_fifo(i).io.deq.bits
+            }
+        }
+    }else{
+        for(i <- 0 until num_ports){
+            when(agg_write(i) /**&& data_fifo(i).io.deq.fire()*/){
+                val agg_height_addr: UInt = agg_write_addr(i)(agg_rd_wr_addr_width-1, fetch_addr_width)
+                val fetch_addr: UInt = agg_write_addr(i)(0)
+                aggBuffer(i.U)(agg_height_addr)(fetch_addr) := data_fifo(i).io.deq.bits
+            }
+        }
+    }
+
+    // val out_data = Wire()
+    if(num_ports > 1){
+        // mode: port by port  === > mode = 0
+        val mode_0_agg_height_read_addr: UInt = agg_read_addr(input_port_sel_addr).suggestName(s"agg_height_read_addr")
+        val mode_0_data: Vec[UInt] = aggBuffer(input_port_sel_addr)(mode_0_agg_height_read_addr)
+
+        // mode: all port === > mode = 1
+        val mode_1_data: Vec[UInt] = Wire(Vec(p(CoreKey).vectorSize, UInt(data_width.W)))
+        for(i <- 0 until p(CoreKey).vectorSize)yield{
+            val height_addr = agg_read_addr(i)(height_addr_width-1, fetch_addr_width)
+            mode_1_data(i) := aggBuffer(i)(height_addr)(input_port_sel_addr(max(log2Ceil(fetch_width), 1)-1,0))
+        }
+
+        io.output_ports.bits := Mux(portSelInfo.mode === 1.U, mode_1_data, mode_0_data)
+        io.output_ports.valid := read
+
+    }else{
+        val agg_height_read_addr: UInt = agg_read_addr(input_port_sel_addr).suggestName(s"agg_height_read_addr")
+        val dataOut: Vec[UInt] = aggBuffer(input_port_sel_addr)(agg_height_read_addr)
+        io.output_ports.bits := dataOut
+        io.output_ports.valid := read
+    }
+
+    // TODO: It is temporarily uncertain when the calculation will be done
+    val writeState = RegInit(VecInit(Seq.fill(num_ports)(false.B)))
+    val readState = RegInit(VecInit(Seq.fill(num_ports)(false.B)))
+
+    for(i <- 0 until num_ports){
+        when(io.flush){
+            writeState(i) := false.B
+        }.elsewhen(in2aggInfo.forDimensionality(i) === 0.U){
+            writeState(i) := true.B
+        }.elsewhen(aggWriteLoops(i).io.restart){
+            writeState(i) := true.B
+        }
+    }   
+    for(i <- 0 until num_ports){
+        when(io.flush){
+            readState(i) := false.B
+        }.elsewhen(aggr2outInfo.forDimensionality(i) === 0.U){
+            writeState(i) := true.B
+        }.elsewhen(aggReadLoops(i).io.restart){
+            readState(i) := true.B
+        }
+    }
+
+    io.done := (writeState.asUInt.andR) & (readState.asUInt.andR) & io.en
+
+    // Post process
+    def postprocess(): Unit = {
+        addProp("max_dim", max_dim)
+        addProp("rd_wr_addr_width", agg_rd_wr_addr_width)
+        addProp("port_sel_addr_width", num_port_width)
+        addProp("config_width", config_width)
+        addProp("mask_bits", mask_bits)
+        print(this)
+    }
+}
+
+object GenAggregator extends App{
+
+    implicit val p: Parameters = new DefaultConfig
+    val node = mutable.Map[String, Any]()
+    val id: Int = 5
+    val num_node: Int = 10
+    val num_ports: Int = 4
+
+    node("id") = id
+    node("num_node") = num_node
+    node("num_ports") = num_ports
+
+  (new chisel3.stage.ChiselStage).emitVerilog(new Aggregator(node))
+}

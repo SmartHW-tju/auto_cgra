@@ -1,0 +1,412 @@
+package unittest.top
+
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import chisel3.iotesters.PeekPokeTester
+import scala.math._
+import scala.util.Random._
+import rsat.top._
+import rsat.util.config._
+import rsat.mem.module._
+import rsat.mem._
+import rsat.comp._
+import rsat.ctrl._
+import unittest.util._
+import unittest.util.CgraTestUtil._
+import unittest.configGen
+import rsat.top._
+import rsat.IR.IRreader.readIR
+import rsat.ctrl.ISAConstants._
+import scala.collection.mutable.ArrayBuffer
+import scala.collection.mutable.Map
+
+// def getIR = {
+//   val path = "/home/mprl2/fpga/wzz/cgra/rsat/IR/demo.json"
+//   val cgra = readIR(path)
+//   cgra
+// }
+
+class TestDataFlow(c: Core, 
+                  config: String,
+                  hasIn1: Boolean = false,
+                  hasIn2: Boolean = false,
+                  hasOut1: Boolean = false,
+                  hasOut2: Boolean = false,
+                  in1Port: Int = 0,
+                  in2Port: Int = 0,
+                  out1Port: Int = 0,
+                  out2Port: Int = 0) extends PeekPokeTester(c) {
+
+  implicit val p = c.p
+
+  // Run computation
+
+  // TODO: different port => different processing size
+  require((in1Port == out1Port) == true, s"Accelerate must be have a Input module")
+  require((in2Port == out2Port) == true, s"Accelerate must be have a Input module")
+
+  val bitSize = 2 // data bitwidth, just for smaller numbers to print
+
+  println(s"-I- Running Core in1Port=${in1Port} in2Port=${in2Port}" +
+                          s" out1Port=${out1Port} out2Port=${out2Port}")
+  println(s"-I- Running Core scratchpad sizes: inp1=${p(CoreKey).spmMemDepth} inp2=${p(CoreKey).spmMemDepth}" +
+                                            s" out1=${p(CoreKey).spmMemDepth} out2=${p(CoreKey).spmMemDepth}")
+
+  val memManager = new GeneralMemRead (tester = this, dumpMemoryFileName="inp1.txt")
+
+  val inp1ISize: Int = 8
+  val inp12KSize: Int = 8
+  val inp2JSize: Int = 8
+  val tensorSize: Int = 4
+
+
+  val inp1Addr = 0 // in tensors
+  val cfgAddr = 0
+  val affAddr = 0
+  val out1Addr = 0 // in tensors
+
+  //Fill with data
+  val r = new scala.util.Random
+
+  val demo_cfgInfo = new demoCfg
+  // val demo4x4_cfgInfo = new demo4x4Cfg    
+  val mesh_cfgInfo = new meshCfg
+
+  val aff: ArrayBuffer[Int] = config match {
+            // case "demo4x4" => demo4x4_cfgInfo.inp1AddTreeConfig 
+            // case "demo" => demo_cfgInfo.inp1AddTreeConfig 
+            case "demoMesh" => mesh_cfgInfo.inp1AddTreeConfig 
+            case  _  => ArrayBuffer[Int]()
+        }
+  val aff_array_size =  aff.length/8
+  require(aff_array_size > 0, s"it is no affine configure infomation")
+
+  val cfg: ArrayBuffer[Int] = config match {
+            // case "demo4x4" => demo4x4_cfgInfo.inp1AddTree 
+            // case "demo" => demo_cfgInfo.inp1AddTree 
+            case "demoMesh" => mesh_cfgInfo.inp1AddTree 
+            case  _  => ArrayBuffer[Int]()
+        }
+  val cfg_array_size =  cfg.length/8
+
+  // val matrixInp1 = Array
+  val matrixInp1 = Array.fill(inp1ISize * inp12KSize*8) { r.nextInt(pow(2, bitSize-1).toInt) }
+  val matrixInp2 = Array.fill(inp12KSize * inp2JSize*8) { r.nextInt(pow(2, bitSize-1).toInt) }
+
+  val inp1Ten = memManager.tensorize(vector = matrixInp1, /* input matrix */
+                                    width   = in1Port,    /* tensor width */
+                                    height  = tensorSize, /* tensor height */
+                                    common  = inp1ISize    /* matrix width */
+                                    )
+
+  val inp2Ten = memManager.tensorize(vector = matrixInp2, /* input matrix */
+                                    width   = tensorSize, /* tensor width */
+                                    height  = in2Port,    /* tensor height */
+                                    common  = inp12KSize    /* matrix width */
+                                    )
+
+  val instr  = Array.fill(16 * 1024) {0}
+  val out1Ten = Array.fill(inp1ISize * inp2JSize*8) { 0 }
+  val out2Ten = Array.fill(inp1ISize * inp2JSize*8) { 0 }
+  aff ++= ArrayBuffer.fill(1024){ 0 }
+  val affTen = aff.toArray
+  cfg ++= ArrayBuffer.fill(1024){ 0 }
+  val cfgTen = cfg.toArray
+
+  println(s"-D- aff- length: ${affTen.length}")
+  println(s"-D- cfg- length: ${cfgTen.length}")
+
+  // for(idx <- 0 until 15){
+  //   val tmpInt = ArrayBuffer[String]()
+  //   for(byte_idx <- 0 until 8){
+  //     tmpInt += BigInt(affTen(idx*8 + byte_idx)).toString(16)
+  //   }
+  //   println(s"${tmpInt.reverse.mkString(", ")}")
+  // }
+
+  // for (idx <- 0 until affTen.length) {
+  //   println (s"""-D- acc load test 0x${Hexadecimal(affTen(idx).U)} """)
+  // }
+ 
+  
+//  println ("-D- lod test Gold:")
+//  for (idx1 <- 0 until inpSize) {
+//    val start = idx1 * wgtSize
+//    val end = start + wgtSize
+//    println (s"""-D- acc load test ${valAcc.slice(start, end).mkString(",")} """)
+//  }
+ 
+  
+  runCompute()
+
+  // compare with software matrix multiplication
+  // tensorize output to match vta output
+  val refResult = inp1Ten
+
+//  println ("-D- load test Res:")
+//  for (idx1 <- 0 until inpSize) {
+//    val start = idx1 * wgtSize
+//    val end = start + wgtSize
+//    println (s"""-D- acc load test ${tnzrOut.slice(start, end).mkString(",")} """)
+//  }
+
+  // for (idx1 <- 0 until inp1ISize) {
+  //     for (idx2 <- 0 until inp12KSize) {
+  //       require(out1Ten(idx1 * inp12KSize+ idx2) == refResult(idx1 * inp12KSize+ idx2),
+  //           s"-F- GEMM failed golden($idx1,$idx2)" +
+  //           s"=${refResult(idx1 * inp12KSize+ idx2)} != ${out1Ten(idx1 * inp12KSize+ idx2)}")
+  //     }
+  //   }
+  //--- END OF RUN ---
+  
+  def runCompute () = {
+  
+
+    val (readersState, writersState) = memManager.dutCoreReaderState(c, hasIn1, hasIn2, hasOut1, hasOut2)
+    val instCount = genInstr()
+    println(s"-D- inst count=${instCount}")
+    
+    poke(c.io.ctrl.launch, 1)
+    poke(c.io.ctrl.vals(0), instCount) // how many instructions to read
+    poke(c.io.ctrl.ptrs(0), 0) // baddr instr
+    poke(c.io.ctrl.ptrs(1), 0) // baddr aff
+    poke(c.io.ctrl.ptrs(2), 0) // baddr cfg
+
+    (hasIn1, hasIn2) match{
+      case (true, true) => {
+        poke(c.io.ctrl.ptrs(3), 0) // baddr lnp1
+        poke(c.io.ctrl.ptrs(4), 0) // baddr lnp2
+        
+      }
+      case (true, false) => {
+        poke(c.io.ctrl.ptrs(3), 0) // baddr lnp1        
+      }
+      case (false, true) => {
+        poke(c.io.ctrl.ptrs(3), 0) // baddr lnp1 2      
+      }
+      case _ => None
+    }
+
+    val inPort = if(hasIn1 & hasIn2){2}else{1}
+    val nRd = 1 + 2 + inPort // fetch + aff + cfg + inPort
+
+    (hasOut1, hasOut2) match{
+      case (true, true) => {
+        poke(c.io.ctrl.ptrs(nRd), 0) // wr baddr store out1
+        poke(c.io.ctrl.ptrs(nRd+1), 0) // wr baddr store out2
+        
+      }
+      case (true, false) => {
+        poke(c.io.ctrl.ptrs(nRd), 0) // wr baddr store out1        
+      }
+      case (false, true) => {
+        poke(c.io.ctrl.ptrs(nRd), 0) // wr baddr store out2      
+      }
+      case _ => None
+    }
+    // poke(c.io.ctrl.ptrs(3), 0) // baddr lnp1
+    // poke(c.io.ctrl.ptrs(4), 0) // baddr lnp2
+    // poke(c.io.ctrl.ptrs(5), 0) // wr baddr store out1
+    // poke(c.io.ctrl.ptrs(6), 0) // wr baddr store out2
+
+    step(1)
+    var clk = 1
+    var doCycle = true 
+    while (doCycle) {
+      clk += 1
+      step(1)
+      //println(s"Step $clk")
+      memManager.readDram(instr, readersState(0)) 
+      memManager.readDram(affTen, readersState(1)) 
+      memManager.readDram(cfgTen, readersState(2)) 
+
+      (hasIn1, hasIn2) match{
+      case (true, true) => {
+        memManager.readDram(inp1Ten, readersState(3)) 
+        memManager.readDram(inp2Ten, readersState(4)) 
+      }
+      case (true, false) => { memManager.readDram(inp1Ten, readersState(3)) }
+      case (false, true) => { memManager.readDram(inp2Ten, readersState(3)) }
+      case _ => None
+    }
+
+    (hasOut1, hasOut2) match{
+      case (true, true) => {
+        memManager.writeDram(out1Ten, writersState(0)) 
+        memManager.writeDram(out2Ten, writersState(1))
+      }
+      case (true, false) => { memManager.writeDram(out1Ten, writersState(0)) }
+      case (false, true) => { memManager.writeDram(out2Ten, writersState(0)) }
+      case _ => None
+    }
+
+      // memManager.writeDram(out1Ten, writersState(0)) 
+      // memManager.writeDram(out2Ten, writersState(1)) 
+
+      if(peek(c.io.ctrl.finish) > 0) {
+        doCycle = false
+      }
+      if (clk > 10000) {
+        require(false, "-F- Too many iterations")
+      }
+      if (clk > 1000) {
+       doCycle = false
+      }
+    }
+  }
+   
+   // Instructions ordering:
+  // store - any store op
+  // load - load op to wgt or inp
+  // compute -- all others
+  // g2s  do store
+  // s2g  do compute
+  // g2l  do load
+  // l2g  do compute
+  // compute push_next g2s ++
+  // store pop_prev g2s--
+  // store push_prev s2g ++
+  // compute pop_next s2g --
+  // compute push_prev g2l ++
+  // load pop_next g2l --
+  // load push_next l2g ++
+  // compute pop_prev l2g --
+
+  // load acc, run gemm with zero inputs, store
+  def genInstr() = {
+    val inp1Begin = 0 // 1st tensor index in scratchpad
+    val inp2Begin = 0 // 1st tensor index in scratchpad
+    val out1Begin = 0 // 1st tensor index in scratchpad
+    val out2Begin = 0 // 1st tensor index in scratchpad
+    
+    val affBegin = 0 
+    val cfgBegin = 0 
+
+    // val inp1TSize = ceil(inp1Size / in1Port.toFloat).toInt
+    // val inp2TSize = ceil(inp2Size / in2Port.toFloat).toInt
+    // val commonTSize = inp2TSize
+    val instBytes = INST_BITS/8
+
+    var instCnt = 0
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = 1,
+                   xsize = aff_array_size,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = affAddr, 
+                   sram_offset = affBegin, // scratchpad idx
+                   id = memManager.memId("aff"), 
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = 1,
+                   xsize = cfg_array_size,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = cfgAddr, 
+                   sram_offset = cfgBegin, // scratchpad idx
+                   id = memManager.memId("cfg"), 
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = inp1ISize * inp12KSize,
+                   xsize = inp1ISize * inp12KSize,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = inp1Addr, 
+                   sram_offset = inp1Begin, // scratchpad idx
+                   id = memManager.memId("inp1"), 
+                   push_next = 1,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.compInst(
+      empty_1 = 0, 
+      cfg_size = cfg_array_size, 
+      cfg_sram_offset = cfgBegin, 
+      loadInp2 = 0, 
+      loadInp1 = 1,
+      sinkMem = 3, 
+      empty_0 = 0,
+      aff_size = aff_array_size,               
+      aff_sram_offset = affBegin, 
+      id = 0, 
+      push_next = 1,
+      push_prev = 0,
+      pop_next = 0,
+      pop_prev = 1,
+      memManager.taskId("comp")   
+      ))
+                    
+    instCnt += 1
+    // store out 
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                 xpad_1 = 0,
+                 xpad_0 = 0,
+                 ypad_1 = 0,
+                 ypad_0 = 0,
+                 xstride = in1Port*tensorSize,
+                 xsize = in1Port*tensorSize,
+                 ysize = 1,
+                 empty_0 = 0,
+                 is_min_pad_value = 0,
+                 dram_offset = out1Addr, 
+                 sram_offset = out1Begin, // scratchpad idx
+                 id = memManager.memId("out1"), // not used
+                 push_next = 0,
+                 push_prev = 1, // bock last compute which is finish
+                 pop_next = 0,
+                 pop_prev = 1, 
+                 op = memManager.taskId("store") // store
+                 ))
+    instCnt += 1
+
+    // finish
+    memManager.addAsBytes(instr, memIdx = instBytes*instCnt, dataBytes = instBytes, memManager.finInst(
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 1,
+                   pop_prev = 0, 
+                   op = memManager.taskId("finish") // finish
+                   ))
+    instCnt += 1
+    instCnt
+  }
+
+}
+
+class Inp1LoadAddTree4x4 extends GenericTest( "Core", (p:Parameters) => new Core(readIR("/home/mprl2/fpga/wzz/cgra/rsat/demo4x4.yaml"))(p), (c:Core) => new TestInp1AddTree(c, config="demo4x4", hasIn1 = true, hasIn2 = true, hasOut1 = true, hasOut2 = false, in1Port = 4, in2Port = 4, out1Port = 4, out2Port = 4))
+class Inp1LoadAddTreeMini extends GenericTest( "Core", (p:Parameters) => new Core(readIR("/home/mprl2/fpga/wzz/cgra/rsat/demoMini.json"))(p), (c:Core) => new TestInp1AddTree(c, config="demo", hasIn1 = true, hasIn2 = true, hasOut1 = true, hasOut2 = true, in1Port = 2, in2Port = 2, out1Port = 2, out2Port = 2))
+class Inp1LoadAddTreeMesh extends GenericTest( "Core", (p:Parameters) => new Core(readIR("/home/mprl2/fpga/wzz/cgra/rsat/fullMeshDemo.json"))(p), (c:Core) => new TestInp1AddTree(c, config="demoMesh", hasIn1 = true, hasIn2 = true, hasOut1 = true, hasOut2 = false, in1Port = 2, in2Port = 2, out1Port = 2, out2Port = 2))

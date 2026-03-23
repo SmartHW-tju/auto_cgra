@@ -1,0 +1,12 @@
+"dimensionality",3
+"cycle_starting_addr",0
+"cycle_stride_0",2
+"cycle_stride_1",2
+"cycle_stride_2",2
+"extent_0",2
+"extent_1",2
+"extent_2",4
+"write_data_starting_addr",-2,0
+"write_data_stride_0",2,0
+"write_data_stride_1",2,0
+"write_data_stride_2",0,0

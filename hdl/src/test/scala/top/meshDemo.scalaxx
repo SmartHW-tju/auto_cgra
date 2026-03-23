@@ -1,0 +1,2799 @@
+package unittest.top
+
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import chisel3.iotesters.PeekPokeTester
+import scala.math._
+import scala.util.Random._
+import rsat.top._
+import rsat.util.config._
+import rsat.mem.module._
+import rsat.mem._
+import rsat.comp._
+import rsat.ctrl._
+import unittest.util._
+import unittest.util.CgraTestUtil._
+import unittest.configGen
+import rsat.top._
+import scala.collection.mutable.Map
+import unittest._
+import scala.collection.mutable.ArrayBuffer
+import scala.collection.mutable.ListBuffer
+
+/**
+        sw1 <--> sw2
+        |
+        v
+sw3    pe1      pe2
+            sw5
+sw4    pe3      pe4
+*/
+class meshCfg(implicit val p: Parameters) extends configGen {
+
+    val num_node = 22
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////         inp1 pass through          ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def inp1passThrourgh={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams        
+
+        val sw1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_inport = 4,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 1,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw1
+        val sw2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 2,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw2
+        val sw8 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 8,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 2,0),
+                        offset_select = List(0, 0, 0, 0,0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw8
+        val sw9 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 9,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 2, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw9
+
+        val sw15 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 15,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw15
+        val sw16 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 16,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw16
+        // println(s" sw5- configure: ${sw5}")
+        // "instructions" : [ "Add", "Mul" ]
+        val pe4 = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe4
+        val pe6 = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select =  0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe6
+        val pe11 = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 11,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe11
+        val pe13 = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 1,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select= 2,
+                            output_broadcast = 0)
+        cfg += pe13
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        // println(s" compute- configure length = ${cfg.length}")
+
+        println(s" sw1  - id = ${1},  cfgInfo = 0x${sw1.toString(16)}")
+        println(s" sw2  - id = ${2},  cfgInfo = 0x${sw2.toString(16)}")
+        println(s" sw8  - id = ${8},  cfgInfo = 0x${sw8.toString(16)}")
+        println(s" sw9  - id = ${9},  cfgInfo = 0x${sw9.toString(16)}")
+        println(s" sw15 - id = ${15}, cfgInfo = 0x${sw15.toString(16)}")
+        println(s" sw16 - id = ${16}, cfgInfo = 0x${sw16.toString(16)}")
+        println(s" pe4  - id = ${4},  cfgInfo = 0x${pe4.toString(16)}")
+        println(s" pe6  - id = ${6},  cfgInfo = 0x${pe6.toString(16)}")
+        println(s" pe11 - id = ${11},  cfgInfo = 0x${pe11.toString(16)}")
+        println(s" pe13 - id = ${13}, cfgInfo = 0x${pe13.toString(16)}")
+
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            // println(s" cfgByte length = ${cfgByte.length}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////         add tree dataflow          ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def inp1AddTree={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams        
+
+        val sw1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 1,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw1
+        val sw2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 2,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw2
+        val sw8 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 8,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 0,2),
+                        offset_select = List(0, 0, 0, 0,0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw8
+        val sw9 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 9,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 2, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw9
+        val sw12 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 12,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 0, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw12
+        val sw16 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 16,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw16
+        // println(s" sw5- configure: ${sw5}")
+        // "instructions" : [ "Add", "Mul" ]
+        val pe1_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 4,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe1_pass
+        val pe1_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 4,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe1_add
+
+        val pe2_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 6,
+                            operand_source = List(1,1),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select =  0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe2_pass
+        val pe2_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 6,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe2_add
+        val pe5 = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 1,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            operand_source = List(1,2),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select= 2,
+                            output_broadcast = 0)
+        cfg += pe5
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            // println(s" cfgByte length = ${cfgByte.length}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////      weight Station dataflow       ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def weightStation_load_weight={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams        
+
+        val sw3 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 3,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw3
+        val sw10 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 10,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw10
+        val sw5 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 5,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 0,0),
+                        offset_select = List(0, 0, 0, 0,0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw5
+        val sw12 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 12,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 0, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw12
+
+        // "instructions" : [ "Add", "Mul" ]
+        val pe4_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe4_pass
+        val pe4_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe4_reg
+
+        val pe11_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe11_pass
+        val pe11_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 11,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe11_reg
+
+        val pe6_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe6_pass
+        val pe6_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe6_reg
+
+        val pe13_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe13_pass
+        val pe13_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe13_reg
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            println(s" cfg(${idx}) length = ${cfg(idx).toString(16)}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+
+
+    def weightStation_execution={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams     
+
+        val sw1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 1,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(2, 2, 2),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw1
+
+        val sw3 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 3,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 1),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw3
+
+        val sw8 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 8,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(1, 1, 2, 3, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw8
+
+        val sw10 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 10,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 1, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw10
+
+        val sw2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 2,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 2),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw2
+
+        val sw7 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 7,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw7
+
+        val sw9 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 9,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 4, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw9
+
+        val sw12 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 12,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 4, 0, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw12
+
+        val sw15 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 15,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw15
+
+        val sw16 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 16,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw16
+
+        // "instructions" : [ "Add", "Mul" ]
+        val pe4_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe4_mul
+
+        val pe11_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe11_mul
+
+        val pe11_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,4),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe11_add
+
+        val pe6_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe6_mul
+
+        val pe13_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,3),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe13_mul
+
+        val pe13_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 1,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,4),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe13_add
+
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            println(s" cfg(${idx}) length = ${cfg(idx).toString(16)}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////      output Station dataflow       ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+
+    def outputStation_load_bias={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams        
+
+        val sw3 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 3,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw3
+        val sw10 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 10,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw10
+        val sw5 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 5,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 0,0),
+                        offset_select = List(0, 0, 0, 0,0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw5
+        val sw12 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 12,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 0, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw12
+
+        // "instructions" : [ "Add", "Mul" ]
+        val pe4_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe4_pass
+        val pe4_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 4,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe4_reg
+
+        val pe11_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe11_pass
+        val pe11_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 11,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe11_reg
+
+        val pe6_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe6_pass
+        val pe6_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 6,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe6_reg
+
+        val pe13_pass = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,      
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 1,
+                            output_broadcast = 0)
+        cfg += pe13_pass
+        val pe13_reg = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 0,
+                            node_id = 13,
+                            static_dynamic_mode = 1,
+                            static_pointer = 1,
+                            operand_source = List(2,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe13_reg
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            println(s" cfg(${idx}) length = ${cfg(idx).toString(16)}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+
+    def outputStation_execution={
+        var cfg = ArrayBuffer[BigInt]()
+
+        val swp = p(CompKey).swParams
+        val pep = p(CompKey).peParams     
+
+        val sw1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 1,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(2, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw1
+
+        val sw2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 2,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(2, 2, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw2
+
+        val sw3 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 3,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 2, 1),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw3
+
+        val sw10 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 10,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(2, 2, 1),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw10
+
+        val sw5 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 5,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(1, 1, 0, 1, 4),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw5
+
+        val sw8 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 8,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 2, 3, 0),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw8
+
+        val sw9 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 9,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0, 0, 3, 2),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw9
+
+        val sw12 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 5,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 12,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(2, 2, 0, 1, 2),
+                        offset_select = List(0, 0, 0, 0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw12
+
+        val sw14 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 2,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 14,
+                        config_idx = 0,
+                        curr_num_util = 0,
+                        sources_select = List(0, 0),
+                        offset_select = List(0, 0),
+                        sources_mate_select = 0,
+                        drain_mate_select = 0) 
+        cfg += sw14
+
+        val sw15_1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 15,
+                        config_idx = 1,
+                        curr_num_util = 1,
+                        sources_select = List(0, 0, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw15_1
+        val sw15_2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 15,
+                        config_idx = 0,
+                        curr_num_util = 1,
+                        sources_select = List(0, 0, 1),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw15_2
+
+        val sw16_1 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 16,
+                        config_idx = 1,
+                        curr_num_util = 1,
+                        sources_select = List(1, 1, 0),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw16_1
+        val sw16_2 = swCfgGen(num_node,
+                        swp.max_util,
+                        num_outport = 3,
+                        p(CompKey).data_width/p(CompKey).granularity,
+                        swp.max_delay,
+                        p(CompKey).flow_control,  
+                        p(CoreKey).configBits,  
+                        node_id = 16,
+                        config_idx = 0,
+                        curr_num_util = 1,
+                        sources_select = List(1, 1, 2),
+                        offset_select = List(0, 0, 0),
+                        sources_mate_select = 1,
+                        drain_mate_select = 0) 
+        cfg += sw16_2
+        // "instructions" : [ "Add", "Mul" ]
+        val pe4_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,2),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe4_mul
+
+        val pe4_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(4,3),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe4_add
+
+        val pe4_out = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 2,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 4,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe4_out
+
+        val pe11_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,2),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe11_mul
+
+        val pe11_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,4),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe11_add
+
+        val pe11_out = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 2,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 11,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe11_out
+
+        val pe6_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,2),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe6_mul
+
+        val pe6_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,4),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe6_add
+
+        val pe6_out = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 2,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 6,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe6_out
+
+        val pe13_mul = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 0,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(1,2),
+                            operand_delay = List(0,0),
+                            opcode = 2,
+                            offset_select = 0,
+                            output_select = 4,
+                            output_broadcast = 0)
+        cfg += pe13_mul
+
+        val pe13_add = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 1,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,4),
+                            operand_delay = List(0,0),
+                            opcode = 1,
+                            offset_select = 0,
+                            output_select = 3,
+                            output_broadcast = 0)
+        cfg += pe13_add
+
+        val pe13_out = peCfgGen(num_node = num_node,
+                           max_util = pep.max_util,
+                            num_inport = 2,
+                            num_outport = 2,
+                            decomposer = p(CompKey).data_width/p(CompKey).granularity,
+                            max_delay = pep.max_delay,
+                            flow_control = p(CompKey).flow_control,  
+                            config_width = p(CoreKey).configBits,    
+                            config_index = 2,
+                            instructions = List("Add", "Mul"),
+                            numRegs = p(CompKey).peParams.reg_file_size,
+                            curr_num_util = 2,
+                            node_id = 13,
+                            static_dynamic_mode = 0,
+                            static_pointer = 0,
+                            operand_source = List(3,0),
+                            operand_delay = List(0,0),
+                            opcode = 0,
+                            offset_select = 0,
+                            output_select = 2,
+                            output_broadcast = 0)
+        cfg += pe13_out
+
+
+        val cfgByte = ArrayBuffer[Int]()
+        // println(s" cfgByte length = ${cfgByte.length}")
+        for(idx <- 0 until cfg.toArray.length){
+            
+            val tmpByte = BigIntUtil(cfg(idx)).decompose(8)//.reverse cfg(idx).toByteArray.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+            cfgByte ++= tmpInt
+            println(s" cfg(${idx}) length = ${cfg(idx).toString(16)}")
+        }
+        // println(s" cfgByte- configure = ${cfgByte.mkString(", ")}")
+        cfgByte
+    }
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////        inp1 pass through           ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+
+    // 4x4 matrix
+    def inp1passThrourghAffConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 20,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(2,2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen.mkString(", ")}")
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen(0).toString(16)}")
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen(1).toString(16)}")
+        for(idx <- 0 until inp1Addrgen.length){
+            val tmp_1_Byte = BigIntUtil(inp1Addrgen(idx)).decompose(8)
+            // println(s" inp1Addrgen(${idx}) = 0x${inp1Addrgen(idx).toString(16)}")
+            // println(s" inp1Addrgen(${idx}) = ${tmp_1_Byte.mkString(", ")}")
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx_0 <- tmp_1_Byte){
+                tmpInt += idx_0.toInt
+            } 
+            for(idx_1 <- 0 until tmpInt.length){
+                // println(s" idx_1 = 0x${BigInt(tmpInt(idx_1)).toString(16)}")
+            }
+        }
+        val in2trans: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2trans.toBuffer
+        // println(s" in2trans- configure: ${in2trans.mkString(", ")}")
+        for(idx <- 0 until in2trans.length){
+            // println(s" in2trans(${idx}) = 0x${in2trans(idx).toString(16)}")
+        }
+        val trans2comp: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2), ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                schStartAddr = ListBuffer(4,4),
+                                                mode=0)
+        aff ++= trans2comp.toBuffer
+        // println(s" trans2comp- configure: ${trans2comp.mkString(", ")}")
+        for(idx <- 0 until trans2comp.length){
+            // println(s" trans2comp(${idx}) = 0x${trans2comp(idx).toString(16)}")
+        }
+        val transPortSel: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),
+                                                schStrides = ListBuffer(ListBuffer(1,1)),
+                                                schStartAddr = ListBuffer(4),
+                                                mode=1)
+        aff ++= transPortSel.toBuffer
+        // println(s" transPortSel- configure: ${transPortSel.mkString(", ")}")
+        for(idx <- 0 until transPortSel.length){
+            // println(s" transPortSel(${idx}) = 0x${transPortSel(idx).toString(16)}")
+        }
+        val comp2agg: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(4,4),ListBuffer(4,4)),
+                                                schStartAddr = ListBuffer(4,4),
+                                                mode=0)
+        aff ++= comp2agg.toBuffer
+        // println(s" comp2agg- configure: ${comp2agg.mkString(", ")}")
+        for(idx <- 0 until comp2agg.length){
+            // println(s" comp2agg(${idx}) = 0x${comp2agg(idx).toString(16)}")
+        }
+        val aggr2out: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(4,4),ListBuffer(4,4)),
+                                                schStartAddr = ListBuffer(4,4),
+                                                mode=0)
+        aff ++= aggr2out.toBuffer
+        // println(s" aggr2out- configure: ${aggr2out.mkString(", ")}")
+        for(idx <- 0 until aggr2out.length){
+            // println(s" aggr2out(${idx}) = 0x${aggr2out(idx).toString(16)}")
+        }
+        val aggrPortSel: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),                           
+                                                schStrides = ListBuffer(ListBuffer(4,4)),
+                                                schStartAddr = ListBuffer(4),
+                                                mode=1)
+        aff ++= aggrPortSel.toBuffer
+        // println(s" aggrPortSel- configure: ${aggrPortSel.mkString(", ")}")
+        for(idx <- 0 until aggrPortSel.length){
+            // println(s" aggrPortSel(${idx}) = 0x${aggrPortSel(idx).toString(16)}")
+        }
+        val out1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 22,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(1,1),
+                                                                schStartAddr = 0)
+        aff ++= out1Addrgen.toBuffer
+        // println(s" out1Addrgen- configure: ${out1Addrgen.mkString(", ")}")
+        for(idx <- 0 until out1Addrgen.length){
+            // println(s" out1Addrgen(${idx}) = 0x${out1Addrgen(idx).toString(16)}")
+        }
+        // println(s" aff- configure length = ${aff.length}")
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////         add tree dataflow          ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def inp1AddTreeConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 20,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(4,4),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(2,2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen.mkString(", ")}")
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen(0).toString(16)}")
+        // println(s" inp1Addrgen- configure: ${inp1Addrgen(1).toString(16)}")
+        for(idx <- 0 until inp1Addrgen.length){
+            val tmp_1_Byte = BigIntUtil(inp1Addrgen(idx)).decompose(8)
+            // println(s" inp1Addrgen(${idx}) = 0x${inp1Addrgen(idx).toString(16)}")
+            // println(s" inp1Addrgen(${idx}) = ${tmp_1_Byte.mkString(", ")}")
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx_0 <- tmp_1_Byte){
+                tmpInt += idx_0.toInt
+            } 
+            for(idx_1 <- 0 until tmpInt.length){
+                // println(s" idx_1 = 0x${BigInt(tmpInt(idx_1)).toString(16)}")
+            }
+        }
+        val in2trans: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(4,4),ListBuffer(4,4)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2trans.toBuffer
+        // println(s" in2trans- configure: ${in2trans.mkString(", ")}")
+        for(idx <- 0 until in2trans.length){
+            // println(s" in2trans(${idx}) = 0x${in2trans(idx).toString(16)}")
+        }
+        val trans2comp: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(4,4), ListBuffer(4,4)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(6,6),ListBuffer(6,6)),
+                                                schStartAddr = ListBuffer(16,16),
+                                                mode=0)
+        aff ++= trans2comp.toBuffer
+        // println(s" trans2comp- configure: ${trans2comp.mkString(", ")}")
+        for(idx <- 0 until trans2comp.length){
+            // println(s" trans2comp(${idx}) = 0x${trans2comp(idx).toString(16)}")
+        }
+        val transPortSel: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(4,4)),
+                                                forDimensionality = ListBuffer(2),
+                                                schStrides = ListBuffer(ListBuffer(6,6)),
+                                                schStartAddr = ListBuffer(16),
+                                                mode=1)
+        aff ++= transPortSel.toBuffer
+        // println(s" transPortSel- configure: ${transPortSel.mkString(", ")}")
+        for(idx <- 0 until transPortSel.length){
+            // println(s" transPortSel(${idx}) = 0x${transPortSel(idx).toString(16)}")
+        }
+        val comp2agg: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(0,0),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0,0),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(0,2),                        
+                                                schStrides = ListBuffer(ListBuffer(0,0),ListBuffer(12,12)),
+                                                schStartAddr = ListBuffer(0,20),
+                                                mode=0)
+        aff ++= comp2agg.toBuffer
+        // println(s" comp2agg- configure: ${comp2agg.mkString(", ")}")
+        for(idx <- 0 until comp2agg.length){
+            // println(s" comp2agg(${idx}) = 0x${comp2agg(idx).toString(16)}")
+        }
+        val aggr2out: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(0,0),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(20,20),ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(30,30),
+                                                mode=0)
+        aff ++= aggr2out.toBuffer
+        // println(s" aggr2out- configure: ${aggr2out.mkString(", ")}")
+        for(idx <- 0 until aggr2out.length){
+            // println(s" aggr2out(${idx}) = 0x${aggr2out(idx).toString(16)}")
+        }
+        val aggrPortSel: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(0,0)),
+                                                addrStartAddr = ListBuffer(1),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),                           
+                                                schStrides = ListBuffer(ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(30),
+                                                mode=0)
+        aff ++= aggrPortSel.toBuffer
+        // println(s" aggrPortSel- configure: ${aggrPortSel.mkString(", ")}")
+        for(idx <- 0 until aggrPortSel.length){
+            // println(s" aggrPortSel(${idx}) = 0x${aggrPortSel(idx).toString(16)}")
+        }
+        val out1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 22,
+                                                                addrStrides = ListBuffer(1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2),
+                                                                forDimensionality = 1,
+                                                                schStrides = ListBuffer(1,1),
+                                                                schStartAddr = 0)
+        aff ++= out1Addrgen.toBuffer
+        // println(s" out1Addrgen- configure: ${out1Addrgen.mkString(", ")}")
+        for(idx <- 0 until out1Addrgen.length){
+            // println(s" out1Addrgen(${idx}) = 0x${out1Addrgen(idx).toString(16)}")
+        }
+        // println(s" aff- configure length = ${aff.length}")
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////      weight Station dataflow       ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def WSLoadWeightConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 21,
+                                                                addrStrides = ListBuffer(1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(0),
+                                                                forDimensionality = 1,
+                                                                schStrides = ListBuffer(2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+
+        val in2trans: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0),ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1,1),                        
+                                                schStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2trans.toBuffer
+
+        val trans2comp: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0), ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1,1),                        
+                                                schStrides = ListBuffer(ListBuffer(4),ListBuffer(4)),
+                                                schStartAddr = ListBuffer(4,4),
+                                                mode=0)
+        aff ++= trans2comp.toBuffer
+
+        val transPortSel: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1),
+                                                schStrides = ListBuffer(ListBuffer(4,4)),
+                                                schStartAddr = ListBuffer(4),
+                                                mode=1)
+        aff ++= transPortSel.toBuffer
+
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+
+
+    def WSExeConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 20,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(2,2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+
+        val in2trans: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2trans.toBuffer
+
+        val trans2comp: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2), ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(20,20),ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16,16),
+                                                mode=0)
+        aff ++= trans2comp.toBuffer
+
+        val transPortSel: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),
+                                                schStrides = ListBuffer(ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16),
+                                                mode=1)
+        aff ++= transPortSel.toBuffer
+
+        val comp2agg: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(12,12),ListBuffer(12,12)),
+                                                schStartAddr = ListBuffer(16,16),
+                                                mode=0)
+        aff ++= comp2agg.toBuffer
+
+        val aggr2out: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(24,24),ListBuffer(24,24)),
+                                                schStartAddr = ListBuffer(20,20),
+                                                mode=0)
+        aff ++= aggr2out.toBuffer
+
+        val aggrPortSel: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),                           
+                                                schStrides = ListBuffer(ListBuffer(24,24)),
+                                                schStartAddr = ListBuffer(20),
+                                                mode=1)
+        aff ++= aggrPortSel.toBuffer
+
+        val out1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 22,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(1,1),
+                                                                schStartAddr = 0)
+        aff ++= out1Addrgen.toBuffer
+
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+
+    /**
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ////////      output Station dataflow       ///////////
+      * ////////                                    ///////////
+      * ////////                                    ///////////
+      * ///////////////////////////////////////////////////////
+      * ///////////////////////////////////////////////////////
+      */
+    def OSLoadWeightConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 21,
+                                                                addrStrides = ListBuffer(1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(0),
+                                                                forDimensionality = 1,
+                                                                schStrides = ListBuffer(2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+
+        val in2trans: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0),ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1,1),                        
+                                                schStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2trans.toBuffer
+
+        val trans2comp: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1),ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0), ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1,1),                        
+                                                schStrides = ListBuffer(ListBuffer(4),ListBuffer(4)),
+                                                schStartAddr = ListBuffer(4,4),
+                                                mode=0)
+        aff ++= trans2comp.toBuffer
+
+        val transPortSel: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(0)),
+                                                forDimensionality = ListBuffer(1),
+                                                schStrides = ListBuffer(ListBuffer(4,4)),
+                                                schStartAddr = ListBuffer(4),
+                                                mode=1)
+        aff ++= transPortSel.toBuffer
+
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+
+
+    def OSExeConfig={
+        var aff = ArrayBuffer[BigInt]()
+        val inp1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 20,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(2,2),
+                                                                schStartAddr = 0)
+        aff ++= inp1Addrgen.toBuffer
+
+        val inp2Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 21,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(2,2),
+                                                                schStartAddr = 0)
+        aff ++= inp2Addrgen.toBuffer
+
+        val in1ToTrans1: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in1ToTrans1.toBuffer
+
+        val trans1ToComp: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2), ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(20,20),ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16,32),
+                                                mode=0)
+        aff ++= trans1ToComp.toBuffer
+
+        val trans1PortSel: IndexedSeq[BigInt] = affCfgGen(id = 17,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),
+                                                schStrides = ListBuffer(ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16),
+                                                mode=1)
+        aff ++= trans1PortSel.toBuffer
+
+        val in2ToTrans2: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                schStartAddr = ListBuffer(0,0),
+                                                mode=0)
+        aff ++= in2ToTrans2.toBuffer
+
+        val trans2ToComp: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2), ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(20,20),ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16,32),
+                                                mode=0)
+        aff ++= trans2ToComp.toBuffer
+
+        val trans2PortSel: IndexedSeq[BigInt] = affCfgGen(id = 18,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).transParams.config_type,
+                                                mask_bits = p(MemKey).transParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).transParams.ndim,
+                                                addr_width = p(MemKey).transParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),
+                                                schStrides = ListBuffer(ListBuffer(20,20)),
+                                                schStartAddr = ListBuffer(16),
+                                                mode=1)
+        aff ++= trans2PortSel.toBuffer
+
+        val comp2agg: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 0,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,511,1),ListBuffer(1,511,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(0,0,6),ListBuffer(0,0,6)),
+                                                forDimensionality = ListBuffer(3,3),                        
+                                                schStrides = ListBuffer(ListBuffer(12,12,12),ListBuffer(12,12,12)),
+                                                schStartAddr = ListBuffer(16,16),
+                                                mode=0)
+        aff ++= comp2agg.toBuffer
+
+        val aggr2out: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 1,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 2,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0,0),
+                                                forRange = ListBuffer(ListBuffer(2,2),ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2,2),                        
+                                                schStrides = ListBuffer(ListBuffer(50,50),ListBuffer(50,50)),
+                                                schStartAddr = ListBuffer(20,20),
+                                                mode=0)
+        aff ++= aggr2out.toBuffer
+
+        val aggrPortSel: IndexedSeq[BigInt] = affCfgGen(id = 19,
+                                                num_node = num_node,
+                                                cfg_type = 2,
+                                                num_cfg_type = p(MemKey).aggrParams.config_type,
+                                                mask_bits = p(MemKey).aggrParams.mask_bits,
+                                                num_ports = 1,
+                                                max_dim = p(MemKey).aggrParams.ndim,
+                                                addr_width = p(MemKey).aggrParams.addr_width,
+                                                config_width = p(CoreKey).configBits,
+                                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                                addrStartAddr = ListBuffer(0),
+                                                forRange = ListBuffer(ListBuffer(2,2)),
+                                                forDimensionality = ListBuffer(2),                           
+                                                schStrides = ListBuffer(ListBuffer(50,50)),
+                                                schStartAddr = ListBuffer(20),
+                                                mode=1)
+        aff ++= aggrPortSel.toBuffer
+
+        val out1Addrgen: IndexedSeq[BigInt] = addrGenAffCfgGen(num_node = num_node,
+                                                                mask_bits = p(CoreKey).maskBits,
+                                                                max_dim = p(CoreKey).compDim,
+                                                                memAddrBits = log2Ceil(p(CoreKey).spmMemDepth),
+                                                                config_width = p(CoreKey).configBits,
+                                                                id = 22,
+                                                                addrStrides = ListBuffer(1,1),
+                                                                addrStartAddr = 0,
+                                                                forRange = ListBuffer(2,2),
+                                                                forDimensionality = 2,
+                                                                schStrides = ListBuffer(1,1),
+                                                                schStartAddr = 0)
+        aff ++= out1Addrgen.toBuffer
+
+        val affByte = ArrayBuffer[Int]()
+        for(idx <- 0 until aff.toArray.length){
+            val tmpByte = BigIntUtil(aff(idx)).decompose(8)//.reverse
+            val tmpInt = ArrayBuffer[Int]()
+            for(idx <- tmpByte){tmpInt += idx.toInt} 
+            affByte ++= tmpInt
+        }
+        affByte
+    }
+
+
+}

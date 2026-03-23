@@ -1,0 +1,413 @@
+package unittest.top
+
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import chisel3.iotesters.PeekPokeTester
+import scala.math._
+import scala.util.Random._
+import rsat.top._
+import rsat.util.config._
+import rsat.mem.module._
+import rsat.mem._
+import rsat.comp._
+import rsat.ctrl._
+import unittest.util._
+import unittest.util.CgraTestUtil._
+import unittest.configGen
+import rsat.top._
+import rsat.IR.IRreader.readIR
+import rsat.ctrl.ISAConstants._
+import scala.collection.mutable.ArrayBuffer
+import scala.collection.mutable.Map
+
+
+
+class TestTopSingInpAddTree(c: DefualtCGRAFabric, 
+                    config: String,
+                    hasIn1: Boolean = false,
+                    hasIn2: Boolean = false,
+                    hasOut1: Boolean = false,
+                    hasOut2: Boolean = false,
+                    in1Port: Int = 0,
+                    in2Port: Int = 0,
+                    out1Port: Int = 0,
+                    out2Port: Int = 0) extends PeekPokeTester(c) {
+
+  implicit val p = c.p 
+
+  // Run computation
+
+  val vp = c.p(CoreKey).ctrlParams
+  val mp = c.p(CoreKey).memParams
+
+  val bitSize = 8 // data bitwidth, just for smaller numbers to print
+  val cmdNb = vp.nCtrl + vp.nECnt + vp.nVals + (if (mp.addrBits == 32 ) vp.nPtrs else 2 * vp.nPtrs)
+  val cmdSizeByte = vp.regBits / 8
+
+  val strbSize = p(CoreKey).hostParams.strbBits
+
+  println(s"-I- Running Core configBits=${p(CoreKey).configBits}, dataBits=${p(CompKey).data_width}, Configure array size=${in1Port}x${in2Port}, hasIn1=${hasIn1}, hasIn2=${hasIn2}, hasOut1=${hasOut1}, hasOut2=${hasOut2}  ")
+  
+  val memManager = new GeneralMemRead (tester = this, s"MemTrace.json")
+
+  val mesh_cfgInfo = new meshCfg
+  val aff: ArrayBuffer[Int] = config match {
+            // case "demo4x4" => demo4x4_cfgInfo.inp1passThrourghAffConfig 
+            // case "demo" => demo_cfgInfo.inp1passThrourghAffConfig 
+            case "demoMesh" => mesh_cfgInfo.inp1AddTreeConfig 
+            case  _  => ArrayBuffer[Int]()
+        }
+  val aff_array_size =  aff.length/8
+  require(aff_array_size > 0, s"it is no affine configure infomation")
+
+  val cfg: ArrayBuffer[Int] = config match {
+            // case "demo4x4" => demo4x4_cfgInfo.inp1passThrourgh 
+            // case "demo" => demo_cfgInfo.inp1passThrourgh 
+            case "demoMesh" => mesh_cfgInfo.inp1AddTree 
+            case  _  => ArrayBuffer[Int]()
+        }
+  val cfg_array_size =  cfg.length/8
+  require(aff_array_size > 0, s"it is no compute configure infomation")
+
+  //Fill with data
+
+  val inp1ISize: Int = 8
+  val inp12KSize: Int = 8
+  val inp2JSize: Int = 8
+  val tensorSize: Int = 4
+
+  val configBits = c.p(CoreKey).configBits 
+  
+  val dataBits:Int = c.p(CompKey).data_width
+
+  val r = new scala.util.Random
+  val matrixInp1 = ArrayBuffer[Int]()
+  for(i <- 0 until inp1ISize){
+    for(j <- 0 until inp12KSize){
+      val random_value = r.nextInt(pow(2, bitSize-1).toInt)
+      val tmpByte = BigIntUtil(random_value).decompose(dataBits/8,8)
+      // println(s"tympByte = ${random_value}, tmpByte = ${tmpByte.mkString(", ")}")
+      val tmpInt = ArrayBuffer[Int]()
+      for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+      matrixInp1 ++= tmpInt
+    }
+  }
+  val matrixInp2 = ArrayBuffer[Int]()
+  for(i <- 0 until inp1ISize){
+    for(j <- 0 until inp12KSize){
+      val tmpByte = BigIntUtil(r.nextInt(pow(2, bitSize-1).toInt)).decompose(dataBits/8,8)
+      val tmpInt = ArrayBuffer[Int]()
+      for(idx <- 0 until tmpByte.toArray.length){tmpInt += tmpByte(idx).toInt} 
+      matrixInp2 ++= tmpInt
+    }
+  }
+  // val matrixInp1 = Array.fill(inp1ISize * inp12KSize * 8) { r.nextInt(pow(2, bitSize-1).toInt) }
+  // val matrixInp2 = Array.fill(inp12KSize * inp2JSize * 8) { r.nextInt(pow(2, bitSize-1).toInt) }
+  // val inp1Ten = memManager.tensorize(vector = matrixInp1.toArray, /* input matrix */
+  //                                   width   = in1Port,    /* tensor width */
+  //                                   height  = tensorSize, /* tensor height */
+  //                                   common  = inp1ISize    /* matrix width */
+  //                                   )
+
+  // val inp2Ten = memManager.tensorize(vector = matrixInp2.toArray, /* input matrix */
+  //                                   width   = tensorSize, /* tensor width */
+  //                                   height  = in2Port,    /* tensor height */
+  //                                   common  = inp12KSize    /* matrix width */
+  //                                   )
+  val inp1Ten = matrixInp1.toArray
+  val inp2Ten = matrixInp2.toArray
+
+  val instr  = Array.fill(16*1024) {0}
+  val out1Ten = Array.fill(inp1ISize * inp2JSize * 8) { 0 }
+  val out2Ten = Array.fill(inp1ISize * inp2JSize * 8) { 0 }
+  aff ++= ArrayBuffer.fill(16*1024-(aff_array_size*8)){ 0 }
+  val affTen = aff.toArray
+  cfg ++= ArrayBuffer.fill(16*1024-(cfg_array_size*8)){ 0 }
+  val cfgTen = cfg.toArray
+
+  val rsatCommands  = Array.fill(cmdSizeByte*cmdNb) {0}
+  
+  // Align adress to tensor/uop size as dram_offset is in respective units 
+  val inp1BeginDram = 0
+  val inp2BeginDram = ceil((inp1BeginDram + inp1Ten.length)/(in1Port*dataBits/8)).toInt
+  val out1BeginDram = ceil((inp2BeginDram*(in1Port*dataBits/8) + inp2Ten.length)/(in2Port*dataBits/8)).toInt
+  val out2BeginDram = ceil((out1BeginDram*(in2Port*dataBits/8) + out1Ten.length)/(out1Port*dataBits/8)).toInt
+  val affBeginDram = ceil((out2BeginDram*(out1Port*dataBits/8) + out2Ten.length)/(out2Port*dataBits/8)).toInt
+  val cfgBeginDram = ceil((affBeginDram*(configBits/8) + affTen.length)/(configBits/8)).toInt
+  val insBeginDram = cfgBeginDram*(configBits/8) + cfgTen.length
+
+  val cmdBeginDram = insBeginDram + instr.length
+  val memory = Array.fill(cmdBeginDram*8 + cmdNb*cmdSizeByte){0}
+  val cmdStrb = Array.fill(cmdNb*cmdSizeByte){1}
+  Array.copy(inp1Ten, 0, memory, inp1BeginDram*(in1Port*dataBits/8), inp1Ten.length)
+  Array.copy(inp2Ten, 0, memory, inp2BeginDram*(in2Port*dataBits/8), inp2Ten.length)
+  Array.copy(out1Ten, 0, memory, out1BeginDram*(out1Port*dataBits/8), out1Ten.length)
+  Array.copy(out2Ten, 0, memory, out2BeginDram*(out2Port*dataBits/8), out2Ten.length)
+  Array.copy(affTen, 0, memory, affBeginDram*(configBits/8), affTen.length)
+  Array.copy(cfgTen, 0, memory, cfgBeginDram*(configBits/8), cfgTen.length)
+  println(s"-D-  baddr: \n " +
+          s" inp1BeginDram ${BigInt(inp1BeginDram).toString(2)}:${inp1Ten.length} \n" +
+          s" inp2BeginDram ${BigInt(inp2BeginDram).toString(10)}:${inp2Ten.length} \n" +
+          s" out1BeginDram ${BigInt(out1BeginDram).toString(10)}:${out1Ten.length} \n" +
+          s" out2BeginDram ${BigInt(out2BeginDram).toString(10)}:${out2Ten.length} \n" +
+          s" affBeginDram ${BigInt(affBeginDram).toString(10)}:${affTen.length} \n" +
+          s" cfgBeginDram ${BigInt(cfgBeginDram).toString(10)}:${cfgTen.length} \n" +
+          s" insBeginDram ${BigInt(insBeginDram).toString(10)}:${instr.length}"
+         )
+  val instCount = genInstr()
+  println(s"-D- inst count=${instCount}")
+  println(s"${log2Ceil(1*64/8)}")
+  // val ptrBaseAddr = List()
+  memManager.genRSATCommands(memory, cmdBeginDram, instCount, insBeginDram)
+  // println(s"mem:\n ${memory.mkString("  ")}")
+  
+  val readerState = new  DRAMReadStateData (name = "axi",   /* memory name for printing */ 
+                                        validDataSignal = c.io.mem.r.valid, /* chisel name to poke data valid */
+                                        readyDataSignal = c.io.mem.r.ready, /* chisel name to poke data valid */
+                                        dataSignal = c.io.mem.r.bits.data, /* chisel name to poke data */
+                                        dataTagSignal = c.io.mem.r.bits.id, /* chisel name to poke data */
+                                        dataLstSignal = c.io.mem.r.bits.last, /* chisel name to peek index*/
+                                        validIdxSignal = c.io.mem.ar.valid, /* chisel name to peek index valid */
+                                        readyIdxSignal = c.io.mem.ar.ready, /* chisel name to poke data valid */
+                                        idxSignal = c.io.mem.ar.bits.addr, /* chisel name to peek index*/
+                                        lenSignal = c.io.mem.ar.bits.len, /* chisel name to peek index*/
+                                        tagSignal = c.io.mem.ar.bits.id, /* chisel name to peek index*/
+                                        latency = () => 7 /* chisel name to peek index*/
+                                        )  
+  val writerState = new  DRAMWriteStateData (name = "axi",   /* memory name for printing */ 
+                                        validDataSignal = c.io.mem.w.valid, /* chisel name to poke data valid */
+                                        readyDataSignal = c.io.mem.w.ready, /* chisel name to poke data valid */
+                                        dataSignal = c.io.mem.w.bits.data, /* chisel name to poke data */
+                                        strbSignal = c.io.mem.w.bits.strb, /* chisel name to poke data */
+                                        validCmdSignal = c.io.mem.aw.valid, /* chisel name to peek index valid */
+                                        readyCmdSignal = c.io.mem.aw.ready, /* chisel name to poke data valid */
+                                        dataCmdSignal = c.io.mem.aw.bits.addr, /* chisel name to peek index*/
+                                        lenSignal = c.io.mem.aw.bits.len, /* chisel name to peek index*/
+                                        ackSignal = c.io.mem.b.valid, /* chisel name to poke ack*/
+                                        latency = () => 7 /* chisel name to peek index*/
+                                        )  
+  val commandsState = new  RSATWriteStateData ( 
+                                        validDataSignal = c.io.host.w.valid, /* chisel name to poke data valid */
+                                        readyDataSignal = c.io.host.w.ready, /* chisel name to poke data valid */
+                                        dataSignal = c.io.host.w.bits.data, /* chisel name to poke data */
+                                        strbSignal = c.io.host.w.bits.strb, /* chisel name to poke data */
+                                        validCmdSignal = c.io.host.aw.valid, /* chisel name to peek index valid */
+                                        readyCmdSignal = c.io.host.aw.ready, /* chisel name to poke data valid */
+                                        dataCmdSignal = c.io.host.aw.bits.addr, /* chisel name to peek index*/
+                                        latency = () => 7 /* chisel name to peek index*/
+                                        )  
+  val executionState = new  RSATCommStateData ( 
+                                        validDataSignal = c.io.host.r.valid, /* chisel name to poke data valid */
+                                        readyDataSignal = c.io.host.r.ready, /* chisel name to poke data valid */
+                                        dataSignal = c.io.host.r.bits.data, /* chisel name to poke data */
+                                        validCmdSignal = c.io.host.ar.valid, /* chisel name to peek index valid */
+                                        readyCmdSignal = c.io.host.ar.ready, /* chisel name to poke data valid */
+                                        dataCmdSignal = c.io.host.ar.bits.addr, /* chisel name to peek index*/
+                                        latency = () => 7 /* chisel name to peek index*/
+                                        )  
+  
+  runCompute()
+  memManager.end()
+  
+  // compare with software matrix multiplication
+  // tensorize output to match vta output
+  // val refResult = memManager.tensorize(memManager.tensorize(memManager.gemmRef(matrixA, matrixB, matrixAcc, commonSize, inpSize, wgtSize)
+  //                                                           , wgtTzrSize, batch,  wgtSize),
+  //                                      wgtSize/fctrWgt*batch, inpSize/fctrInp/batch, wgtSize * batch) // serialize clusters
+  // for (idx1 <- 0 until inpSize) {
+  //     for (idx2 <- 0 until wgtSize) {
+  //       require(memory(strBeginDram*wgtTzrSize*batch + idx1 * wgtSize+ idx2) == refResult(idx1 * wgtSize+ idx2),
+  //           s"-F- GEMM failed golden($idx1,$idx2)" +
+  //           s"=${refResult(idx1 * wgtSize+ idx2)} != ${memory(strBeginDram*wgtTzrSize*batch + idx1 * wgtSize+ idx2)}")
+  //     }
+  //   }
+  
+  
+  def runCompute () = {
+    
+//    poke(c.io.ctrl.launch, 1)
+//    poke(c.io.ctrl.vals(0), instCount) // how many instructions to read
+ //   poke(c.io.ctrl.ptrs(0), insBeginDram) // baddr instr
+ //   poke(c.io.ctrl.ptrs(1), 0) // baddr uop
+ //   poke(c.io.ctrl.ptrs(2), 0) // baddr inp
+ //   poke(c.io.ctrl.ptrs(3), 0) // baddr wgt
+ //   poke(c.io.ctrl.ptrs(4), 0) // baddr acc
+ //   poke(c.io.ctrl.ptrs(5), 0) // wr baddr store
+    poke(c.io.host.b.ready, 1) // wr baddr store
+    step(1)
+    var clk = 1
+    var doCycle = true 
+    while (doCycle) {
+      clk += 1
+      step(1)
+      //println(s"Step $clk")
+      memManager.readDram(memory, readerState) 
+      memManager.writeDram(memory, writerState) 
+      memManager.writeRSAT(memory, cmdStrb, cmdBeginDram, cmdNb, cmdSizeByte, commandsState)
+      
+      val reg0Data = memManager.checkHost(0, executionState)
+      if(reg0Data == 2) {
+        println(s"reg0Data = ${reg0Data}")
+        doCycle = false
+        println(s"RSAT Execution Done")
+      }
+      if (clk > 1000) {
+        memManager.end()
+        doCycle = false
+        require(false, "-F- Too many iterations")
+      }
+      if (clk > 800) {
+       doCycle = false
+      }
+    }
+  }
+   
+   // Instructions ordering:
+  // store - any store op
+  // load - load op to inp or configure information
+  // compute -- all others
+  // g2s  do store
+  // s2g  do compute
+  // g2l  do load
+  // l2g  do compute
+  // compute push_next g2s ++
+  // store pop_prev g2s--
+  // store push_prev s2g ++
+  // compute pop_next s2g --
+  // compute push_prev g2l ++
+  // load pop_next g2l --
+  // load push_next l2g ++
+  // compute pop_prev l2g --
+
+  def genInstr() = {
+    val inp1Begin = 0 // 1st tensor index in scratchpad
+    val inp2Begin = 0 // 1st tensor index in scratchpad
+    val out1Begin = 0 // 1st tensor index in scratchpad
+    val out2Begin = 0 // 1st tensor index in scratchpad
+    
+    val affBegin = 0 // 1st tensor index in scratchpad
+    val cfgBegin = 0 // 1st tensor index in scratchpad
+
+    // val inp1TSize = ceil(inp1Size / in1Port.toFloat).toInt
+    // val inp2TSize = ceil(inp2Size / in2Port.toFloat).toInt
+    // val commonTSize = inp2TSize
+    val instBytes = INST_BITS/8
+
+    var instCnt = 0
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = 1,
+                   xsize = aff_array_size,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = affBeginDram, 
+                   sram_offset = affBegin, // scratchpad idx
+                   id = memManager.memId("aff"), 
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = 1,
+                   xsize = cfg_array_size,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = cfgBeginDram, 
+                   sram_offset = cfgBegin, // scratchpad idx
+                   id = memManager.memId("cfg"), 
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                   xpad_1 = 0,
+                   xpad_0 = 0,
+                   ypad_1 = 0,
+                   ypad_0 = 0,
+                   xstride = inp1ISize * inp12KSize,
+                   xsize = inp1ISize * inp12KSize,
+                   ysize = 1,
+                   empty_0 = 0,
+                   is_min_pad_value = 0,
+                   dram_offset = inp1BeginDram, 
+                   sram_offset = inp1Begin, // scratchpad idx
+                   id = memManager.memId("inp1"), 
+                   push_next = 1,
+                   push_prev = 0,
+                   pop_next = 0,
+                   pop_prev = 0,
+                   op = memManager.taskId("load") // load
+                   ))
+    instCnt += 1
+
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.compInst(
+                empty_1 = 0, 
+                cfg_size = cfg_array_size, 
+                cfg_sram_offset = cfgBegin, 
+                loadInp2 = 0, 
+                loadInp1 = 1,
+                sinkMem = 3, 
+                empty_0 = 0,
+                aff_size = aff_array_size,               
+                aff_sram_offset = affBegin, 
+                id = 0, 
+                push_next = 1,
+                push_prev = 0,
+                pop_next = 0,
+                pop_prev = 1,
+                memManager.taskId("comp")   
+                ))
+                    
+    instCnt += 1
+    // store out 
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.memInst(
+                 xpad_1 = 0,
+                 xpad_0 = 0,
+                 ypad_1 = 0,
+                 ypad_0 = 0,
+                 xstride = in1Port*tensorSize,
+                 xsize = in1Port*tensorSize,
+                 ysize = 1,
+                 empty_0 = 0,
+                 is_min_pad_value = 0,
+                 dram_offset = out1BeginDram, 
+                 sram_offset = out1Begin, // scratchpad idx
+                 id = memManager.memId("out1"), // not used
+                 push_next = 1,
+                 push_prev = 1, // bock last compute which is finish
+                 pop_next = 0,
+                 pop_prev = 1, 
+                 op = memManager.taskId("store") // store
+                 ))
+    instCnt += 1
+
+    // finish
+    memManager.addAsBytes(memory, memIdx = insBeginDram + instBytes*instCnt, dataBytes = instBytes, memManager.finInst(
+                   push_next = 0,
+                   push_prev = 0,
+                   pop_next = 1,
+                   pop_prev = 0, 
+                   op = memManager.taskId("finish") // finish
+                   ))
+    instCnt += 1
+    instCnt
+  }
+
+}
+class TopSingInpAddTreeMesh extends GenericTest( "Top", (p:Parameters) => new DefualtCGRAFabric(readIR("./fullMeshDemo.json"))(p), (c:DefualtCGRAFabric) => new TestTopSingInpAddTree(c, config="demoMesh", hasIn1 = true, hasIn2 = true, hasOut1 = true, hasOut2 = false, in1Port = 2, in2Port = 2, out1Port = 2, out2Port = 2))

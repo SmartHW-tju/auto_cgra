@@ -1,0 +1,194 @@
+package rsat.mem
+
+import chisel3._
+import chisel3.util._
+import rsat.mem.bundle.{QBCfgInfoWrapper, NxtQBCfgInfoWrapper,TQBBundle}
+import rsat.mem.module.{AffineCtrl}
+import rsat.util.config._
+import rsat.top.config.DefaultConfig
+import rsat.top.dsl.IRPrintable
+import scala.collection.mutable
+import rsat.ctrl.CoreKey
+import rsat.comp.CompKey
+import rsat.mem.MemKey
+
+
+/**
+* @param num_ports
+* @param max_dim
+* @param addr_width
+* @param data_width
+* @param mem_width number of bits in a word
+* @param capacity number of words that can be sotred at an address in SRAM
+*/
+class TransQueueBuffer(prop:mutable.Map[String,Any], debug: Boolean = false)(implicit val p: Parameters) extends Module with IRPrintable{
+
+    apply(prop)
+    val mp = p(MemKey).transParams
+
+    private val id = getValue(getPropByKey("id")).asInstanceOf[Int]
+    private val num_node = getPropByKey("num_node").asInstanceOf[Int]
+    private val num_ports = getPropByKey("num_output").asInstanceOf[Int]
+    
+    private val dataDeleay = mp.mem_latency
+    private val data_width = p(CompKey).data_width
+    private val config_width = p(MemKey).configBits
+    private val max_dim = mp.ndim
+    private val addr_width = mp.addr_width
+    private val trans_height = mp.trans_height
+    private val mask_bits = p(CoreKey).ubAddrBits
+    
+    require(num_node > 1)
+
+
+    val dims_bit: Int = log2Ceil(max_dim)   
+    private val num_id_bit : Int = log2Ceil(num_node)
+    private val cfg_need_bits = (num_ports+1)*(3*max_dim + 2)*addr_width + log2Ceil(max_dim)*(num_ports+1)
+    private val unit_cfg_bits = (config_width - num_id_bit - mask_bits)
+    private val cfg_index = (cfg_need_bits / unit_cfg_bits) + 1
+    require(mask_bits >= log2Ceil(cfg_index), s"mask bits must larger than ${log2Ceil(cfg_index)}")
+
+    val valid: Vec[UInt] = WireInit(VecInit(Seq.fill(num_ports)(0.U(1.W))))
+
+    // create IO
+    val io = IO(new TQBBundle( p(CoreKey).vectorSize, num_ports, data_width, data_width, config_width))
+
+    // -----------------------------------------------------------------------
+    // local parametare
+    val cycleCount = RegInit(0.U(addr_width.W))
+    when(io.flush){
+        cycleCount := 0.U
+    }.elsewhen(io.en){
+        cycleCount := cycleCount + 1.U
+    }
+
+    val configInfoRegs = RegInit(VecInit(Seq.fill(cfg_index)(0.U(unit_cfg_bits.W))))
+
+    // io.config.ready := io.en
+
+    val nxt_config_info = NxtQBCfgInfoWrapper(id, num_node, mask_bits, config_width,
+                                                io.config.valid,
+                                                io.config.bits)
+
+    when(nxt_config_info.config_this){
+        configInfoRegs(nxt_config_info.mask) := nxt_config_info.stored_config_info
+    }
+
+    val transBuffer: Vec[Vec[UInt]] = RegInit(
+        VecInit(Seq.fill(trans_height)(VecInit(Seq.fill(num_ports)((0.U(data_width.W)))))))
+    
+    val writeDataValidPipe = ShiftRegister(io.input_ports.valid, dataDeleay, en = true.B)
+
+    val cfgInfo = QBCfgInfoWrapper(num_ports, max_dim, addr_width, configInfoRegs.asUInt)
+
+    if(debug){
+        when(io.en){
+            printf("cfgInfo config: \n")
+            printf(cfgInfo.toPrintable)       
+        }        
+    }
+
+    //--------------------------------------------------------------------
+    val writeCtrl = Module(new AffineCtrl(max_dim, addr_width))
+
+    val readCtrl = for(i <- 0 until num_ports)yield{
+        val ctrl = Module(new AffineCtrl(max_dim, addr_width))
+        ctrl
+    }
+
+    val writeState = RegInit(false.B)
+    val readState = RegInit(VecInit(Seq.fill(num_ports)(false.B)))
+
+    when(io.flush){
+        writeState := false.B
+    }.elsewhen(writeCtrl.io.done){
+        writeState := true.B
+    }
+    for(i <- 0 until num_ports){
+        when(io.flush){
+            readState(i) := false.B
+        }.elsewhen(readCtrl(i).io.done){
+            readState(i) := false.B
+        }
+    }
+
+    io.done := writeState & readState.asUInt.andR
+
+    for(idx <- 0 until max_dim){
+         writeCtrl.config.addrStrides(idx) := cfgInfo.affAddrStrides(idx)
+    }    
+    for(idx <- 0 until max_dim){
+         writeCtrl.config.forRange(idx) := cfgInfo.affForRange(idx)
+    } 
+    for(idx <- 0 until max_dim){
+         writeCtrl.config.schStrides(idx) := cfgInfo.affSchStrides(idx)
+    } 
+    writeCtrl.config.addrStartAddr := cfgInfo.affAddrStartAddr
+    writeCtrl.config.forDimensionality := cfgInfo.affForDimensionality
+    writeCtrl.config.schStartAddr :=  cfgInfo.affSchStartAddr
+
+    for(port <- 0 until num_ports){
+        for(idx <- 0 until max_dim){
+            readCtrl(port).config.forRange(idx) := cfgInfo.forRange(port)(idx)
+        }
+        readCtrl(port).config.forDimensionality := cfgInfo.forDimensionality(port)
+        for(idx <- 0 until max_dim){
+            readCtrl(port).config.addrStrides(idx) := cfgInfo.addrStrides(port)(idx)
+        }
+        readCtrl(port).config.addrStartAddr := cfgInfo.addrStartAddr(port)
+        for(idx <- 0 until max_dim){
+            readCtrl(port).config.schStrides(idx) := cfgInfo.schStrides(port)(idx)
+        }
+        readCtrl(port).config.schStartAddr := cfgInfo.schStartAddr(port)
+    }
+
+    //-------------------------------------------------------------------
+    writeCtrl.io.valid := io.input_ports.valid
+    writeCtrl.io.schEnable := io.en
+    writeCtrl.io.flush := io.flush
+    writeCtrl.io.cycleCount := cycleCount
+
+    for(port <- 0 until num_ports){
+        readCtrl(port).io.valid := io.en
+        readCtrl(port).io.schEnable := io.en
+        readCtrl(port).io.flush := io.flush
+        readCtrl(port).io.cycleCount := cycleCount
+    }
+
+    // write
+    when(writeDataValidPipe & writeCtrl.io.outValid){
+        transBuffer(writeCtrl.io.addrOut) := io.input_ports.bits
+    }
+    
+    // read
+    for(port <- 0 until num_ports){
+        io.output_ports(port).bits := transBuffer(readCtrl(port).io.addrOut)(port)
+        io.output_ports(port).valid := readCtrl(port).io.outValid
+    }
+    
+
+    // Post process
+    def postprocess(): Unit = {
+        print(this)
+    }
+    
+}
+
+
+object GenTQB extends App{
+
+    implicit val p: Parameters = new DefaultConfig
+
+    val node = mutable.Map[String, Any]()
+    val id: Int = 5
+    val num_node: Int = 10
+    val num_ports: Int = 4
+    val dataDeleay: Int = 0
+
+    node("id") = id
+    node("num_node") = num_node
+    node("num_ports") = num_ports
+    node("dataDeleay") = dataDeleay
+
+  (new chisel3.stage.ChiselStage).emitVerilog(new TransQueueBuffer(node))
+}

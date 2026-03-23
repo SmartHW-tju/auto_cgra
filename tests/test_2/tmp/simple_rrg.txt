@@ -1,0 +1,7076 @@
+vertex PE_6.Pass
+    attr type str PE_6.Pass
+    attr device str Pass
+    attr unit str PE_6.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_6.Add32x2
+    attr type str PE_6.Add32x2
+    attr device str Add32x2
+    attr unit str PE_6.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_6.Mul32x2
+    attr type str PE_6.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_6.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_6.Add32
+    attr type str PE_6.Add32
+    attr device str Add32
+    attr unit str PE_6.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_6.Mul32
+    attr type str PE_6.Mul32
+    attr device str Mul32
+    attr unit str PE_6.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_6.reg_0
+    attr type str PE_6.reg_0
+    attr device str reg
+    attr unit str PE_6.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_1
+    attr type str PE_6.reg_1
+    attr device str reg
+    attr unit str PE_6.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_2
+    attr type str PE_6.reg_2
+    attr device str reg
+    attr unit str PE_6.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_3
+    attr type str PE_6.reg_3
+    attr device str reg
+    attr unit str PE_6.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_4
+    attr type str PE_6.reg_4
+    attr device str reg
+    attr unit str PE_6.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_5
+    attr type str PE_6.reg_5
+    attr device str reg
+    attr unit str PE_6.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_6
+    attr type str PE_6.reg_6
+    attr device str reg
+    attr unit str PE_6.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_7
+    attr type str PE_6.reg_7
+    attr device str reg
+    attr unit str PE_6.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_8
+    attr type str PE_6.reg_8
+    attr device str reg
+    attr unit str PE_6.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_9
+    attr type str PE_6.reg_9
+    attr device str reg
+    attr unit str PE_6.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_10
+    attr type str PE_6.reg_10
+    attr device str reg
+    attr unit str PE_6.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_11
+    attr type str PE_6.reg_11
+    attr device str reg
+    attr unit str PE_6.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_12
+    attr type str PE_6.reg_12
+    attr device str reg
+    attr unit str PE_6.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_13
+    attr type str PE_6.reg_13
+    attr device str reg
+    attr unit str PE_6.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_14
+    attr type str PE_6.reg_14
+    attr device str reg
+    attr unit str PE_6.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.reg_15
+    attr type str PE_6.reg_15
+    attr device str reg
+    attr unit str PE_6.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_6.in
+    attr type str __INPUT_PORT__
+    attr device str PE_6.in
+vertex PE_6.out
+    attr type str __INPUT_PORT__
+    attr device str PE_6.out
+vertex PE_8.Pass
+    attr type str PE_8.Pass
+    attr device str Pass
+    attr unit str PE_8.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_8.Add32x2
+    attr type str PE_8.Add32x2
+    attr device str Add32x2
+    attr unit str PE_8.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_8.Mul32x2
+    attr type str PE_8.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_8.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_8.Add32
+    attr type str PE_8.Add32
+    attr device str Add32
+    attr unit str PE_8.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_8.Mul32
+    attr type str PE_8.Mul32
+    attr device str Mul32
+    attr unit str PE_8.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_8.reg_0
+    attr type str PE_8.reg_0
+    attr device str reg
+    attr unit str PE_8.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_1
+    attr type str PE_8.reg_1
+    attr device str reg
+    attr unit str PE_8.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_2
+    attr type str PE_8.reg_2
+    attr device str reg
+    attr unit str PE_8.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_3
+    attr type str PE_8.reg_3
+    attr device str reg
+    attr unit str PE_8.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_4
+    attr type str PE_8.reg_4
+    attr device str reg
+    attr unit str PE_8.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_5
+    attr type str PE_8.reg_5
+    attr device str reg
+    attr unit str PE_8.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_6
+    attr type str PE_8.reg_6
+    attr device str reg
+    attr unit str PE_8.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_7
+    attr type str PE_8.reg_7
+    attr device str reg
+    attr unit str PE_8.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_8
+    attr type str PE_8.reg_8
+    attr device str reg
+    attr unit str PE_8.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_9
+    attr type str PE_8.reg_9
+    attr device str reg
+    attr unit str PE_8.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_10
+    attr type str PE_8.reg_10
+    attr device str reg
+    attr unit str PE_8.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_11
+    attr type str PE_8.reg_11
+    attr device str reg
+    attr unit str PE_8.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_12
+    attr type str PE_8.reg_12
+    attr device str reg
+    attr unit str PE_8.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_13
+    attr type str PE_8.reg_13
+    attr device str reg
+    attr unit str PE_8.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_14
+    attr type str PE_8.reg_14
+    attr device str reg
+    attr unit str PE_8.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.reg_15
+    attr type str PE_8.reg_15
+    attr device str reg
+    attr unit str PE_8.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_8.in
+    attr type str __INPUT_PORT__
+    attr device str PE_8.in
+vertex PE_8.out
+    attr type str __INPUT_PORT__
+    attr device str PE_8.out
+vertex PE_10.Pass
+    attr type str PE_10.Pass
+    attr device str Pass
+    attr unit str PE_10.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_10.Add32x2
+    attr type str PE_10.Add32x2
+    attr device str Add32x2
+    attr unit str PE_10.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_10.Mul32x2
+    attr type str PE_10.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_10.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_10.Add32
+    attr type str PE_10.Add32
+    attr device str Add32
+    attr unit str PE_10.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_10.Mul32
+    attr type str PE_10.Mul32
+    attr device str Mul32
+    attr unit str PE_10.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_10.reg_0
+    attr type str PE_10.reg_0
+    attr device str reg
+    attr unit str PE_10.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_1
+    attr type str PE_10.reg_1
+    attr device str reg
+    attr unit str PE_10.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_2
+    attr type str PE_10.reg_2
+    attr device str reg
+    attr unit str PE_10.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_3
+    attr type str PE_10.reg_3
+    attr device str reg
+    attr unit str PE_10.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_4
+    attr type str PE_10.reg_4
+    attr device str reg
+    attr unit str PE_10.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_5
+    attr type str PE_10.reg_5
+    attr device str reg
+    attr unit str PE_10.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_6
+    attr type str PE_10.reg_6
+    attr device str reg
+    attr unit str PE_10.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_7
+    attr type str PE_10.reg_7
+    attr device str reg
+    attr unit str PE_10.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_8
+    attr type str PE_10.reg_8
+    attr device str reg
+    attr unit str PE_10.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_9
+    attr type str PE_10.reg_9
+    attr device str reg
+    attr unit str PE_10.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_10
+    attr type str PE_10.reg_10
+    attr device str reg
+    attr unit str PE_10.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_11
+    attr type str PE_10.reg_11
+    attr device str reg
+    attr unit str PE_10.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_12
+    attr type str PE_10.reg_12
+    attr device str reg
+    attr unit str PE_10.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_13
+    attr type str PE_10.reg_13
+    attr device str reg
+    attr unit str PE_10.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_14
+    attr type str PE_10.reg_14
+    attr device str reg
+    attr unit str PE_10.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.reg_15
+    attr type str PE_10.reg_15
+    attr device str reg
+    attr unit str PE_10.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_10.in
+    attr type str __INPUT_PORT__
+    attr device str PE_10.in
+vertex PE_10.out
+    attr type str __INPUT_PORT__
+    attr device str PE_10.out
+vertex PE_12.Pass
+    attr type str PE_12.Pass
+    attr device str Pass
+    attr unit str PE_12.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_12.Add32x2
+    attr type str PE_12.Add32x2
+    attr device str Add32x2
+    attr unit str PE_12.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_12.Mul32x2
+    attr type str PE_12.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_12.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_12.Add32
+    attr type str PE_12.Add32
+    attr device str Add32
+    attr unit str PE_12.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_12.Mul32
+    attr type str PE_12.Mul32
+    attr device str Mul32
+    attr unit str PE_12.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_12.reg_0
+    attr type str PE_12.reg_0
+    attr device str reg
+    attr unit str PE_12.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_1
+    attr type str PE_12.reg_1
+    attr device str reg
+    attr unit str PE_12.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_2
+    attr type str PE_12.reg_2
+    attr device str reg
+    attr unit str PE_12.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_3
+    attr type str PE_12.reg_3
+    attr device str reg
+    attr unit str PE_12.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_4
+    attr type str PE_12.reg_4
+    attr device str reg
+    attr unit str PE_12.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_5
+    attr type str PE_12.reg_5
+    attr device str reg
+    attr unit str PE_12.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_6
+    attr type str PE_12.reg_6
+    attr device str reg
+    attr unit str PE_12.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_7
+    attr type str PE_12.reg_7
+    attr device str reg
+    attr unit str PE_12.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_8
+    attr type str PE_12.reg_8
+    attr device str reg
+    attr unit str PE_12.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_9
+    attr type str PE_12.reg_9
+    attr device str reg
+    attr unit str PE_12.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_10
+    attr type str PE_12.reg_10
+    attr device str reg
+    attr unit str PE_12.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_11
+    attr type str PE_12.reg_11
+    attr device str reg
+    attr unit str PE_12.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_12
+    attr type str PE_12.reg_12
+    attr device str reg
+    attr unit str PE_12.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_13
+    attr type str PE_12.reg_13
+    attr device str reg
+    attr unit str PE_12.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_14
+    attr type str PE_12.reg_14
+    attr device str reg
+    attr unit str PE_12.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.reg_15
+    attr type str PE_12.reg_15
+    attr device str reg
+    attr unit str PE_12.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_12.in
+    attr type str __INPUT_PORT__
+    attr device str PE_12.in
+vertex PE_12.out
+    attr type str __INPUT_PORT__
+    attr device str PE_12.out
+vertex PE_19.Pass
+    attr type str PE_19.Pass
+    attr device str Pass
+    attr unit str PE_19.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_19.Add32x2
+    attr type str PE_19.Add32x2
+    attr device str Add32x2
+    attr unit str PE_19.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_19.Mul32x2
+    attr type str PE_19.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_19.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_19.Add32
+    attr type str PE_19.Add32
+    attr device str Add32
+    attr unit str PE_19.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_19.Mul32
+    attr type str PE_19.Mul32
+    attr device str Mul32
+    attr unit str PE_19.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_19.reg_0
+    attr type str PE_19.reg_0
+    attr device str reg
+    attr unit str PE_19.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_1
+    attr type str PE_19.reg_1
+    attr device str reg
+    attr unit str PE_19.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_2
+    attr type str PE_19.reg_2
+    attr device str reg
+    attr unit str PE_19.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_3
+    attr type str PE_19.reg_3
+    attr device str reg
+    attr unit str PE_19.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_4
+    attr type str PE_19.reg_4
+    attr device str reg
+    attr unit str PE_19.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_5
+    attr type str PE_19.reg_5
+    attr device str reg
+    attr unit str PE_19.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_6
+    attr type str PE_19.reg_6
+    attr device str reg
+    attr unit str PE_19.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_7
+    attr type str PE_19.reg_7
+    attr device str reg
+    attr unit str PE_19.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_8
+    attr type str PE_19.reg_8
+    attr device str reg
+    attr unit str PE_19.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_9
+    attr type str PE_19.reg_9
+    attr device str reg
+    attr unit str PE_19.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_10
+    attr type str PE_19.reg_10
+    attr device str reg
+    attr unit str PE_19.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_11
+    attr type str PE_19.reg_11
+    attr device str reg
+    attr unit str PE_19.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_12
+    attr type str PE_19.reg_12
+    attr device str reg
+    attr unit str PE_19.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_13
+    attr type str PE_19.reg_13
+    attr device str reg
+    attr unit str PE_19.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_14
+    attr type str PE_19.reg_14
+    attr device str reg
+    attr unit str PE_19.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.reg_15
+    attr type str PE_19.reg_15
+    attr device str reg
+    attr unit str PE_19.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_19.in
+    attr type str __INPUT_PORT__
+    attr device str PE_19.in
+vertex PE_19.out
+    attr type str __INPUT_PORT__
+    attr device str PE_19.out
+vertex PE_21.Pass
+    attr type str PE_21.Pass
+    attr device str Pass
+    attr unit str PE_21.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_21.Add32x2
+    attr type str PE_21.Add32x2
+    attr device str Add32x2
+    attr unit str PE_21.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_21.Mul32x2
+    attr type str PE_21.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_21.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_21.Add32
+    attr type str PE_21.Add32
+    attr device str Add32
+    attr unit str PE_21.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_21.Mul32
+    attr type str PE_21.Mul32
+    attr device str Mul32
+    attr unit str PE_21.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_21.reg_0
+    attr type str PE_21.reg_0
+    attr device str reg
+    attr unit str PE_21.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_1
+    attr type str PE_21.reg_1
+    attr device str reg
+    attr unit str PE_21.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_2
+    attr type str PE_21.reg_2
+    attr device str reg
+    attr unit str PE_21.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_3
+    attr type str PE_21.reg_3
+    attr device str reg
+    attr unit str PE_21.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_4
+    attr type str PE_21.reg_4
+    attr device str reg
+    attr unit str PE_21.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_5
+    attr type str PE_21.reg_5
+    attr device str reg
+    attr unit str PE_21.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_6
+    attr type str PE_21.reg_6
+    attr device str reg
+    attr unit str PE_21.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_7
+    attr type str PE_21.reg_7
+    attr device str reg
+    attr unit str PE_21.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_8
+    attr type str PE_21.reg_8
+    attr device str reg
+    attr unit str PE_21.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_9
+    attr type str PE_21.reg_9
+    attr device str reg
+    attr unit str PE_21.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_10
+    attr type str PE_21.reg_10
+    attr device str reg
+    attr unit str PE_21.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_11
+    attr type str PE_21.reg_11
+    attr device str reg
+    attr unit str PE_21.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_12
+    attr type str PE_21.reg_12
+    attr device str reg
+    attr unit str PE_21.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_13
+    attr type str PE_21.reg_13
+    attr device str reg
+    attr unit str PE_21.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_14
+    attr type str PE_21.reg_14
+    attr device str reg
+    attr unit str PE_21.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.reg_15
+    attr type str PE_21.reg_15
+    attr device str reg
+    attr unit str PE_21.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_21.in
+    attr type str __INPUT_PORT__
+    attr device str PE_21.in
+vertex PE_21.out
+    attr type str __INPUT_PORT__
+    attr device str PE_21.out
+vertex PE_23.Pass
+    attr type str PE_23.Pass
+    attr device str Pass
+    attr unit str PE_23.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_23.Add32x2
+    attr type str PE_23.Add32x2
+    attr device str Add32x2
+    attr unit str PE_23.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_23.Mul32x2
+    attr type str PE_23.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_23.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_23.Add32
+    attr type str PE_23.Add32
+    attr device str Add32
+    attr unit str PE_23.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_23.Mul32
+    attr type str PE_23.Mul32
+    attr device str Mul32
+    attr unit str PE_23.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_23.reg_0
+    attr type str PE_23.reg_0
+    attr device str reg
+    attr unit str PE_23.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_1
+    attr type str PE_23.reg_1
+    attr device str reg
+    attr unit str PE_23.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_2
+    attr type str PE_23.reg_2
+    attr device str reg
+    attr unit str PE_23.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_3
+    attr type str PE_23.reg_3
+    attr device str reg
+    attr unit str PE_23.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_4
+    attr type str PE_23.reg_4
+    attr device str reg
+    attr unit str PE_23.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_5
+    attr type str PE_23.reg_5
+    attr device str reg
+    attr unit str PE_23.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_6
+    attr type str PE_23.reg_6
+    attr device str reg
+    attr unit str PE_23.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_7
+    attr type str PE_23.reg_7
+    attr device str reg
+    attr unit str PE_23.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_8
+    attr type str PE_23.reg_8
+    attr device str reg
+    attr unit str PE_23.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_9
+    attr type str PE_23.reg_9
+    attr device str reg
+    attr unit str PE_23.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_10
+    attr type str PE_23.reg_10
+    attr device str reg
+    attr unit str PE_23.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_11
+    attr type str PE_23.reg_11
+    attr device str reg
+    attr unit str PE_23.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_12
+    attr type str PE_23.reg_12
+    attr device str reg
+    attr unit str PE_23.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_13
+    attr type str PE_23.reg_13
+    attr device str reg
+    attr unit str PE_23.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_14
+    attr type str PE_23.reg_14
+    attr device str reg
+    attr unit str PE_23.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.reg_15
+    attr type str PE_23.reg_15
+    attr device str reg
+    attr unit str PE_23.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_23.in
+    attr type str __INPUT_PORT__
+    attr device str PE_23.in
+vertex PE_23.out
+    attr type str __INPUT_PORT__
+    attr device str PE_23.out
+vertex PE_25.Pass
+    attr type str PE_25.Pass
+    attr device str Pass
+    attr unit str PE_25.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_25.Add32x2
+    attr type str PE_25.Add32x2
+    attr device str Add32x2
+    attr unit str PE_25.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_25.Mul32x2
+    attr type str PE_25.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_25.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_25.Add32
+    attr type str PE_25.Add32
+    attr device str Add32
+    attr unit str PE_25.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_25.Mul32
+    attr type str PE_25.Mul32
+    attr device str Mul32
+    attr unit str PE_25.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_25.reg_0
+    attr type str PE_25.reg_0
+    attr device str reg
+    attr unit str PE_25.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_1
+    attr type str PE_25.reg_1
+    attr device str reg
+    attr unit str PE_25.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_2
+    attr type str PE_25.reg_2
+    attr device str reg
+    attr unit str PE_25.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_3
+    attr type str PE_25.reg_3
+    attr device str reg
+    attr unit str PE_25.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_4
+    attr type str PE_25.reg_4
+    attr device str reg
+    attr unit str PE_25.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_5
+    attr type str PE_25.reg_5
+    attr device str reg
+    attr unit str PE_25.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_6
+    attr type str PE_25.reg_6
+    attr device str reg
+    attr unit str PE_25.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_7
+    attr type str PE_25.reg_7
+    attr device str reg
+    attr unit str PE_25.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_8
+    attr type str PE_25.reg_8
+    attr device str reg
+    attr unit str PE_25.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_9
+    attr type str PE_25.reg_9
+    attr device str reg
+    attr unit str PE_25.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_10
+    attr type str PE_25.reg_10
+    attr device str reg
+    attr unit str PE_25.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_11
+    attr type str PE_25.reg_11
+    attr device str reg
+    attr unit str PE_25.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_12
+    attr type str PE_25.reg_12
+    attr device str reg
+    attr unit str PE_25.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_13
+    attr type str PE_25.reg_13
+    attr device str reg
+    attr unit str PE_25.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_14
+    attr type str PE_25.reg_14
+    attr device str reg
+    attr unit str PE_25.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.reg_15
+    attr type str PE_25.reg_15
+    attr device str reg
+    attr unit str PE_25.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_25.in
+    attr type str __INPUT_PORT__
+    attr device str PE_25.in
+vertex PE_25.out
+    attr type str __INPUT_PORT__
+    attr device str PE_25.out
+vertex PE_32.Pass
+    attr type str PE_32.Pass
+    attr device str Pass
+    attr unit str PE_32.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_32.Add32x2
+    attr type str PE_32.Add32x2
+    attr device str Add32x2
+    attr unit str PE_32.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_32.Mul32x2
+    attr type str PE_32.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_32.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_32.Add32
+    attr type str PE_32.Add32
+    attr device str Add32
+    attr unit str PE_32.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_32.Mul32
+    attr type str PE_32.Mul32
+    attr device str Mul32
+    attr unit str PE_32.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_32.reg_0
+    attr type str PE_32.reg_0
+    attr device str reg
+    attr unit str PE_32.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_1
+    attr type str PE_32.reg_1
+    attr device str reg
+    attr unit str PE_32.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_2
+    attr type str PE_32.reg_2
+    attr device str reg
+    attr unit str PE_32.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_3
+    attr type str PE_32.reg_3
+    attr device str reg
+    attr unit str PE_32.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_4
+    attr type str PE_32.reg_4
+    attr device str reg
+    attr unit str PE_32.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_5
+    attr type str PE_32.reg_5
+    attr device str reg
+    attr unit str PE_32.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_6
+    attr type str PE_32.reg_6
+    attr device str reg
+    attr unit str PE_32.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_7
+    attr type str PE_32.reg_7
+    attr device str reg
+    attr unit str PE_32.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_8
+    attr type str PE_32.reg_8
+    attr device str reg
+    attr unit str PE_32.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_9
+    attr type str PE_32.reg_9
+    attr device str reg
+    attr unit str PE_32.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_10
+    attr type str PE_32.reg_10
+    attr device str reg
+    attr unit str PE_32.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_11
+    attr type str PE_32.reg_11
+    attr device str reg
+    attr unit str PE_32.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_12
+    attr type str PE_32.reg_12
+    attr device str reg
+    attr unit str PE_32.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_13
+    attr type str PE_32.reg_13
+    attr device str reg
+    attr unit str PE_32.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_14
+    attr type str PE_32.reg_14
+    attr device str reg
+    attr unit str PE_32.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.reg_15
+    attr type str PE_32.reg_15
+    attr device str reg
+    attr unit str PE_32.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_32.in
+    attr type str __INPUT_PORT__
+    attr device str PE_32.in
+vertex PE_32.out
+    attr type str __INPUT_PORT__
+    attr device str PE_32.out
+vertex PE_34.Pass
+    attr type str PE_34.Pass
+    attr device str Pass
+    attr unit str PE_34.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_34.Add32x2
+    attr type str PE_34.Add32x2
+    attr device str Add32x2
+    attr unit str PE_34.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_34.Mul32x2
+    attr type str PE_34.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_34.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_34.Add32
+    attr type str PE_34.Add32
+    attr device str Add32
+    attr unit str PE_34.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_34.Mul32
+    attr type str PE_34.Mul32
+    attr device str Mul32
+    attr unit str PE_34.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_34.reg_0
+    attr type str PE_34.reg_0
+    attr device str reg
+    attr unit str PE_34.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_1
+    attr type str PE_34.reg_1
+    attr device str reg
+    attr unit str PE_34.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_2
+    attr type str PE_34.reg_2
+    attr device str reg
+    attr unit str PE_34.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_3
+    attr type str PE_34.reg_3
+    attr device str reg
+    attr unit str PE_34.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_4
+    attr type str PE_34.reg_4
+    attr device str reg
+    attr unit str PE_34.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_5
+    attr type str PE_34.reg_5
+    attr device str reg
+    attr unit str PE_34.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_6
+    attr type str PE_34.reg_6
+    attr device str reg
+    attr unit str PE_34.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_7
+    attr type str PE_34.reg_7
+    attr device str reg
+    attr unit str PE_34.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_8
+    attr type str PE_34.reg_8
+    attr device str reg
+    attr unit str PE_34.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_9
+    attr type str PE_34.reg_9
+    attr device str reg
+    attr unit str PE_34.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_10
+    attr type str PE_34.reg_10
+    attr device str reg
+    attr unit str PE_34.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_11
+    attr type str PE_34.reg_11
+    attr device str reg
+    attr unit str PE_34.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_12
+    attr type str PE_34.reg_12
+    attr device str reg
+    attr unit str PE_34.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_13
+    attr type str PE_34.reg_13
+    attr device str reg
+    attr unit str PE_34.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_14
+    attr type str PE_34.reg_14
+    attr device str reg
+    attr unit str PE_34.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.reg_15
+    attr type str PE_34.reg_15
+    attr device str reg
+    attr unit str PE_34.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_34.in
+    attr type str __INPUT_PORT__
+    attr device str PE_34.in
+vertex PE_34.out
+    attr type str __INPUT_PORT__
+    attr device str PE_34.out
+vertex PE_36.Pass
+    attr type str PE_36.Pass
+    attr device str Pass
+    attr unit str PE_36.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_36.Add32x2
+    attr type str PE_36.Add32x2
+    attr device str Add32x2
+    attr unit str PE_36.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_36.Mul32x2
+    attr type str PE_36.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_36.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_36.Add32
+    attr type str PE_36.Add32
+    attr device str Add32
+    attr unit str PE_36.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_36.Mul32
+    attr type str PE_36.Mul32
+    attr device str Mul32
+    attr unit str PE_36.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_36.reg_0
+    attr type str PE_36.reg_0
+    attr device str reg
+    attr unit str PE_36.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_1
+    attr type str PE_36.reg_1
+    attr device str reg
+    attr unit str PE_36.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_2
+    attr type str PE_36.reg_2
+    attr device str reg
+    attr unit str PE_36.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_3
+    attr type str PE_36.reg_3
+    attr device str reg
+    attr unit str PE_36.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_4
+    attr type str PE_36.reg_4
+    attr device str reg
+    attr unit str PE_36.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_5
+    attr type str PE_36.reg_5
+    attr device str reg
+    attr unit str PE_36.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_6
+    attr type str PE_36.reg_6
+    attr device str reg
+    attr unit str PE_36.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_7
+    attr type str PE_36.reg_7
+    attr device str reg
+    attr unit str PE_36.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_8
+    attr type str PE_36.reg_8
+    attr device str reg
+    attr unit str PE_36.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_9
+    attr type str PE_36.reg_9
+    attr device str reg
+    attr unit str PE_36.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_10
+    attr type str PE_36.reg_10
+    attr device str reg
+    attr unit str PE_36.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_11
+    attr type str PE_36.reg_11
+    attr device str reg
+    attr unit str PE_36.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_12
+    attr type str PE_36.reg_12
+    attr device str reg
+    attr unit str PE_36.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_13
+    attr type str PE_36.reg_13
+    attr device str reg
+    attr unit str PE_36.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_14
+    attr type str PE_36.reg_14
+    attr device str reg
+    attr unit str PE_36.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.reg_15
+    attr type str PE_36.reg_15
+    attr device str reg
+    attr unit str PE_36.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_36.in
+    attr type str __INPUT_PORT__
+    attr device str PE_36.in
+vertex PE_36.out
+    attr type str __INPUT_PORT__
+    attr device str PE_36.out
+vertex PE_38.Pass
+    attr type str PE_38.Pass
+    attr device str Pass
+    attr unit str PE_38.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_38.Add32x2
+    attr type str PE_38.Add32x2
+    attr device str Add32x2
+    attr unit str PE_38.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_38.Mul32x2
+    attr type str PE_38.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_38.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_38.Add32
+    attr type str PE_38.Add32
+    attr device str Add32
+    attr unit str PE_38.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_38.Mul32
+    attr type str PE_38.Mul32
+    attr device str Mul32
+    attr unit str PE_38.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_38.reg_0
+    attr type str PE_38.reg_0
+    attr device str reg
+    attr unit str PE_38.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_1
+    attr type str PE_38.reg_1
+    attr device str reg
+    attr unit str PE_38.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_2
+    attr type str PE_38.reg_2
+    attr device str reg
+    attr unit str PE_38.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_3
+    attr type str PE_38.reg_3
+    attr device str reg
+    attr unit str PE_38.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_4
+    attr type str PE_38.reg_4
+    attr device str reg
+    attr unit str PE_38.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_5
+    attr type str PE_38.reg_5
+    attr device str reg
+    attr unit str PE_38.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_6
+    attr type str PE_38.reg_6
+    attr device str reg
+    attr unit str PE_38.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_7
+    attr type str PE_38.reg_7
+    attr device str reg
+    attr unit str PE_38.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_8
+    attr type str PE_38.reg_8
+    attr device str reg
+    attr unit str PE_38.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_9
+    attr type str PE_38.reg_9
+    attr device str reg
+    attr unit str PE_38.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_10
+    attr type str PE_38.reg_10
+    attr device str reg
+    attr unit str PE_38.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_11
+    attr type str PE_38.reg_11
+    attr device str reg
+    attr unit str PE_38.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_12
+    attr type str PE_38.reg_12
+    attr device str reg
+    attr unit str PE_38.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_13
+    attr type str PE_38.reg_13
+    attr device str reg
+    attr unit str PE_38.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_14
+    attr type str PE_38.reg_14
+    attr device str reg
+    attr unit str PE_38.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.reg_15
+    attr type str PE_38.reg_15
+    attr device str reg
+    attr unit str PE_38.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_38.in
+    attr type str __INPUT_PORT__
+    attr device str PE_38.in
+vertex PE_38.out
+    attr type str __INPUT_PORT__
+    attr device str PE_38.out
+vertex PE_45.Pass
+    attr type str PE_45.Pass
+    attr device str Pass
+    attr unit str PE_45.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_45.Add32x2
+    attr type str PE_45.Add32x2
+    attr device str Add32x2
+    attr unit str PE_45.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_45.Mul32x2
+    attr type str PE_45.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_45.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_45.Add32
+    attr type str PE_45.Add32
+    attr device str Add32
+    attr unit str PE_45.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_45.Mul32
+    attr type str PE_45.Mul32
+    attr device str Mul32
+    attr unit str PE_45.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_45.reg_0
+    attr type str PE_45.reg_0
+    attr device str reg
+    attr unit str PE_45.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_1
+    attr type str PE_45.reg_1
+    attr device str reg
+    attr unit str PE_45.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_2
+    attr type str PE_45.reg_2
+    attr device str reg
+    attr unit str PE_45.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_3
+    attr type str PE_45.reg_3
+    attr device str reg
+    attr unit str PE_45.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_4
+    attr type str PE_45.reg_4
+    attr device str reg
+    attr unit str PE_45.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_5
+    attr type str PE_45.reg_5
+    attr device str reg
+    attr unit str PE_45.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_6
+    attr type str PE_45.reg_6
+    attr device str reg
+    attr unit str PE_45.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_7
+    attr type str PE_45.reg_7
+    attr device str reg
+    attr unit str PE_45.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_8
+    attr type str PE_45.reg_8
+    attr device str reg
+    attr unit str PE_45.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_9
+    attr type str PE_45.reg_9
+    attr device str reg
+    attr unit str PE_45.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_10
+    attr type str PE_45.reg_10
+    attr device str reg
+    attr unit str PE_45.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_11
+    attr type str PE_45.reg_11
+    attr device str reg
+    attr unit str PE_45.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_12
+    attr type str PE_45.reg_12
+    attr device str reg
+    attr unit str PE_45.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_13
+    attr type str PE_45.reg_13
+    attr device str reg
+    attr unit str PE_45.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_14
+    attr type str PE_45.reg_14
+    attr device str reg
+    attr unit str PE_45.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.reg_15
+    attr type str PE_45.reg_15
+    attr device str reg
+    attr unit str PE_45.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_45.in
+    attr type str __INPUT_PORT__
+    attr device str PE_45.in
+vertex PE_45.out
+    attr type str __INPUT_PORT__
+    attr device str PE_45.out
+vertex PE_47.Pass
+    attr type str PE_47.Pass
+    attr device str Pass
+    attr unit str PE_47.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_47.Add32x2
+    attr type str PE_47.Add32x2
+    attr device str Add32x2
+    attr unit str PE_47.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_47.Mul32x2
+    attr type str PE_47.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_47.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_47.Add32
+    attr type str PE_47.Add32
+    attr device str Add32
+    attr unit str PE_47.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_47.Mul32
+    attr type str PE_47.Mul32
+    attr device str Mul32
+    attr unit str PE_47.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_47.reg_0
+    attr type str PE_47.reg_0
+    attr device str reg
+    attr unit str PE_47.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_1
+    attr type str PE_47.reg_1
+    attr device str reg
+    attr unit str PE_47.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_2
+    attr type str PE_47.reg_2
+    attr device str reg
+    attr unit str PE_47.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_3
+    attr type str PE_47.reg_3
+    attr device str reg
+    attr unit str PE_47.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_4
+    attr type str PE_47.reg_4
+    attr device str reg
+    attr unit str PE_47.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_5
+    attr type str PE_47.reg_5
+    attr device str reg
+    attr unit str PE_47.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_6
+    attr type str PE_47.reg_6
+    attr device str reg
+    attr unit str PE_47.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_7
+    attr type str PE_47.reg_7
+    attr device str reg
+    attr unit str PE_47.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_8
+    attr type str PE_47.reg_8
+    attr device str reg
+    attr unit str PE_47.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_9
+    attr type str PE_47.reg_9
+    attr device str reg
+    attr unit str PE_47.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_10
+    attr type str PE_47.reg_10
+    attr device str reg
+    attr unit str PE_47.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_11
+    attr type str PE_47.reg_11
+    attr device str reg
+    attr unit str PE_47.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_12
+    attr type str PE_47.reg_12
+    attr device str reg
+    attr unit str PE_47.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_13
+    attr type str PE_47.reg_13
+    attr device str reg
+    attr unit str PE_47.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_14
+    attr type str PE_47.reg_14
+    attr device str reg
+    attr unit str PE_47.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.reg_15
+    attr type str PE_47.reg_15
+    attr device str reg
+    attr unit str PE_47.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_47.in
+    attr type str __INPUT_PORT__
+    attr device str PE_47.in
+vertex PE_47.out
+    attr type str __INPUT_PORT__
+    attr device str PE_47.out
+vertex PE_49.Pass
+    attr type str PE_49.Pass
+    attr device str Pass
+    attr unit str PE_49.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_49.Add32x2
+    attr type str PE_49.Add32x2
+    attr device str Add32x2
+    attr unit str PE_49.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_49.Mul32x2
+    attr type str PE_49.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_49.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_49.Add32
+    attr type str PE_49.Add32
+    attr device str Add32
+    attr unit str PE_49.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_49.Mul32
+    attr type str PE_49.Mul32
+    attr device str Mul32
+    attr unit str PE_49.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_49.reg_0
+    attr type str PE_49.reg_0
+    attr device str reg
+    attr unit str PE_49.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_1
+    attr type str PE_49.reg_1
+    attr device str reg
+    attr unit str PE_49.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_2
+    attr type str PE_49.reg_2
+    attr device str reg
+    attr unit str PE_49.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_3
+    attr type str PE_49.reg_3
+    attr device str reg
+    attr unit str PE_49.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_4
+    attr type str PE_49.reg_4
+    attr device str reg
+    attr unit str PE_49.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_5
+    attr type str PE_49.reg_5
+    attr device str reg
+    attr unit str PE_49.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_6
+    attr type str PE_49.reg_6
+    attr device str reg
+    attr unit str PE_49.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_7
+    attr type str PE_49.reg_7
+    attr device str reg
+    attr unit str PE_49.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_8
+    attr type str PE_49.reg_8
+    attr device str reg
+    attr unit str PE_49.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_9
+    attr type str PE_49.reg_9
+    attr device str reg
+    attr unit str PE_49.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_10
+    attr type str PE_49.reg_10
+    attr device str reg
+    attr unit str PE_49.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_11
+    attr type str PE_49.reg_11
+    attr device str reg
+    attr unit str PE_49.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_12
+    attr type str PE_49.reg_12
+    attr device str reg
+    attr unit str PE_49.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_13
+    attr type str PE_49.reg_13
+    attr device str reg
+    attr unit str PE_49.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_14
+    attr type str PE_49.reg_14
+    attr device str reg
+    attr unit str PE_49.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.reg_15
+    attr type str PE_49.reg_15
+    attr device str reg
+    attr unit str PE_49.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_49.in
+    attr type str __INPUT_PORT__
+    attr device str PE_49.in
+vertex PE_49.out
+    attr type str __INPUT_PORT__
+    attr device str PE_49.out
+vertex PE_51.Pass
+    attr type str PE_51.Pass
+    attr device str Pass
+    attr unit str PE_51.Pass
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 1
+    attr config_reg int 16
+vertex PE_51.Add32x2
+    attr type str PE_51.Add32x2
+    attr device str Add32x2
+    attr unit str PE_51.Add32x2
+    attr latency int 2
+    attr actual_latency int 2
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_51.Mul32x2
+    attr type str PE_51.Mul32x2
+    attr device str Mul32x2
+    attr unit str PE_51.Mul32x2
+    attr latency int 3
+    attr actual_latency int 3
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_51.Add32
+    attr type str PE_51.Add32
+    attr device str Add32
+    attr unit str PE_51.Add32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_51.Mul32
+    attr type str PE_51.Mul32
+    attr device str Mul32
+    attr unit str PE_51.Mul32
+    attr latency int 1
+    attr actual_latency int 1
+    attr maxDelay int 4
+    attr operands int 2
+    attr config_reg int 16
+vertex PE_51.reg_0
+    attr type str PE_51.reg_0
+    attr device str reg
+    attr unit str PE_51.reg_0
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_1
+    attr type str PE_51.reg_1
+    attr device str reg
+    attr unit str PE_51.reg_1
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_2
+    attr type str PE_51.reg_2
+    attr device str reg
+    attr unit str PE_51.reg_2
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_3
+    attr type str PE_51.reg_3
+    attr device str reg
+    attr unit str PE_51.reg_3
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_4
+    attr type str PE_51.reg_4
+    attr device str reg
+    attr unit str PE_51.reg_4
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_5
+    attr type str PE_51.reg_5
+    attr device str reg
+    attr unit str PE_51.reg_5
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_6
+    attr type str PE_51.reg_6
+    attr device str reg
+    attr unit str PE_51.reg_6
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_7
+    attr type str PE_51.reg_7
+    attr device str reg
+    attr unit str PE_51.reg_7
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_8
+    attr type str PE_51.reg_8
+    attr device str reg
+    attr unit str PE_51.reg_8
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_9
+    attr type str PE_51.reg_9
+    attr device str reg
+    attr unit str PE_51.reg_9
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_10
+    attr type str PE_51.reg_10
+    attr device str reg
+    attr unit str PE_51.reg_10
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_11
+    attr type str PE_51.reg_11
+    attr device str reg
+    attr unit str PE_51.reg_11
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_12
+    attr type str PE_51.reg_12
+    attr device str reg
+    attr unit str PE_51.reg_12
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_13
+    attr type str PE_51.reg_13
+    attr device str reg
+    attr unit str PE_51.reg_13
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_14
+    attr type str PE_51.reg_14
+    attr device str reg
+    attr unit str PE_51.reg_14
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.reg_15
+    attr type str PE_51.reg_15
+    attr device str reg
+    attr unit str PE_51.reg_15
+    attr maxDelay int 0
+    attr latency int 3
+vertex PE_51.in
+    attr type str __INPUT_PORT__
+    attr device str PE_51.in
+vertex PE_51.out
+    attr type str __INPUT_PORT__
+    attr device str PE_51.out
+vertex SW_1
+    attr device str SW
+vertex SW_2
+    attr device str SW
+vertex SW_3
+    attr device str SW
+vertex SW_4
+    attr device str SW
+vertex SW_5
+    attr device str SW
+vertex SW_7
+    attr device str SW
+vertex SW_9
+    attr device str SW
+vertex SW_11
+    attr device str SW
+vertex SW_13
+    attr device str SW
+vertex SW_14
+    attr device str SW
+vertex SW_15
+    attr device str SW
+vertex SW_16
+    attr device str SW
+vertex SW_17
+    attr device str SW
+vertex SW_18
+    attr device str SW
+vertex SW_20
+    attr device str SW
+vertex SW_22
+    attr device str SW
+vertex SW_24
+    attr device str SW
+vertex SW_26
+    attr device str SW
+vertex SW_27
+    attr device str SW
+vertex SW_28
+    attr device str SW
+vertex SW_29
+    attr device str SW
+vertex SW_30
+    attr device str SW
+vertex SW_31
+    attr device str SW
+vertex SW_33
+    attr device str SW
+vertex SW_35
+    attr device str SW
+vertex SW_37
+    attr device str SW
+vertex SW_39
+    attr device str SW
+vertex SW_40
+    attr device str SW
+vertex SW_41
+    attr device str SW
+vertex SW_42
+    attr device str SW
+vertex SW_43
+    attr device str SW
+vertex SW_44
+    attr device str SW
+vertex SW_46
+    attr device str SW
+vertex SW_48
+    attr device str SW
+vertex SW_50
+    attr device str SW
+vertex SW_52
+    attr device str SW
+vertex SW_53
+    attr device str SW
+vertex SW_54
+    attr device str SW
+vertex SW_55
+    attr device str SW
+vertex SW_56
+    attr device str SW
+vertex InPort_57
+    attr portType str InPort
+vertex InPort_58
+    attr portType str InPort
+vertex InPort_59
+    attr portType str InPort
+vertex OutPort_60
+    attr portType str OutPort
+net PE_6.Pass PE_6.out
+net PE_6.Pass PE_6.reg_0
+net PE_6.Pass PE_6.reg_1
+net PE_6.Pass PE_6.reg_2
+net PE_6.Pass PE_6.reg_3
+net PE_6.Pass PE_6.reg_4
+net PE_6.Pass PE_6.reg_5
+net PE_6.Pass PE_6.reg_6
+net PE_6.Pass PE_6.reg_7
+net PE_6.Pass PE_6.reg_8
+net PE_6.Pass PE_6.reg_9
+net PE_6.Pass PE_6.reg_10
+net PE_6.Pass PE_6.reg_11
+net PE_6.Pass PE_6.reg_12
+net PE_6.Pass PE_6.reg_13
+net PE_6.Pass PE_6.reg_14
+net PE_6.Pass PE_6.reg_15
+net PE_6.Add32x2 PE_6.out
+net PE_6.Add32x2 PE_6.reg_0
+net PE_6.Add32x2 PE_6.reg_1
+net PE_6.Add32x2 PE_6.reg_2
+net PE_6.Add32x2 PE_6.reg_3
+net PE_6.Add32x2 PE_6.reg_4
+net PE_6.Add32x2 PE_6.reg_5
+net PE_6.Add32x2 PE_6.reg_6
+net PE_6.Add32x2 PE_6.reg_7
+net PE_6.Add32x2 PE_6.reg_8
+net PE_6.Add32x2 PE_6.reg_9
+net PE_6.Add32x2 PE_6.reg_10
+net PE_6.Add32x2 PE_6.reg_11
+net PE_6.Add32x2 PE_6.reg_12
+net PE_6.Add32x2 PE_6.reg_13
+net PE_6.Add32x2 PE_6.reg_14
+net PE_6.Add32x2 PE_6.reg_15
+net PE_6.Mul32x2 PE_6.out
+net PE_6.Mul32x2 PE_6.reg_0
+net PE_6.Mul32x2 PE_6.reg_1
+net PE_6.Mul32x2 PE_6.reg_2
+net PE_6.Mul32x2 PE_6.reg_3
+net PE_6.Mul32x2 PE_6.reg_4
+net PE_6.Mul32x2 PE_6.reg_5
+net PE_6.Mul32x2 PE_6.reg_6
+net PE_6.Mul32x2 PE_6.reg_7
+net PE_6.Mul32x2 PE_6.reg_8
+net PE_6.Mul32x2 PE_6.reg_9
+net PE_6.Mul32x2 PE_6.reg_10
+net PE_6.Mul32x2 PE_6.reg_11
+net PE_6.Mul32x2 PE_6.reg_12
+net PE_6.Mul32x2 PE_6.reg_13
+net PE_6.Mul32x2 PE_6.reg_14
+net PE_6.Mul32x2 PE_6.reg_15
+net PE_6.Add32 PE_6.out
+net PE_6.Add32 PE_6.reg_0
+net PE_6.Add32 PE_6.reg_1
+net PE_6.Add32 PE_6.reg_2
+net PE_6.Add32 PE_6.reg_3
+net PE_6.Add32 PE_6.reg_4
+net PE_6.Add32 PE_6.reg_5
+net PE_6.Add32 PE_6.reg_6
+net PE_6.Add32 PE_6.reg_7
+net PE_6.Add32 PE_6.reg_8
+net PE_6.Add32 PE_6.reg_9
+net PE_6.Add32 PE_6.reg_10
+net PE_6.Add32 PE_6.reg_11
+net PE_6.Add32 PE_6.reg_12
+net PE_6.Add32 PE_6.reg_13
+net PE_6.Add32 PE_6.reg_14
+net PE_6.Add32 PE_6.reg_15
+net PE_6.Mul32 PE_6.out
+net PE_6.Mul32 PE_6.reg_0
+net PE_6.Mul32 PE_6.reg_1
+net PE_6.Mul32 PE_6.reg_2
+net PE_6.Mul32 PE_6.reg_3
+net PE_6.Mul32 PE_6.reg_4
+net PE_6.Mul32 PE_6.reg_5
+net PE_6.Mul32 PE_6.reg_6
+net PE_6.Mul32 PE_6.reg_7
+net PE_6.Mul32 PE_6.reg_8
+net PE_6.Mul32 PE_6.reg_9
+net PE_6.Mul32 PE_6.reg_10
+net PE_6.Mul32 PE_6.reg_11
+net PE_6.Mul32 PE_6.reg_12
+net PE_6.Mul32 PE_6.reg_13
+net PE_6.Mul32 PE_6.reg_14
+net PE_6.Mul32 PE_6.reg_15
+net PE_6.reg_0 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_0 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_0 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_0 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_0 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_1 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_1 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_1 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_1 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_1 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_2 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_2 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_2 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_2 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_2 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_3 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_3 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_3 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_3 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_3 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_4 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_4 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_4 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_4 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_4 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_5 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_5 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_5 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_5 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_5 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_6 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_6 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_6 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_6 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_6 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_7 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_7 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_7 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_7 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_7 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_8 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_8 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_8 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_8 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_8 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_9 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_9 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_9 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_9 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_9 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_10 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_10 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_10 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_10 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_10 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_11 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_11 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_11 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_11 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_11 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_12 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_12 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_12 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_12 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_12 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_13 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_13 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_13 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_13 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_13 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_14 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_14 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_14 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_14 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_14 PE_6.Mul32
+    attr latency int 3
+net PE_6.reg_15 PE_6.Pass
+    attr latency int 3
+net PE_6.reg_15 PE_6.Add32x2
+    attr latency int 3
+net PE_6.reg_15 PE_6.Mul32x2
+    attr latency int 3
+net PE_6.reg_15 PE_6.Add32
+    attr latency int 3
+net PE_6.reg_15 PE_6.Mul32
+    attr latency int 3
+net PE_6.in PE_6.Pass
+net PE_6.in PE_6.Add32x2
+net PE_6.in PE_6.Mul32x2
+net PE_6.in PE_6.Add32
+net PE_6.in PE_6.Mul32
+net PE_6.out SW_7
+    attr latency int 0
+    attr actual_latency int 0
+net PE_6.out SW_14
+    attr latency int 0
+    attr actual_latency int 0
+net PE_8.Pass PE_8.out
+net PE_8.Pass PE_8.reg_0
+net PE_8.Pass PE_8.reg_1
+net PE_8.Pass PE_8.reg_2
+net PE_8.Pass PE_8.reg_3
+net PE_8.Pass PE_8.reg_4
+net PE_8.Pass PE_8.reg_5
+net PE_8.Pass PE_8.reg_6
+net PE_8.Pass PE_8.reg_7
+net PE_8.Pass PE_8.reg_8
+net PE_8.Pass PE_8.reg_9
+net PE_8.Pass PE_8.reg_10
+net PE_8.Pass PE_8.reg_11
+net PE_8.Pass PE_8.reg_12
+net PE_8.Pass PE_8.reg_13
+net PE_8.Pass PE_8.reg_14
+net PE_8.Pass PE_8.reg_15
+net PE_8.Add32x2 PE_8.out
+net PE_8.Add32x2 PE_8.reg_0
+net PE_8.Add32x2 PE_8.reg_1
+net PE_8.Add32x2 PE_8.reg_2
+net PE_8.Add32x2 PE_8.reg_3
+net PE_8.Add32x2 PE_8.reg_4
+net PE_8.Add32x2 PE_8.reg_5
+net PE_8.Add32x2 PE_8.reg_6
+net PE_8.Add32x2 PE_8.reg_7
+net PE_8.Add32x2 PE_8.reg_8
+net PE_8.Add32x2 PE_8.reg_9
+net PE_8.Add32x2 PE_8.reg_10
+net PE_8.Add32x2 PE_8.reg_11
+net PE_8.Add32x2 PE_8.reg_12
+net PE_8.Add32x2 PE_8.reg_13
+net PE_8.Add32x2 PE_8.reg_14
+net PE_8.Add32x2 PE_8.reg_15
+net PE_8.Mul32x2 PE_8.out
+net PE_8.Mul32x2 PE_8.reg_0
+net PE_8.Mul32x2 PE_8.reg_1
+net PE_8.Mul32x2 PE_8.reg_2
+net PE_8.Mul32x2 PE_8.reg_3
+net PE_8.Mul32x2 PE_8.reg_4
+net PE_8.Mul32x2 PE_8.reg_5
+net PE_8.Mul32x2 PE_8.reg_6
+net PE_8.Mul32x2 PE_8.reg_7
+net PE_8.Mul32x2 PE_8.reg_8
+net PE_8.Mul32x2 PE_8.reg_9
+net PE_8.Mul32x2 PE_8.reg_10
+net PE_8.Mul32x2 PE_8.reg_11
+net PE_8.Mul32x2 PE_8.reg_12
+net PE_8.Mul32x2 PE_8.reg_13
+net PE_8.Mul32x2 PE_8.reg_14
+net PE_8.Mul32x2 PE_8.reg_15
+net PE_8.Add32 PE_8.out
+net PE_8.Add32 PE_8.reg_0
+net PE_8.Add32 PE_8.reg_1
+net PE_8.Add32 PE_8.reg_2
+net PE_8.Add32 PE_8.reg_3
+net PE_8.Add32 PE_8.reg_4
+net PE_8.Add32 PE_8.reg_5
+net PE_8.Add32 PE_8.reg_6
+net PE_8.Add32 PE_8.reg_7
+net PE_8.Add32 PE_8.reg_8
+net PE_8.Add32 PE_8.reg_9
+net PE_8.Add32 PE_8.reg_10
+net PE_8.Add32 PE_8.reg_11
+net PE_8.Add32 PE_8.reg_12
+net PE_8.Add32 PE_8.reg_13
+net PE_8.Add32 PE_8.reg_14
+net PE_8.Add32 PE_8.reg_15
+net PE_8.Mul32 PE_8.out
+net PE_8.Mul32 PE_8.reg_0
+net PE_8.Mul32 PE_8.reg_1
+net PE_8.Mul32 PE_8.reg_2
+net PE_8.Mul32 PE_8.reg_3
+net PE_8.Mul32 PE_8.reg_4
+net PE_8.Mul32 PE_8.reg_5
+net PE_8.Mul32 PE_8.reg_6
+net PE_8.Mul32 PE_8.reg_7
+net PE_8.Mul32 PE_8.reg_8
+net PE_8.Mul32 PE_8.reg_9
+net PE_8.Mul32 PE_8.reg_10
+net PE_8.Mul32 PE_8.reg_11
+net PE_8.Mul32 PE_8.reg_12
+net PE_8.Mul32 PE_8.reg_13
+net PE_8.Mul32 PE_8.reg_14
+net PE_8.Mul32 PE_8.reg_15
+net PE_8.reg_0 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_0 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_0 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_0 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_0 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_1 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_1 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_1 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_1 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_1 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_2 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_2 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_2 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_2 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_2 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_3 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_3 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_3 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_3 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_3 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_4 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_4 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_4 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_4 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_4 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_5 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_5 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_5 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_5 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_5 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_6 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_6 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_6 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_6 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_6 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_7 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_7 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_7 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_7 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_7 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_8 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_8 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_8 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_8 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_8 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_9 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_9 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_9 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_9 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_9 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_10 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_10 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_10 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_10 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_10 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_11 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_11 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_11 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_11 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_11 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_12 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_12 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_12 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_12 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_12 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_13 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_13 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_13 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_13 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_13 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_14 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_14 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_14 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_14 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_14 PE_8.Mul32
+    attr latency int 3
+net PE_8.reg_15 PE_8.Pass
+    attr latency int 3
+net PE_8.reg_15 PE_8.Add32x2
+    attr latency int 3
+net PE_8.reg_15 PE_8.Mul32x2
+    attr latency int 3
+net PE_8.reg_15 PE_8.Add32
+    attr latency int 3
+net PE_8.reg_15 PE_8.Mul32
+    attr latency int 3
+net PE_8.in PE_8.Pass
+net PE_8.in PE_8.Add32x2
+net PE_8.in PE_8.Mul32x2
+net PE_8.in PE_8.Add32
+net PE_8.in PE_8.Mul32
+net PE_8.out SW_9
+    attr latency int 0
+    attr actual_latency int 0
+net PE_8.out SW_15
+    attr latency int 0
+    attr actual_latency int 0
+net PE_10.Pass PE_10.out
+net PE_10.Pass PE_10.reg_0
+net PE_10.Pass PE_10.reg_1
+net PE_10.Pass PE_10.reg_2
+net PE_10.Pass PE_10.reg_3
+net PE_10.Pass PE_10.reg_4
+net PE_10.Pass PE_10.reg_5
+net PE_10.Pass PE_10.reg_6
+net PE_10.Pass PE_10.reg_7
+net PE_10.Pass PE_10.reg_8
+net PE_10.Pass PE_10.reg_9
+net PE_10.Pass PE_10.reg_10
+net PE_10.Pass PE_10.reg_11
+net PE_10.Pass PE_10.reg_12
+net PE_10.Pass PE_10.reg_13
+net PE_10.Pass PE_10.reg_14
+net PE_10.Pass PE_10.reg_15
+net PE_10.Add32x2 PE_10.out
+net PE_10.Add32x2 PE_10.reg_0
+net PE_10.Add32x2 PE_10.reg_1
+net PE_10.Add32x2 PE_10.reg_2
+net PE_10.Add32x2 PE_10.reg_3
+net PE_10.Add32x2 PE_10.reg_4
+net PE_10.Add32x2 PE_10.reg_5
+net PE_10.Add32x2 PE_10.reg_6
+net PE_10.Add32x2 PE_10.reg_7
+net PE_10.Add32x2 PE_10.reg_8
+net PE_10.Add32x2 PE_10.reg_9
+net PE_10.Add32x2 PE_10.reg_10
+net PE_10.Add32x2 PE_10.reg_11
+net PE_10.Add32x2 PE_10.reg_12
+net PE_10.Add32x2 PE_10.reg_13
+net PE_10.Add32x2 PE_10.reg_14
+net PE_10.Add32x2 PE_10.reg_15
+net PE_10.Mul32x2 PE_10.out
+net PE_10.Mul32x2 PE_10.reg_0
+net PE_10.Mul32x2 PE_10.reg_1
+net PE_10.Mul32x2 PE_10.reg_2
+net PE_10.Mul32x2 PE_10.reg_3
+net PE_10.Mul32x2 PE_10.reg_4
+net PE_10.Mul32x2 PE_10.reg_5
+net PE_10.Mul32x2 PE_10.reg_6
+net PE_10.Mul32x2 PE_10.reg_7
+net PE_10.Mul32x2 PE_10.reg_8
+net PE_10.Mul32x2 PE_10.reg_9
+net PE_10.Mul32x2 PE_10.reg_10
+net PE_10.Mul32x2 PE_10.reg_11
+net PE_10.Mul32x2 PE_10.reg_12
+net PE_10.Mul32x2 PE_10.reg_13
+net PE_10.Mul32x2 PE_10.reg_14
+net PE_10.Mul32x2 PE_10.reg_15
+net PE_10.Add32 PE_10.out
+net PE_10.Add32 PE_10.reg_0
+net PE_10.Add32 PE_10.reg_1
+net PE_10.Add32 PE_10.reg_2
+net PE_10.Add32 PE_10.reg_3
+net PE_10.Add32 PE_10.reg_4
+net PE_10.Add32 PE_10.reg_5
+net PE_10.Add32 PE_10.reg_6
+net PE_10.Add32 PE_10.reg_7
+net PE_10.Add32 PE_10.reg_8
+net PE_10.Add32 PE_10.reg_9
+net PE_10.Add32 PE_10.reg_10
+net PE_10.Add32 PE_10.reg_11
+net PE_10.Add32 PE_10.reg_12
+net PE_10.Add32 PE_10.reg_13
+net PE_10.Add32 PE_10.reg_14
+net PE_10.Add32 PE_10.reg_15
+net PE_10.Mul32 PE_10.out
+net PE_10.Mul32 PE_10.reg_0
+net PE_10.Mul32 PE_10.reg_1
+net PE_10.Mul32 PE_10.reg_2
+net PE_10.Mul32 PE_10.reg_3
+net PE_10.Mul32 PE_10.reg_4
+net PE_10.Mul32 PE_10.reg_5
+net PE_10.Mul32 PE_10.reg_6
+net PE_10.Mul32 PE_10.reg_7
+net PE_10.Mul32 PE_10.reg_8
+net PE_10.Mul32 PE_10.reg_9
+net PE_10.Mul32 PE_10.reg_10
+net PE_10.Mul32 PE_10.reg_11
+net PE_10.Mul32 PE_10.reg_12
+net PE_10.Mul32 PE_10.reg_13
+net PE_10.Mul32 PE_10.reg_14
+net PE_10.Mul32 PE_10.reg_15
+net PE_10.reg_0 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_0 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_0 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_0 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_0 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_1 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_1 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_1 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_1 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_1 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_2 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_2 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_2 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_2 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_2 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_3 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_3 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_3 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_3 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_3 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_4 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_4 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_4 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_4 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_4 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_5 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_5 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_5 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_5 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_5 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_6 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_6 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_6 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_6 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_6 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_7 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_7 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_7 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_7 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_7 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_8 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_8 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_8 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_8 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_8 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_9 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_9 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_9 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_9 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_9 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_10 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_10 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_10 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_10 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_10 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_11 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_11 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_11 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_11 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_11 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_12 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_12 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_12 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_12 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_12 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_13 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_13 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_13 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_13 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_13 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_14 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_14 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_14 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_14 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_14 PE_10.Mul32
+    attr latency int 3
+net PE_10.reg_15 PE_10.Pass
+    attr latency int 3
+net PE_10.reg_15 PE_10.Add32x2
+    attr latency int 3
+net PE_10.reg_15 PE_10.Mul32x2
+    attr latency int 3
+net PE_10.reg_15 PE_10.Add32
+    attr latency int 3
+net PE_10.reg_15 PE_10.Mul32
+    attr latency int 3
+net PE_10.in PE_10.Pass
+net PE_10.in PE_10.Add32x2
+net PE_10.in PE_10.Mul32x2
+net PE_10.in PE_10.Add32
+net PE_10.in PE_10.Mul32
+net PE_10.out SW_11
+    attr latency int 0
+    attr actual_latency int 0
+net PE_10.out SW_16
+    attr latency int 0
+    attr actual_latency int 0
+net PE_12.Pass PE_12.out
+net PE_12.Pass PE_12.reg_0
+net PE_12.Pass PE_12.reg_1
+net PE_12.Pass PE_12.reg_2
+net PE_12.Pass PE_12.reg_3
+net PE_12.Pass PE_12.reg_4
+net PE_12.Pass PE_12.reg_5
+net PE_12.Pass PE_12.reg_6
+net PE_12.Pass PE_12.reg_7
+net PE_12.Pass PE_12.reg_8
+net PE_12.Pass PE_12.reg_9
+net PE_12.Pass PE_12.reg_10
+net PE_12.Pass PE_12.reg_11
+net PE_12.Pass PE_12.reg_12
+net PE_12.Pass PE_12.reg_13
+net PE_12.Pass PE_12.reg_14
+net PE_12.Pass PE_12.reg_15
+net PE_12.Add32x2 PE_12.out
+net PE_12.Add32x2 PE_12.reg_0
+net PE_12.Add32x2 PE_12.reg_1
+net PE_12.Add32x2 PE_12.reg_2
+net PE_12.Add32x2 PE_12.reg_3
+net PE_12.Add32x2 PE_12.reg_4
+net PE_12.Add32x2 PE_12.reg_5
+net PE_12.Add32x2 PE_12.reg_6
+net PE_12.Add32x2 PE_12.reg_7
+net PE_12.Add32x2 PE_12.reg_8
+net PE_12.Add32x2 PE_12.reg_9
+net PE_12.Add32x2 PE_12.reg_10
+net PE_12.Add32x2 PE_12.reg_11
+net PE_12.Add32x2 PE_12.reg_12
+net PE_12.Add32x2 PE_12.reg_13
+net PE_12.Add32x2 PE_12.reg_14
+net PE_12.Add32x2 PE_12.reg_15
+net PE_12.Mul32x2 PE_12.out
+net PE_12.Mul32x2 PE_12.reg_0
+net PE_12.Mul32x2 PE_12.reg_1
+net PE_12.Mul32x2 PE_12.reg_2
+net PE_12.Mul32x2 PE_12.reg_3
+net PE_12.Mul32x2 PE_12.reg_4
+net PE_12.Mul32x2 PE_12.reg_5
+net PE_12.Mul32x2 PE_12.reg_6
+net PE_12.Mul32x2 PE_12.reg_7
+net PE_12.Mul32x2 PE_12.reg_8
+net PE_12.Mul32x2 PE_12.reg_9
+net PE_12.Mul32x2 PE_12.reg_10
+net PE_12.Mul32x2 PE_12.reg_11
+net PE_12.Mul32x2 PE_12.reg_12
+net PE_12.Mul32x2 PE_12.reg_13
+net PE_12.Mul32x2 PE_12.reg_14
+net PE_12.Mul32x2 PE_12.reg_15
+net PE_12.Add32 PE_12.out
+net PE_12.Add32 PE_12.reg_0
+net PE_12.Add32 PE_12.reg_1
+net PE_12.Add32 PE_12.reg_2
+net PE_12.Add32 PE_12.reg_3
+net PE_12.Add32 PE_12.reg_4
+net PE_12.Add32 PE_12.reg_5
+net PE_12.Add32 PE_12.reg_6
+net PE_12.Add32 PE_12.reg_7
+net PE_12.Add32 PE_12.reg_8
+net PE_12.Add32 PE_12.reg_9
+net PE_12.Add32 PE_12.reg_10
+net PE_12.Add32 PE_12.reg_11
+net PE_12.Add32 PE_12.reg_12
+net PE_12.Add32 PE_12.reg_13
+net PE_12.Add32 PE_12.reg_14
+net PE_12.Add32 PE_12.reg_15
+net PE_12.Mul32 PE_12.out
+net PE_12.Mul32 PE_12.reg_0
+net PE_12.Mul32 PE_12.reg_1
+net PE_12.Mul32 PE_12.reg_2
+net PE_12.Mul32 PE_12.reg_3
+net PE_12.Mul32 PE_12.reg_4
+net PE_12.Mul32 PE_12.reg_5
+net PE_12.Mul32 PE_12.reg_6
+net PE_12.Mul32 PE_12.reg_7
+net PE_12.Mul32 PE_12.reg_8
+net PE_12.Mul32 PE_12.reg_9
+net PE_12.Mul32 PE_12.reg_10
+net PE_12.Mul32 PE_12.reg_11
+net PE_12.Mul32 PE_12.reg_12
+net PE_12.Mul32 PE_12.reg_13
+net PE_12.Mul32 PE_12.reg_14
+net PE_12.Mul32 PE_12.reg_15
+net PE_12.reg_0 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_0 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_0 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_0 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_0 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_1 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_1 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_1 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_1 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_1 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_2 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_2 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_2 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_2 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_2 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_3 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_3 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_3 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_3 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_3 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_4 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_4 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_4 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_4 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_4 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_5 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_5 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_5 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_5 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_5 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_6 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_6 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_6 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_6 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_6 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_7 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_7 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_7 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_7 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_7 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_8 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_8 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_8 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_8 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_8 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_9 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_9 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_9 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_9 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_9 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_10 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_10 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_10 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_10 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_10 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_11 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_11 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_11 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_11 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_11 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_12 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_12 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_12 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_12 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_12 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_13 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_13 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_13 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_13 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_13 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_14 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_14 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_14 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_14 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_14 PE_12.Mul32
+    attr latency int 3
+net PE_12.reg_15 PE_12.Pass
+    attr latency int 3
+net PE_12.reg_15 PE_12.Add32x2
+    attr latency int 3
+net PE_12.reg_15 PE_12.Mul32x2
+    attr latency int 3
+net PE_12.reg_15 PE_12.Add32
+    attr latency int 3
+net PE_12.reg_15 PE_12.Mul32
+    attr latency int 3
+net PE_12.in PE_12.Pass
+net PE_12.in PE_12.Add32x2
+net PE_12.in PE_12.Mul32x2
+net PE_12.in PE_12.Add32
+net PE_12.in PE_12.Mul32
+net PE_12.out SW_13
+    attr latency int 0
+    attr actual_latency int 0
+net PE_12.out SW_17
+    attr latency int 0
+    attr actual_latency int 0
+net PE_19.Pass PE_19.out
+net PE_19.Pass PE_19.reg_0
+net PE_19.Pass PE_19.reg_1
+net PE_19.Pass PE_19.reg_2
+net PE_19.Pass PE_19.reg_3
+net PE_19.Pass PE_19.reg_4
+net PE_19.Pass PE_19.reg_5
+net PE_19.Pass PE_19.reg_6
+net PE_19.Pass PE_19.reg_7
+net PE_19.Pass PE_19.reg_8
+net PE_19.Pass PE_19.reg_9
+net PE_19.Pass PE_19.reg_10
+net PE_19.Pass PE_19.reg_11
+net PE_19.Pass PE_19.reg_12
+net PE_19.Pass PE_19.reg_13
+net PE_19.Pass PE_19.reg_14
+net PE_19.Pass PE_19.reg_15
+net PE_19.Add32x2 PE_19.out
+net PE_19.Add32x2 PE_19.reg_0
+net PE_19.Add32x2 PE_19.reg_1
+net PE_19.Add32x2 PE_19.reg_2
+net PE_19.Add32x2 PE_19.reg_3
+net PE_19.Add32x2 PE_19.reg_4
+net PE_19.Add32x2 PE_19.reg_5
+net PE_19.Add32x2 PE_19.reg_6
+net PE_19.Add32x2 PE_19.reg_7
+net PE_19.Add32x2 PE_19.reg_8
+net PE_19.Add32x2 PE_19.reg_9
+net PE_19.Add32x2 PE_19.reg_10
+net PE_19.Add32x2 PE_19.reg_11
+net PE_19.Add32x2 PE_19.reg_12
+net PE_19.Add32x2 PE_19.reg_13
+net PE_19.Add32x2 PE_19.reg_14
+net PE_19.Add32x2 PE_19.reg_15
+net PE_19.Mul32x2 PE_19.out
+net PE_19.Mul32x2 PE_19.reg_0
+net PE_19.Mul32x2 PE_19.reg_1
+net PE_19.Mul32x2 PE_19.reg_2
+net PE_19.Mul32x2 PE_19.reg_3
+net PE_19.Mul32x2 PE_19.reg_4
+net PE_19.Mul32x2 PE_19.reg_5
+net PE_19.Mul32x2 PE_19.reg_6
+net PE_19.Mul32x2 PE_19.reg_7
+net PE_19.Mul32x2 PE_19.reg_8
+net PE_19.Mul32x2 PE_19.reg_9
+net PE_19.Mul32x2 PE_19.reg_10
+net PE_19.Mul32x2 PE_19.reg_11
+net PE_19.Mul32x2 PE_19.reg_12
+net PE_19.Mul32x2 PE_19.reg_13
+net PE_19.Mul32x2 PE_19.reg_14
+net PE_19.Mul32x2 PE_19.reg_15
+net PE_19.Add32 PE_19.out
+net PE_19.Add32 PE_19.reg_0
+net PE_19.Add32 PE_19.reg_1
+net PE_19.Add32 PE_19.reg_2
+net PE_19.Add32 PE_19.reg_3
+net PE_19.Add32 PE_19.reg_4
+net PE_19.Add32 PE_19.reg_5
+net PE_19.Add32 PE_19.reg_6
+net PE_19.Add32 PE_19.reg_7
+net PE_19.Add32 PE_19.reg_8
+net PE_19.Add32 PE_19.reg_9
+net PE_19.Add32 PE_19.reg_10
+net PE_19.Add32 PE_19.reg_11
+net PE_19.Add32 PE_19.reg_12
+net PE_19.Add32 PE_19.reg_13
+net PE_19.Add32 PE_19.reg_14
+net PE_19.Add32 PE_19.reg_15
+net PE_19.Mul32 PE_19.out
+net PE_19.Mul32 PE_19.reg_0
+net PE_19.Mul32 PE_19.reg_1
+net PE_19.Mul32 PE_19.reg_2
+net PE_19.Mul32 PE_19.reg_3
+net PE_19.Mul32 PE_19.reg_4
+net PE_19.Mul32 PE_19.reg_5
+net PE_19.Mul32 PE_19.reg_6
+net PE_19.Mul32 PE_19.reg_7
+net PE_19.Mul32 PE_19.reg_8
+net PE_19.Mul32 PE_19.reg_9
+net PE_19.Mul32 PE_19.reg_10
+net PE_19.Mul32 PE_19.reg_11
+net PE_19.Mul32 PE_19.reg_12
+net PE_19.Mul32 PE_19.reg_13
+net PE_19.Mul32 PE_19.reg_14
+net PE_19.Mul32 PE_19.reg_15
+net PE_19.reg_0 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_0 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_0 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_0 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_0 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_1 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_1 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_1 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_1 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_1 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_2 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_2 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_2 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_2 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_2 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_3 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_3 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_3 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_3 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_3 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_4 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_4 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_4 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_4 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_4 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_5 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_5 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_5 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_5 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_5 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_6 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_6 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_6 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_6 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_6 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_7 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_7 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_7 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_7 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_7 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_8 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_8 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_8 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_8 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_8 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_9 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_9 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_9 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_9 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_9 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_10 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_10 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_10 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_10 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_10 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_11 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_11 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_11 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_11 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_11 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_12 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_12 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_12 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_12 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_12 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_13 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_13 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_13 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_13 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_13 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_14 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_14 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_14 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_14 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_14 PE_19.Mul32
+    attr latency int 3
+net PE_19.reg_15 PE_19.Pass
+    attr latency int 3
+net PE_19.reg_15 PE_19.Add32x2
+    attr latency int 3
+net PE_19.reg_15 PE_19.Mul32x2
+    attr latency int 3
+net PE_19.reg_15 PE_19.Add32
+    attr latency int 3
+net PE_19.reg_15 PE_19.Mul32
+    attr latency int 3
+net PE_19.in PE_19.Pass
+net PE_19.in PE_19.Add32x2
+net PE_19.in PE_19.Mul32x2
+net PE_19.in PE_19.Add32
+net PE_19.in PE_19.Mul32
+net PE_19.out SW_20
+    attr latency int 0
+    attr actual_latency int 0
+net PE_19.out SW_27
+    attr latency int 0
+    attr actual_latency int 0
+net PE_21.Pass PE_21.out
+net PE_21.Pass PE_21.reg_0
+net PE_21.Pass PE_21.reg_1
+net PE_21.Pass PE_21.reg_2
+net PE_21.Pass PE_21.reg_3
+net PE_21.Pass PE_21.reg_4
+net PE_21.Pass PE_21.reg_5
+net PE_21.Pass PE_21.reg_6
+net PE_21.Pass PE_21.reg_7
+net PE_21.Pass PE_21.reg_8
+net PE_21.Pass PE_21.reg_9
+net PE_21.Pass PE_21.reg_10
+net PE_21.Pass PE_21.reg_11
+net PE_21.Pass PE_21.reg_12
+net PE_21.Pass PE_21.reg_13
+net PE_21.Pass PE_21.reg_14
+net PE_21.Pass PE_21.reg_15
+net PE_21.Add32x2 PE_21.out
+net PE_21.Add32x2 PE_21.reg_0
+net PE_21.Add32x2 PE_21.reg_1
+net PE_21.Add32x2 PE_21.reg_2
+net PE_21.Add32x2 PE_21.reg_3
+net PE_21.Add32x2 PE_21.reg_4
+net PE_21.Add32x2 PE_21.reg_5
+net PE_21.Add32x2 PE_21.reg_6
+net PE_21.Add32x2 PE_21.reg_7
+net PE_21.Add32x2 PE_21.reg_8
+net PE_21.Add32x2 PE_21.reg_9
+net PE_21.Add32x2 PE_21.reg_10
+net PE_21.Add32x2 PE_21.reg_11
+net PE_21.Add32x2 PE_21.reg_12
+net PE_21.Add32x2 PE_21.reg_13
+net PE_21.Add32x2 PE_21.reg_14
+net PE_21.Add32x2 PE_21.reg_15
+net PE_21.Mul32x2 PE_21.out
+net PE_21.Mul32x2 PE_21.reg_0
+net PE_21.Mul32x2 PE_21.reg_1
+net PE_21.Mul32x2 PE_21.reg_2
+net PE_21.Mul32x2 PE_21.reg_3
+net PE_21.Mul32x2 PE_21.reg_4
+net PE_21.Mul32x2 PE_21.reg_5
+net PE_21.Mul32x2 PE_21.reg_6
+net PE_21.Mul32x2 PE_21.reg_7
+net PE_21.Mul32x2 PE_21.reg_8
+net PE_21.Mul32x2 PE_21.reg_9
+net PE_21.Mul32x2 PE_21.reg_10
+net PE_21.Mul32x2 PE_21.reg_11
+net PE_21.Mul32x2 PE_21.reg_12
+net PE_21.Mul32x2 PE_21.reg_13
+net PE_21.Mul32x2 PE_21.reg_14
+net PE_21.Mul32x2 PE_21.reg_15
+net PE_21.Add32 PE_21.out
+net PE_21.Add32 PE_21.reg_0
+net PE_21.Add32 PE_21.reg_1
+net PE_21.Add32 PE_21.reg_2
+net PE_21.Add32 PE_21.reg_3
+net PE_21.Add32 PE_21.reg_4
+net PE_21.Add32 PE_21.reg_5
+net PE_21.Add32 PE_21.reg_6
+net PE_21.Add32 PE_21.reg_7
+net PE_21.Add32 PE_21.reg_8
+net PE_21.Add32 PE_21.reg_9
+net PE_21.Add32 PE_21.reg_10
+net PE_21.Add32 PE_21.reg_11
+net PE_21.Add32 PE_21.reg_12
+net PE_21.Add32 PE_21.reg_13
+net PE_21.Add32 PE_21.reg_14
+net PE_21.Add32 PE_21.reg_15
+net PE_21.Mul32 PE_21.out
+net PE_21.Mul32 PE_21.reg_0
+net PE_21.Mul32 PE_21.reg_1
+net PE_21.Mul32 PE_21.reg_2
+net PE_21.Mul32 PE_21.reg_3
+net PE_21.Mul32 PE_21.reg_4
+net PE_21.Mul32 PE_21.reg_5
+net PE_21.Mul32 PE_21.reg_6
+net PE_21.Mul32 PE_21.reg_7
+net PE_21.Mul32 PE_21.reg_8
+net PE_21.Mul32 PE_21.reg_9
+net PE_21.Mul32 PE_21.reg_10
+net PE_21.Mul32 PE_21.reg_11
+net PE_21.Mul32 PE_21.reg_12
+net PE_21.Mul32 PE_21.reg_13
+net PE_21.Mul32 PE_21.reg_14
+net PE_21.Mul32 PE_21.reg_15
+net PE_21.reg_0 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_0 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_0 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_0 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_0 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_1 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_1 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_1 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_1 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_1 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_2 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_2 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_2 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_2 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_2 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_3 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_3 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_3 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_3 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_3 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_4 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_4 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_4 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_4 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_4 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_5 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_5 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_5 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_5 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_5 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_6 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_6 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_6 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_6 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_6 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_7 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_7 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_7 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_7 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_7 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_8 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_8 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_8 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_8 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_8 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_9 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_9 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_9 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_9 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_9 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_10 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_10 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_10 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_10 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_10 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_11 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_11 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_11 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_11 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_11 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_12 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_12 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_12 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_12 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_12 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_13 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_13 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_13 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_13 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_13 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_14 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_14 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_14 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_14 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_14 PE_21.Mul32
+    attr latency int 3
+net PE_21.reg_15 PE_21.Pass
+    attr latency int 3
+net PE_21.reg_15 PE_21.Add32x2
+    attr latency int 3
+net PE_21.reg_15 PE_21.Mul32x2
+    attr latency int 3
+net PE_21.reg_15 PE_21.Add32
+    attr latency int 3
+net PE_21.reg_15 PE_21.Mul32
+    attr latency int 3
+net PE_21.in PE_21.Pass
+net PE_21.in PE_21.Add32x2
+net PE_21.in PE_21.Mul32x2
+net PE_21.in PE_21.Add32
+net PE_21.in PE_21.Mul32
+net PE_21.out SW_22
+    attr latency int 0
+    attr actual_latency int 0
+net PE_21.out SW_28
+    attr latency int 0
+    attr actual_latency int 0
+net PE_23.Pass PE_23.out
+net PE_23.Pass PE_23.reg_0
+net PE_23.Pass PE_23.reg_1
+net PE_23.Pass PE_23.reg_2
+net PE_23.Pass PE_23.reg_3
+net PE_23.Pass PE_23.reg_4
+net PE_23.Pass PE_23.reg_5
+net PE_23.Pass PE_23.reg_6
+net PE_23.Pass PE_23.reg_7
+net PE_23.Pass PE_23.reg_8
+net PE_23.Pass PE_23.reg_9
+net PE_23.Pass PE_23.reg_10
+net PE_23.Pass PE_23.reg_11
+net PE_23.Pass PE_23.reg_12
+net PE_23.Pass PE_23.reg_13
+net PE_23.Pass PE_23.reg_14
+net PE_23.Pass PE_23.reg_15
+net PE_23.Add32x2 PE_23.out
+net PE_23.Add32x2 PE_23.reg_0
+net PE_23.Add32x2 PE_23.reg_1
+net PE_23.Add32x2 PE_23.reg_2
+net PE_23.Add32x2 PE_23.reg_3
+net PE_23.Add32x2 PE_23.reg_4
+net PE_23.Add32x2 PE_23.reg_5
+net PE_23.Add32x2 PE_23.reg_6
+net PE_23.Add32x2 PE_23.reg_7
+net PE_23.Add32x2 PE_23.reg_8
+net PE_23.Add32x2 PE_23.reg_9
+net PE_23.Add32x2 PE_23.reg_10
+net PE_23.Add32x2 PE_23.reg_11
+net PE_23.Add32x2 PE_23.reg_12
+net PE_23.Add32x2 PE_23.reg_13
+net PE_23.Add32x2 PE_23.reg_14
+net PE_23.Add32x2 PE_23.reg_15
+net PE_23.Mul32x2 PE_23.out
+net PE_23.Mul32x2 PE_23.reg_0
+net PE_23.Mul32x2 PE_23.reg_1
+net PE_23.Mul32x2 PE_23.reg_2
+net PE_23.Mul32x2 PE_23.reg_3
+net PE_23.Mul32x2 PE_23.reg_4
+net PE_23.Mul32x2 PE_23.reg_5
+net PE_23.Mul32x2 PE_23.reg_6
+net PE_23.Mul32x2 PE_23.reg_7
+net PE_23.Mul32x2 PE_23.reg_8
+net PE_23.Mul32x2 PE_23.reg_9
+net PE_23.Mul32x2 PE_23.reg_10
+net PE_23.Mul32x2 PE_23.reg_11
+net PE_23.Mul32x2 PE_23.reg_12
+net PE_23.Mul32x2 PE_23.reg_13
+net PE_23.Mul32x2 PE_23.reg_14
+net PE_23.Mul32x2 PE_23.reg_15
+net PE_23.Add32 PE_23.out
+net PE_23.Add32 PE_23.reg_0
+net PE_23.Add32 PE_23.reg_1
+net PE_23.Add32 PE_23.reg_2
+net PE_23.Add32 PE_23.reg_3
+net PE_23.Add32 PE_23.reg_4
+net PE_23.Add32 PE_23.reg_5
+net PE_23.Add32 PE_23.reg_6
+net PE_23.Add32 PE_23.reg_7
+net PE_23.Add32 PE_23.reg_8
+net PE_23.Add32 PE_23.reg_9
+net PE_23.Add32 PE_23.reg_10
+net PE_23.Add32 PE_23.reg_11
+net PE_23.Add32 PE_23.reg_12
+net PE_23.Add32 PE_23.reg_13
+net PE_23.Add32 PE_23.reg_14
+net PE_23.Add32 PE_23.reg_15
+net PE_23.Mul32 PE_23.out
+net PE_23.Mul32 PE_23.reg_0
+net PE_23.Mul32 PE_23.reg_1
+net PE_23.Mul32 PE_23.reg_2
+net PE_23.Mul32 PE_23.reg_3
+net PE_23.Mul32 PE_23.reg_4
+net PE_23.Mul32 PE_23.reg_5
+net PE_23.Mul32 PE_23.reg_6
+net PE_23.Mul32 PE_23.reg_7
+net PE_23.Mul32 PE_23.reg_8
+net PE_23.Mul32 PE_23.reg_9
+net PE_23.Mul32 PE_23.reg_10
+net PE_23.Mul32 PE_23.reg_11
+net PE_23.Mul32 PE_23.reg_12
+net PE_23.Mul32 PE_23.reg_13
+net PE_23.Mul32 PE_23.reg_14
+net PE_23.Mul32 PE_23.reg_15
+net PE_23.reg_0 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_0 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_0 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_0 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_0 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_1 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_1 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_1 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_1 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_1 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_2 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_2 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_2 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_2 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_2 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_3 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_3 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_3 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_3 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_3 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_4 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_4 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_4 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_4 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_4 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_5 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_5 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_5 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_5 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_5 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_6 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_6 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_6 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_6 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_6 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_7 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_7 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_7 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_7 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_7 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_8 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_8 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_8 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_8 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_8 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_9 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_9 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_9 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_9 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_9 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_10 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_10 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_10 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_10 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_10 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_11 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_11 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_11 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_11 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_11 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_12 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_12 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_12 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_12 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_12 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_13 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_13 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_13 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_13 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_13 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_14 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_14 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_14 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_14 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_14 PE_23.Mul32
+    attr latency int 3
+net PE_23.reg_15 PE_23.Pass
+    attr latency int 3
+net PE_23.reg_15 PE_23.Add32x2
+    attr latency int 3
+net PE_23.reg_15 PE_23.Mul32x2
+    attr latency int 3
+net PE_23.reg_15 PE_23.Add32
+    attr latency int 3
+net PE_23.reg_15 PE_23.Mul32
+    attr latency int 3
+net PE_23.in PE_23.Pass
+net PE_23.in PE_23.Add32x2
+net PE_23.in PE_23.Mul32x2
+net PE_23.in PE_23.Add32
+net PE_23.in PE_23.Mul32
+net PE_23.out SW_24
+    attr latency int 0
+    attr actual_latency int 0
+net PE_23.out SW_29
+    attr latency int 0
+    attr actual_latency int 0
+net PE_25.Pass PE_25.out
+net PE_25.Pass PE_25.reg_0
+net PE_25.Pass PE_25.reg_1
+net PE_25.Pass PE_25.reg_2
+net PE_25.Pass PE_25.reg_3
+net PE_25.Pass PE_25.reg_4
+net PE_25.Pass PE_25.reg_5
+net PE_25.Pass PE_25.reg_6
+net PE_25.Pass PE_25.reg_7
+net PE_25.Pass PE_25.reg_8
+net PE_25.Pass PE_25.reg_9
+net PE_25.Pass PE_25.reg_10
+net PE_25.Pass PE_25.reg_11
+net PE_25.Pass PE_25.reg_12
+net PE_25.Pass PE_25.reg_13
+net PE_25.Pass PE_25.reg_14
+net PE_25.Pass PE_25.reg_15
+net PE_25.Add32x2 PE_25.out
+net PE_25.Add32x2 PE_25.reg_0
+net PE_25.Add32x2 PE_25.reg_1
+net PE_25.Add32x2 PE_25.reg_2
+net PE_25.Add32x2 PE_25.reg_3
+net PE_25.Add32x2 PE_25.reg_4
+net PE_25.Add32x2 PE_25.reg_5
+net PE_25.Add32x2 PE_25.reg_6
+net PE_25.Add32x2 PE_25.reg_7
+net PE_25.Add32x2 PE_25.reg_8
+net PE_25.Add32x2 PE_25.reg_9
+net PE_25.Add32x2 PE_25.reg_10
+net PE_25.Add32x2 PE_25.reg_11
+net PE_25.Add32x2 PE_25.reg_12
+net PE_25.Add32x2 PE_25.reg_13
+net PE_25.Add32x2 PE_25.reg_14
+net PE_25.Add32x2 PE_25.reg_15
+net PE_25.Mul32x2 PE_25.out
+net PE_25.Mul32x2 PE_25.reg_0
+net PE_25.Mul32x2 PE_25.reg_1
+net PE_25.Mul32x2 PE_25.reg_2
+net PE_25.Mul32x2 PE_25.reg_3
+net PE_25.Mul32x2 PE_25.reg_4
+net PE_25.Mul32x2 PE_25.reg_5
+net PE_25.Mul32x2 PE_25.reg_6
+net PE_25.Mul32x2 PE_25.reg_7
+net PE_25.Mul32x2 PE_25.reg_8
+net PE_25.Mul32x2 PE_25.reg_9
+net PE_25.Mul32x2 PE_25.reg_10
+net PE_25.Mul32x2 PE_25.reg_11
+net PE_25.Mul32x2 PE_25.reg_12
+net PE_25.Mul32x2 PE_25.reg_13
+net PE_25.Mul32x2 PE_25.reg_14
+net PE_25.Mul32x2 PE_25.reg_15
+net PE_25.Add32 PE_25.out
+net PE_25.Add32 PE_25.reg_0
+net PE_25.Add32 PE_25.reg_1
+net PE_25.Add32 PE_25.reg_2
+net PE_25.Add32 PE_25.reg_3
+net PE_25.Add32 PE_25.reg_4
+net PE_25.Add32 PE_25.reg_5
+net PE_25.Add32 PE_25.reg_6
+net PE_25.Add32 PE_25.reg_7
+net PE_25.Add32 PE_25.reg_8
+net PE_25.Add32 PE_25.reg_9
+net PE_25.Add32 PE_25.reg_10
+net PE_25.Add32 PE_25.reg_11
+net PE_25.Add32 PE_25.reg_12
+net PE_25.Add32 PE_25.reg_13
+net PE_25.Add32 PE_25.reg_14
+net PE_25.Add32 PE_25.reg_15
+net PE_25.Mul32 PE_25.out
+net PE_25.Mul32 PE_25.reg_0
+net PE_25.Mul32 PE_25.reg_1
+net PE_25.Mul32 PE_25.reg_2
+net PE_25.Mul32 PE_25.reg_3
+net PE_25.Mul32 PE_25.reg_4
+net PE_25.Mul32 PE_25.reg_5
+net PE_25.Mul32 PE_25.reg_6
+net PE_25.Mul32 PE_25.reg_7
+net PE_25.Mul32 PE_25.reg_8
+net PE_25.Mul32 PE_25.reg_9
+net PE_25.Mul32 PE_25.reg_10
+net PE_25.Mul32 PE_25.reg_11
+net PE_25.Mul32 PE_25.reg_12
+net PE_25.Mul32 PE_25.reg_13
+net PE_25.Mul32 PE_25.reg_14
+net PE_25.Mul32 PE_25.reg_15
+net PE_25.reg_0 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_0 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_0 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_0 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_0 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_1 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_1 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_1 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_1 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_1 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_2 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_2 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_2 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_2 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_2 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_3 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_3 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_3 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_3 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_3 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_4 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_4 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_4 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_4 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_4 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_5 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_5 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_5 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_5 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_5 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_6 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_6 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_6 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_6 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_6 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_7 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_7 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_7 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_7 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_7 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_8 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_8 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_8 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_8 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_8 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_9 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_9 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_9 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_9 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_9 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_10 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_10 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_10 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_10 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_10 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_11 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_11 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_11 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_11 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_11 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_12 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_12 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_12 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_12 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_12 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_13 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_13 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_13 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_13 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_13 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_14 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_14 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_14 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_14 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_14 PE_25.Mul32
+    attr latency int 3
+net PE_25.reg_15 PE_25.Pass
+    attr latency int 3
+net PE_25.reg_15 PE_25.Add32x2
+    attr latency int 3
+net PE_25.reg_15 PE_25.Mul32x2
+    attr latency int 3
+net PE_25.reg_15 PE_25.Add32
+    attr latency int 3
+net PE_25.reg_15 PE_25.Mul32
+    attr latency int 3
+net PE_25.in PE_25.Pass
+net PE_25.in PE_25.Add32x2
+net PE_25.in PE_25.Mul32x2
+net PE_25.in PE_25.Add32
+net PE_25.in PE_25.Mul32
+net PE_25.out SW_26
+    attr latency int 0
+    attr actual_latency int 0
+net PE_25.out SW_30
+    attr latency int 0
+    attr actual_latency int 0
+net PE_32.Pass PE_32.out
+net PE_32.Pass PE_32.reg_0
+net PE_32.Pass PE_32.reg_1
+net PE_32.Pass PE_32.reg_2
+net PE_32.Pass PE_32.reg_3
+net PE_32.Pass PE_32.reg_4
+net PE_32.Pass PE_32.reg_5
+net PE_32.Pass PE_32.reg_6
+net PE_32.Pass PE_32.reg_7
+net PE_32.Pass PE_32.reg_8
+net PE_32.Pass PE_32.reg_9
+net PE_32.Pass PE_32.reg_10
+net PE_32.Pass PE_32.reg_11
+net PE_32.Pass PE_32.reg_12
+net PE_32.Pass PE_32.reg_13
+net PE_32.Pass PE_32.reg_14
+net PE_32.Pass PE_32.reg_15
+net PE_32.Add32x2 PE_32.out
+net PE_32.Add32x2 PE_32.reg_0
+net PE_32.Add32x2 PE_32.reg_1
+net PE_32.Add32x2 PE_32.reg_2
+net PE_32.Add32x2 PE_32.reg_3
+net PE_32.Add32x2 PE_32.reg_4
+net PE_32.Add32x2 PE_32.reg_5
+net PE_32.Add32x2 PE_32.reg_6
+net PE_32.Add32x2 PE_32.reg_7
+net PE_32.Add32x2 PE_32.reg_8
+net PE_32.Add32x2 PE_32.reg_9
+net PE_32.Add32x2 PE_32.reg_10
+net PE_32.Add32x2 PE_32.reg_11
+net PE_32.Add32x2 PE_32.reg_12
+net PE_32.Add32x2 PE_32.reg_13
+net PE_32.Add32x2 PE_32.reg_14
+net PE_32.Add32x2 PE_32.reg_15
+net PE_32.Mul32x2 PE_32.out
+net PE_32.Mul32x2 PE_32.reg_0
+net PE_32.Mul32x2 PE_32.reg_1
+net PE_32.Mul32x2 PE_32.reg_2
+net PE_32.Mul32x2 PE_32.reg_3
+net PE_32.Mul32x2 PE_32.reg_4
+net PE_32.Mul32x2 PE_32.reg_5
+net PE_32.Mul32x2 PE_32.reg_6
+net PE_32.Mul32x2 PE_32.reg_7
+net PE_32.Mul32x2 PE_32.reg_8
+net PE_32.Mul32x2 PE_32.reg_9
+net PE_32.Mul32x2 PE_32.reg_10
+net PE_32.Mul32x2 PE_32.reg_11
+net PE_32.Mul32x2 PE_32.reg_12
+net PE_32.Mul32x2 PE_32.reg_13
+net PE_32.Mul32x2 PE_32.reg_14
+net PE_32.Mul32x2 PE_32.reg_15
+net PE_32.Add32 PE_32.out
+net PE_32.Add32 PE_32.reg_0
+net PE_32.Add32 PE_32.reg_1
+net PE_32.Add32 PE_32.reg_2
+net PE_32.Add32 PE_32.reg_3
+net PE_32.Add32 PE_32.reg_4
+net PE_32.Add32 PE_32.reg_5
+net PE_32.Add32 PE_32.reg_6
+net PE_32.Add32 PE_32.reg_7
+net PE_32.Add32 PE_32.reg_8
+net PE_32.Add32 PE_32.reg_9
+net PE_32.Add32 PE_32.reg_10
+net PE_32.Add32 PE_32.reg_11
+net PE_32.Add32 PE_32.reg_12
+net PE_32.Add32 PE_32.reg_13
+net PE_32.Add32 PE_32.reg_14
+net PE_32.Add32 PE_32.reg_15
+net PE_32.Mul32 PE_32.out
+net PE_32.Mul32 PE_32.reg_0
+net PE_32.Mul32 PE_32.reg_1
+net PE_32.Mul32 PE_32.reg_2
+net PE_32.Mul32 PE_32.reg_3
+net PE_32.Mul32 PE_32.reg_4
+net PE_32.Mul32 PE_32.reg_5
+net PE_32.Mul32 PE_32.reg_6
+net PE_32.Mul32 PE_32.reg_7
+net PE_32.Mul32 PE_32.reg_8
+net PE_32.Mul32 PE_32.reg_9
+net PE_32.Mul32 PE_32.reg_10
+net PE_32.Mul32 PE_32.reg_11
+net PE_32.Mul32 PE_32.reg_12
+net PE_32.Mul32 PE_32.reg_13
+net PE_32.Mul32 PE_32.reg_14
+net PE_32.Mul32 PE_32.reg_15
+net PE_32.reg_0 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_0 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_0 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_0 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_0 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_1 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_1 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_1 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_1 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_1 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_2 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_2 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_2 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_2 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_2 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_3 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_3 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_3 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_3 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_3 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_4 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_4 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_4 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_4 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_4 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_5 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_5 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_5 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_5 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_5 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_6 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_6 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_6 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_6 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_6 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_7 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_7 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_7 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_7 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_7 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_8 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_8 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_8 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_8 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_8 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_9 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_9 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_9 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_9 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_9 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_10 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_10 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_10 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_10 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_10 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_11 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_11 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_11 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_11 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_11 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_12 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_12 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_12 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_12 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_12 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_13 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_13 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_13 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_13 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_13 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_14 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_14 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_14 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_14 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_14 PE_32.Mul32
+    attr latency int 3
+net PE_32.reg_15 PE_32.Pass
+    attr latency int 3
+net PE_32.reg_15 PE_32.Add32x2
+    attr latency int 3
+net PE_32.reg_15 PE_32.Mul32x2
+    attr latency int 3
+net PE_32.reg_15 PE_32.Add32
+    attr latency int 3
+net PE_32.reg_15 PE_32.Mul32
+    attr latency int 3
+net PE_32.in PE_32.Pass
+net PE_32.in PE_32.Add32x2
+net PE_32.in PE_32.Mul32x2
+net PE_32.in PE_32.Add32
+net PE_32.in PE_32.Mul32
+net PE_32.out SW_33
+    attr latency int 0
+    attr actual_latency int 0
+net PE_32.out SW_40
+    attr latency int 0
+    attr actual_latency int 0
+net PE_34.Pass PE_34.out
+net PE_34.Pass PE_34.reg_0
+net PE_34.Pass PE_34.reg_1
+net PE_34.Pass PE_34.reg_2
+net PE_34.Pass PE_34.reg_3
+net PE_34.Pass PE_34.reg_4
+net PE_34.Pass PE_34.reg_5
+net PE_34.Pass PE_34.reg_6
+net PE_34.Pass PE_34.reg_7
+net PE_34.Pass PE_34.reg_8
+net PE_34.Pass PE_34.reg_9
+net PE_34.Pass PE_34.reg_10
+net PE_34.Pass PE_34.reg_11
+net PE_34.Pass PE_34.reg_12
+net PE_34.Pass PE_34.reg_13
+net PE_34.Pass PE_34.reg_14
+net PE_34.Pass PE_34.reg_15
+net PE_34.Add32x2 PE_34.out
+net PE_34.Add32x2 PE_34.reg_0
+net PE_34.Add32x2 PE_34.reg_1
+net PE_34.Add32x2 PE_34.reg_2
+net PE_34.Add32x2 PE_34.reg_3
+net PE_34.Add32x2 PE_34.reg_4
+net PE_34.Add32x2 PE_34.reg_5
+net PE_34.Add32x2 PE_34.reg_6
+net PE_34.Add32x2 PE_34.reg_7
+net PE_34.Add32x2 PE_34.reg_8
+net PE_34.Add32x2 PE_34.reg_9
+net PE_34.Add32x2 PE_34.reg_10
+net PE_34.Add32x2 PE_34.reg_11
+net PE_34.Add32x2 PE_34.reg_12
+net PE_34.Add32x2 PE_34.reg_13
+net PE_34.Add32x2 PE_34.reg_14
+net PE_34.Add32x2 PE_34.reg_15
+net PE_34.Mul32x2 PE_34.out
+net PE_34.Mul32x2 PE_34.reg_0
+net PE_34.Mul32x2 PE_34.reg_1
+net PE_34.Mul32x2 PE_34.reg_2
+net PE_34.Mul32x2 PE_34.reg_3
+net PE_34.Mul32x2 PE_34.reg_4
+net PE_34.Mul32x2 PE_34.reg_5
+net PE_34.Mul32x2 PE_34.reg_6
+net PE_34.Mul32x2 PE_34.reg_7
+net PE_34.Mul32x2 PE_34.reg_8
+net PE_34.Mul32x2 PE_34.reg_9
+net PE_34.Mul32x2 PE_34.reg_10
+net PE_34.Mul32x2 PE_34.reg_11
+net PE_34.Mul32x2 PE_34.reg_12
+net PE_34.Mul32x2 PE_34.reg_13
+net PE_34.Mul32x2 PE_34.reg_14
+net PE_34.Mul32x2 PE_34.reg_15
+net PE_34.Add32 PE_34.out
+net PE_34.Add32 PE_34.reg_0
+net PE_34.Add32 PE_34.reg_1
+net PE_34.Add32 PE_34.reg_2
+net PE_34.Add32 PE_34.reg_3
+net PE_34.Add32 PE_34.reg_4
+net PE_34.Add32 PE_34.reg_5
+net PE_34.Add32 PE_34.reg_6
+net PE_34.Add32 PE_34.reg_7
+net PE_34.Add32 PE_34.reg_8
+net PE_34.Add32 PE_34.reg_9
+net PE_34.Add32 PE_34.reg_10
+net PE_34.Add32 PE_34.reg_11
+net PE_34.Add32 PE_34.reg_12
+net PE_34.Add32 PE_34.reg_13
+net PE_34.Add32 PE_34.reg_14
+net PE_34.Add32 PE_34.reg_15
+net PE_34.Mul32 PE_34.out
+net PE_34.Mul32 PE_34.reg_0
+net PE_34.Mul32 PE_34.reg_1
+net PE_34.Mul32 PE_34.reg_2
+net PE_34.Mul32 PE_34.reg_3
+net PE_34.Mul32 PE_34.reg_4
+net PE_34.Mul32 PE_34.reg_5
+net PE_34.Mul32 PE_34.reg_6
+net PE_34.Mul32 PE_34.reg_7
+net PE_34.Mul32 PE_34.reg_8
+net PE_34.Mul32 PE_34.reg_9
+net PE_34.Mul32 PE_34.reg_10
+net PE_34.Mul32 PE_34.reg_11
+net PE_34.Mul32 PE_34.reg_12
+net PE_34.Mul32 PE_34.reg_13
+net PE_34.Mul32 PE_34.reg_14
+net PE_34.Mul32 PE_34.reg_15
+net PE_34.reg_0 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_0 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_0 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_0 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_0 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_1 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_1 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_1 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_1 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_1 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_2 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_2 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_2 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_2 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_2 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_3 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_3 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_3 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_3 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_3 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_4 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_4 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_4 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_4 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_4 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_5 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_5 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_5 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_5 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_5 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_6 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_6 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_6 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_6 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_6 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_7 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_7 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_7 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_7 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_7 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_8 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_8 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_8 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_8 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_8 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_9 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_9 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_9 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_9 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_9 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_10 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_10 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_10 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_10 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_10 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_11 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_11 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_11 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_11 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_11 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_12 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_12 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_12 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_12 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_12 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_13 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_13 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_13 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_13 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_13 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_14 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_14 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_14 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_14 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_14 PE_34.Mul32
+    attr latency int 3
+net PE_34.reg_15 PE_34.Pass
+    attr latency int 3
+net PE_34.reg_15 PE_34.Add32x2
+    attr latency int 3
+net PE_34.reg_15 PE_34.Mul32x2
+    attr latency int 3
+net PE_34.reg_15 PE_34.Add32
+    attr latency int 3
+net PE_34.reg_15 PE_34.Mul32
+    attr latency int 3
+net PE_34.in PE_34.Pass
+net PE_34.in PE_34.Add32x2
+net PE_34.in PE_34.Mul32x2
+net PE_34.in PE_34.Add32
+net PE_34.in PE_34.Mul32
+net PE_34.out SW_35
+    attr latency int 0
+    attr actual_latency int 0
+net PE_34.out SW_41
+    attr latency int 0
+    attr actual_latency int 0
+net PE_36.Pass PE_36.out
+net PE_36.Pass PE_36.reg_0
+net PE_36.Pass PE_36.reg_1
+net PE_36.Pass PE_36.reg_2
+net PE_36.Pass PE_36.reg_3
+net PE_36.Pass PE_36.reg_4
+net PE_36.Pass PE_36.reg_5
+net PE_36.Pass PE_36.reg_6
+net PE_36.Pass PE_36.reg_7
+net PE_36.Pass PE_36.reg_8
+net PE_36.Pass PE_36.reg_9
+net PE_36.Pass PE_36.reg_10
+net PE_36.Pass PE_36.reg_11
+net PE_36.Pass PE_36.reg_12
+net PE_36.Pass PE_36.reg_13
+net PE_36.Pass PE_36.reg_14
+net PE_36.Pass PE_36.reg_15
+net PE_36.Add32x2 PE_36.out
+net PE_36.Add32x2 PE_36.reg_0
+net PE_36.Add32x2 PE_36.reg_1
+net PE_36.Add32x2 PE_36.reg_2
+net PE_36.Add32x2 PE_36.reg_3
+net PE_36.Add32x2 PE_36.reg_4
+net PE_36.Add32x2 PE_36.reg_5
+net PE_36.Add32x2 PE_36.reg_6
+net PE_36.Add32x2 PE_36.reg_7
+net PE_36.Add32x2 PE_36.reg_8
+net PE_36.Add32x2 PE_36.reg_9
+net PE_36.Add32x2 PE_36.reg_10
+net PE_36.Add32x2 PE_36.reg_11
+net PE_36.Add32x2 PE_36.reg_12
+net PE_36.Add32x2 PE_36.reg_13
+net PE_36.Add32x2 PE_36.reg_14
+net PE_36.Add32x2 PE_36.reg_15
+net PE_36.Mul32x2 PE_36.out
+net PE_36.Mul32x2 PE_36.reg_0
+net PE_36.Mul32x2 PE_36.reg_1
+net PE_36.Mul32x2 PE_36.reg_2
+net PE_36.Mul32x2 PE_36.reg_3
+net PE_36.Mul32x2 PE_36.reg_4
+net PE_36.Mul32x2 PE_36.reg_5
+net PE_36.Mul32x2 PE_36.reg_6
+net PE_36.Mul32x2 PE_36.reg_7
+net PE_36.Mul32x2 PE_36.reg_8
+net PE_36.Mul32x2 PE_36.reg_9
+net PE_36.Mul32x2 PE_36.reg_10
+net PE_36.Mul32x2 PE_36.reg_11
+net PE_36.Mul32x2 PE_36.reg_12
+net PE_36.Mul32x2 PE_36.reg_13
+net PE_36.Mul32x2 PE_36.reg_14
+net PE_36.Mul32x2 PE_36.reg_15
+net PE_36.Add32 PE_36.out
+net PE_36.Add32 PE_36.reg_0
+net PE_36.Add32 PE_36.reg_1
+net PE_36.Add32 PE_36.reg_2
+net PE_36.Add32 PE_36.reg_3
+net PE_36.Add32 PE_36.reg_4
+net PE_36.Add32 PE_36.reg_5
+net PE_36.Add32 PE_36.reg_6
+net PE_36.Add32 PE_36.reg_7
+net PE_36.Add32 PE_36.reg_8
+net PE_36.Add32 PE_36.reg_9
+net PE_36.Add32 PE_36.reg_10
+net PE_36.Add32 PE_36.reg_11
+net PE_36.Add32 PE_36.reg_12
+net PE_36.Add32 PE_36.reg_13
+net PE_36.Add32 PE_36.reg_14
+net PE_36.Add32 PE_36.reg_15
+net PE_36.Mul32 PE_36.out
+net PE_36.Mul32 PE_36.reg_0
+net PE_36.Mul32 PE_36.reg_1
+net PE_36.Mul32 PE_36.reg_2
+net PE_36.Mul32 PE_36.reg_3
+net PE_36.Mul32 PE_36.reg_4
+net PE_36.Mul32 PE_36.reg_5
+net PE_36.Mul32 PE_36.reg_6
+net PE_36.Mul32 PE_36.reg_7
+net PE_36.Mul32 PE_36.reg_8
+net PE_36.Mul32 PE_36.reg_9
+net PE_36.Mul32 PE_36.reg_10
+net PE_36.Mul32 PE_36.reg_11
+net PE_36.Mul32 PE_36.reg_12
+net PE_36.Mul32 PE_36.reg_13
+net PE_36.Mul32 PE_36.reg_14
+net PE_36.Mul32 PE_36.reg_15
+net PE_36.reg_0 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_0 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_0 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_0 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_0 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_1 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_1 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_1 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_1 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_1 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_2 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_2 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_2 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_2 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_2 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_3 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_3 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_3 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_3 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_3 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_4 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_4 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_4 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_4 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_4 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_5 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_5 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_5 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_5 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_5 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_6 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_6 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_6 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_6 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_6 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_7 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_7 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_7 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_7 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_7 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_8 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_8 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_8 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_8 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_8 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_9 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_9 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_9 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_9 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_9 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_10 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_10 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_10 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_10 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_10 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_11 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_11 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_11 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_11 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_11 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_12 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_12 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_12 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_12 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_12 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_13 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_13 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_13 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_13 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_13 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_14 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_14 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_14 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_14 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_14 PE_36.Mul32
+    attr latency int 3
+net PE_36.reg_15 PE_36.Pass
+    attr latency int 3
+net PE_36.reg_15 PE_36.Add32x2
+    attr latency int 3
+net PE_36.reg_15 PE_36.Mul32x2
+    attr latency int 3
+net PE_36.reg_15 PE_36.Add32
+    attr latency int 3
+net PE_36.reg_15 PE_36.Mul32
+    attr latency int 3
+net PE_36.in PE_36.Pass
+net PE_36.in PE_36.Add32x2
+net PE_36.in PE_36.Mul32x2
+net PE_36.in PE_36.Add32
+net PE_36.in PE_36.Mul32
+net PE_36.out SW_37
+    attr latency int 0
+    attr actual_latency int 0
+net PE_36.out SW_42
+    attr latency int 0
+    attr actual_latency int 0
+net PE_38.Pass PE_38.out
+net PE_38.Pass PE_38.reg_0
+net PE_38.Pass PE_38.reg_1
+net PE_38.Pass PE_38.reg_2
+net PE_38.Pass PE_38.reg_3
+net PE_38.Pass PE_38.reg_4
+net PE_38.Pass PE_38.reg_5
+net PE_38.Pass PE_38.reg_6
+net PE_38.Pass PE_38.reg_7
+net PE_38.Pass PE_38.reg_8
+net PE_38.Pass PE_38.reg_9
+net PE_38.Pass PE_38.reg_10
+net PE_38.Pass PE_38.reg_11
+net PE_38.Pass PE_38.reg_12
+net PE_38.Pass PE_38.reg_13
+net PE_38.Pass PE_38.reg_14
+net PE_38.Pass PE_38.reg_15
+net PE_38.Add32x2 PE_38.out
+net PE_38.Add32x2 PE_38.reg_0
+net PE_38.Add32x2 PE_38.reg_1
+net PE_38.Add32x2 PE_38.reg_2
+net PE_38.Add32x2 PE_38.reg_3
+net PE_38.Add32x2 PE_38.reg_4
+net PE_38.Add32x2 PE_38.reg_5
+net PE_38.Add32x2 PE_38.reg_6
+net PE_38.Add32x2 PE_38.reg_7
+net PE_38.Add32x2 PE_38.reg_8
+net PE_38.Add32x2 PE_38.reg_9
+net PE_38.Add32x2 PE_38.reg_10
+net PE_38.Add32x2 PE_38.reg_11
+net PE_38.Add32x2 PE_38.reg_12
+net PE_38.Add32x2 PE_38.reg_13
+net PE_38.Add32x2 PE_38.reg_14
+net PE_38.Add32x2 PE_38.reg_15
+net PE_38.Mul32x2 PE_38.out
+net PE_38.Mul32x2 PE_38.reg_0
+net PE_38.Mul32x2 PE_38.reg_1
+net PE_38.Mul32x2 PE_38.reg_2
+net PE_38.Mul32x2 PE_38.reg_3
+net PE_38.Mul32x2 PE_38.reg_4
+net PE_38.Mul32x2 PE_38.reg_5
+net PE_38.Mul32x2 PE_38.reg_6
+net PE_38.Mul32x2 PE_38.reg_7
+net PE_38.Mul32x2 PE_38.reg_8
+net PE_38.Mul32x2 PE_38.reg_9
+net PE_38.Mul32x2 PE_38.reg_10
+net PE_38.Mul32x2 PE_38.reg_11
+net PE_38.Mul32x2 PE_38.reg_12
+net PE_38.Mul32x2 PE_38.reg_13
+net PE_38.Mul32x2 PE_38.reg_14
+net PE_38.Mul32x2 PE_38.reg_15
+net PE_38.Add32 PE_38.out
+net PE_38.Add32 PE_38.reg_0
+net PE_38.Add32 PE_38.reg_1
+net PE_38.Add32 PE_38.reg_2
+net PE_38.Add32 PE_38.reg_3
+net PE_38.Add32 PE_38.reg_4
+net PE_38.Add32 PE_38.reg_5
+net PE_38.Add32 PE_38.reg_6
+net PE_38.Add32 PE_38.reg_7
+net PE_38.Add32 PE_38.reg_8
+net PE_38.Add32 PE_38.reg_9
+net PE_38.Add32 PE_38.reg_10
+net PE_38.Add32 PE_38.reg_11
+net PE_38.Add32 PE_38.reg_12
+net PE_38.Add32 PE_38.reg_13
+net PE_38.Add32 PE_38.reg_14
+net PE_38.Add32 PE_38.reg_15
+net PE_38.Mul32 PE_38.out
+net PE_38.Mul32 PE_38.reg_0
+net PE_38.Mul32 PE_38.reg_1
+net PE_38.Mul32 PE_38.reg_2
+net PE_38.Mul32 PE_38.reg_3
+net PE_38.Mul32 PE_38.reg_4
+net PE_38.Mul32 PE_38.reg_5
+net PE_38.Mul32 PE_38.reg_6
+net PE_38.Mul32 PE_38.reg_7
+net PE_38.Mul32 PE_38.reg_8
+net PE_38.Mul32 PE_38.reg_9
+net PE_38.Mul32 PE_38.reg_10
+net PE_38.Mul32 PE_38.reg_11
+net PE_38.Mul32 PE_38.reg_12
+net PE_38.Mul32 PE_38.reg_13
+net PE_38.Mul32 PE_38.reg_14
+net PE_38.Mul32 PE_38.reg_15
+net PE_38.reg_0 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_0 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_0 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_0 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_0 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_1 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_1 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_1 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_1 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_1 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_2 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_2 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_2 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_2 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_2 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_3 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_3 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_3 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_3 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_3 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_4 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_4 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_4 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_4 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_4 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_5 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_5 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_5 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_5 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_5 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_6 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_6 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_6 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_6 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_6 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_7 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_7 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_7 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_7 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_7 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_8 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_8 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_8 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_8 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_8 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_9 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_9 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_9 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_9 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_9 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_10 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_10 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_10 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_10 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_10 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_11 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_11 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_11 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_11 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_11 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_12 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_12 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_12 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_12 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_12 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_13 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_13 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_13 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_13 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_13 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_14 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_14 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_14 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_14 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_14 PE_38.Mul32
+    attr latency int 3
+net PE_38.reg_15 PE_38.Pass
+    attr latency int 3
+net PE_38.reg_15 PE_38.Add32x2
+    attr latency int 3
+net PE_38.reg_15 PE_38.Mul32x2
+    attr latency int 3
+net PE_38.reg_15 PE_38.Add32
+    attr latency int 3
+net PE_38.reg_15 PE_38.Mul32
+    attr latency int 3
+net PE_38.in PE_38.Pass
+net PE_38.in PE_38.Add32x2
+net PE_38.in PE_38.Mul32x2
+net PE_38.in PE_38.Add32
+net PE_38.in PE_38.Mul32
+net PE_38.out SW_39
+    attr latency int 0
+    attr actual_latency int 0
+net PE_38.out SW_43
+    attr latency int 0
+    attr actual_latency int 0
+net PE_45.Pass PE_45.out
+net PE_45.Pass PE_45.reg_0
+net PE_45.Pass PE_45.reg_1
+net PE_45.Pass PE_45.reg_2
+net PE_45.Pass PE_45.reg_3
+net PE_45.Pass PE_45.reg_4
+net PE_45.Pass PE_45.reg_5
+net PE_45.Pass PE_45.reg_6
+net PE_45.Pass PE_45.reg_7
+net PE_45.Pass PE_45.reg_8
+net PE_45.Pass PE_45.reg_9
+net PE_45.Pass PE_45.reg_10
+net PE_45.Pass PE_45.reg_11
+net PE_45.Pass PE_45.reg_12
+net PE_45.Pass PE_45.reg_13
+net PE_45.Pass PE_45.reg_14
+net PE_45.Pass PE_45.reg_15
+net PE_45.Add32x2 PE_45.out
+net PE_45.Add32x2 PE_45.reg_0
+net PE_45.Add32x2 PE_45.reg_1
+net PE_45.Add32x2 PE_45.reg_2
+net PE_45.Add32x2 PE_45.reg_3
+net PE_45.Add32x2 PE_45.reg_4
+net PE_45.Add32x2 PE_45.reg_5
+net PE_45.Add32x2 PE_45.reg_6
+net PE_45.Add32x2 PE_45.reg_7
+net PE_45.Add32x2 PE_45.reg_8
+net PE_45.Add32x2 PE_45.reg_9
+net PE_45.Add32x2 PE_45.reg_10
+net PE_45.Add32x2 PE_45.reg_11
+net PE_45.Add32x2 PE_45.reg_12
+net PE_45.Add32x2 PE_45.reg_13
+net PE_45.Add32x2 PE_45.reg_14
+net PE_45.Add32x2 PE_45.reg_15
+net PE_45.Mul32x2 PE_45.out
+net PE_45.Mul32x2 PE_45.reg_0
+net PE_45.Mul32x2 PE_45.reg_1
+net PE_45.Mul32x2 PE_45.reg_2
+net PE_45.Mul32x2 PE_45.reg_3
+net PE_45.Mul32x2 PE_45.reg_4
+net PE_45.Mul32x2 PE_45.reg_5
+net PE_45.Mul32x2 PE_45.reg_6
+net PE_45.Mul32x2 PE_45.reg_7
+net PE_45.Mul32x2 PE_45.reg_8
+net PE_45.Mul32x2 PE_45.reg_9
+net PE_45.Mul32x2 PE_45.reg_10
+net PE_45.Mul32x2 PE_45.reg_11
+net PE_45.Mul32x2 PE_45.reg_12
+net PE_45.Mul32x2 PE_45.reg_13
+net PE_45.Mul32x2 PE_45.reg_14
+net PE_45.Mul32x2 PE_45.reg_15
+net PE_45.Add32 PE_45.out
+net PE_45.Add32 PE_45.reg_0
+net PE_45.Add32 PE_45.reg_1
+net PE_45.Add32 PE_45.reg_2
+net PE_45.Add32 PE_45.reg_3
+net PE_45.Add32 PE_45.reg_4
+net PE_45.Add32 PE_45.reg_5
+net PE_45.Add32 PE_45.reg_6
+net PE_45.Add32 PE_45.reg_7
+net PE_45.Add32 PE_45.reg_8
+net PE_45.Add32 PE_45.reg_9
+net PE_45.Add32 PE_45.reg_10
+net PE_45.Add32 PE_45.reg_11
+net PE_45.Add32 PE_45.reg_12
+net PE_45.Add32 PE_45.reg_13
+net PE_45.Add32 PE_45.reg_14
+net PE_45.Add32 PE_45.reg_15
+net PE_45.Mul32 PE_45.out
+net PE_45.Mul32 PE_45.reg_0
+net PE_45.Mul32 PE_45.reg_1
+net PE_45.Mul32 PE_45.reg_2
+net PE_45.Mul32 PE_45.reg_3
+net PE_45.Mul32 PE_45.reg_4
+net PE_45.Mul32 PE_45.reg_5
+net PE_45.Mul32 PE_45.reg_6
+net PE_45.Mul32 PE_45.reg_7
+net PE_45.Mul32 PE_45.reg_8
+net PE_45.Mul32 PE_45.reg_9
+net PE_45.Mul32 PE_45.reg_10
+net PE_45.Mul32 PE_45.reg_11
+net PE_45.Mul32 PE_45.reg_12
+net PE_45.Mul32 PE_45.reg_13
+net PE_45.Mul32 PE_45.reg_14
+net PE_45.Mul32 PE_45.reg_15
+net PE_45.reg_0 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_0 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_0 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_0 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_0 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_1 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_1 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_1 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_1 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_1 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_2 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_2 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_2 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_2 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_2 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_3 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_3 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_3 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_3 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_3 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_4 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_4 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_4 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_4 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_4 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_5 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_5 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_5 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_5 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_5 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_6 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_6 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_6 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_6 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_6 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_7 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_7 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_7 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_7 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_7 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_8 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_8 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_8 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_8 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_8 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_9 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_9 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_9 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_9 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_9 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_10 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_10 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_10 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_10 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_10 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_11 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_11 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_11 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_11 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_11 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_12 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_12 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_12 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_12 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_12 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_13 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_13 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_13 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_13 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_13 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_14 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_14 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_14 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_14 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_14 PE_45.Mul32
+    attr latency int 3
+net PE_45.reg_15 PE_45.Pass
+    attr latency int 3
+net PE_45.reg_15 PE_45.Add32x2
+    attr latency int 3
+net PE_45.reg_15 PE_45.Mul32x2
+    attr latency int 3
+net PE_45.reg_15 PE_45.Add32
+    attr latency int 3
+net PE_45.reg_15 PE_45.Mul32
+    attr latency int 3
+net PE_45.in PE_45.Pass
+net PE_45.in PE_45.Add32x2
+net PE_45.in PE_45.Mul32x2
+net PE_45.in PE_45.Add32
+net PE_45.in PE_45.Mul32
+net PE_45.out SW_46
+    attr latency int 0
+    attr actual_latency int 0
+net PE_45.out SW_53
+    attr latency int 0
+    attr actual_latency int 0
+net PE_47.Pass PE_47.out
+net PE_47.Pass PE_47.reg_0
+net PE_47.Pass PE_47.reg_1
+net PE_47.Pass PE_47.reg_2
+net PE_47.Pass PE_47.reg_3
+net PE_47.Pass PE_47.reg_4
+net PE_47.Pass PE_47.reg_5
+net PE_47.Pass PE_47.reg_6
+net PE_47.Pass PE_47.reg_7
+net PE_47.Pass PE_47.reg_8
+net PE_47.Pass PE_47.reg_9
+net PE_47.Pass PE_47.reg_10
+net PE_47.Pass PE_47.reg_11
+net PE_47.Pass PE_47.reg_12
+net PE_47.Pass PE_47.reg_13
+net PE_47.Pass PE_47.reg_14
+net PE_47.Pass PE_47.reg_15
+net PE_47.Add32x2 PE_47.out
+net PE_47.Add32x2 PE_47.reg_0
+net PE_47.Add32x2 PE_47.reg_1
+net PE_47.Add32x2 PE_47.reg_2
+net PE_47.Add32x2 PE_47.reg_3
+net PE_47.Add32x2 PE_47.reg_4
+net PE_47.Add32x2 PE_47.reg_5
+net PE_47.Add32x2 PE_47.reg_6
+net PE_47.Add32x2 PE_47.reg_7
+net PE_47.Add32x2 PE_47.reg_8
+net PE_47.Add32x2 PE_47.reg_9
+net PE_47.Add32x2 PE_47.reg_10
+net PE_47.Add32x2 PE_47.reg_11
+net PE_47.Add32x2 PE_47.reg_12
+net PE_47.Add32x2 PE_47.reg_13
+net PE_47.Add32x2 PE_47.reg_14
+net PE_47.Add32x2 PE_47.reg_15
+net PE_47.Mul32x2 PE_47.out
+net PE_47.Mul32x2 PE_47.reg_0
+net PE_47.Mul32x2 PE_47.reg_1
+net PE_47.Mul32x2 PE_47.reg_2
+net PE_47.Mul32x2 PE_47.reg_3
+net PE_47.Mul32x2 PE_47.reg_4
+net PE_47.Mul32x2 PE_47.reg_5
+net PE_47.Mul32x2 PE_47.reg_6
+net PE_47.Mul32x2 PE_47.reg_7
+net PE_47.Mul32x2 PE_47.reg_8
+net PE_47.Mul32x2 PE_47.reg_9
+net PE_47.Mul32x2 PE_47.reg_10
+net PE_47.Mul32x2 PE_47.reg_11
+net PE_47.Mul32x2 PE_47.reg_12
+net PE_47.Mul32x2 PE_47.reg_13
+net PE_47.Mul32x2 PE_47.reg_14
+net PE_47.Mul32x2 PE_47.reg_15
+net PE_47.Add32 PE_47.out
+net PE_47.Add32 PE_47.reg_0
+net PE_47.Add32 PE_47.reg_1
+net PE_47.Add32 PE_47.reg_2
+net PE_47.Add32 PE_47.reg_3
+net PE_47.Add32 PE_47.reg_4
+net PE_47.Add32 PE_47.reg_5
+net PE_47.Add32 PE_47.reg_6
+net PE_47.Add32 PE_47.reg_7
+net PE_47.Add32 PE_47.reg_8
+net PE_47.Add32 PE_47.reg_9
+net PE_47.Add32 PE_47.reg_10
+net PE_47.Add32 PE_47.reg_11
+net PE_47.Add32 PE_47.reg_12
+net PE_47.Add32 PE_47.reg_13
+net PE_47.Add32 PE_47.reg_14
+net PE_47.Add32 PE_47.reg_15
+net PE_47.Mul32 PE_47.out
+net PE_47.Mul32 PE_47.reg_0
+net PE_47.Mul32 PE_47.reg_1
+net PE_47.Mul32 PE_47.reg_2
+net PE_47.Mul32 PE_47.reg_3
+net PE_47.Mul32 PE_47.reg_4
+net PE_47.Mul32 PE_47.reg_5
+net PE_47.Mul32 PE_47.reg_6
+net PE_47.Mul32 PE_47.reg_7
+net PE_47.Mul32 PE_47.reg_8
+net PE_47.Mul32 PE_47.reg_9
+net PE_47.Mul32 PE_47.reg_10
+net PE_47.Mul32 PE_47.reg_11
+net PE_47.Mul32 PE_47.reg_12
+net PE_47.Mul32 PE_47.reg_13
+net PE_47.Mul32 PE_47.reg_14
+net PE_47.Mul32 PE_47.reg_15
+net PE_47.reg_0 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_0 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_0 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_0 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_0 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_1 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_1 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_1 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_1 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_1 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_2 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_2 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_2 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_2 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_2 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_3 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_3 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_3 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_3 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_3 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_4 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_4 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_4 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_4 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_4 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_5 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_5 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_5 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_5 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_5 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_6 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_6 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_6 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_6 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_6 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_7 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_7 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_7 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_7 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_7 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_8 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_8 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_8 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_8 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_8 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_9 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_9 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_9 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_9 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_9 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_10 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_10 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_10 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_10 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_10 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_11 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_11 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_11 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_11 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_11 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_12 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_12 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_12 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_12 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_12 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_13 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_13 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_13 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_13 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_13 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_14 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_14 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_14 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_14 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_14 PE_47.Mul32
+    attr latency int 3
+net PE_47.reg_15 PE_47.Pass
+    attr latency int 3
+net PE_47.reg_15 PE_47.Add32x2
+    attr latency int 3
+net PE_47.reg_15 PE_47.Mul32x2
+    attr latency int 3
+net PE_47.reg_15 PE_47.Add32
+    attr latency int 3
+net PE_47.reg_15 PE_47.Mul32
+    attr latency int 3
+net PE_47.in PE_47.Pass
+net PE_47.in PE_47.Add32x2
+net PE_47.in PE_47.Mul32x2
+net PE_47.in PE_47.Add32
+net PE_47.in PE_47.Mul32
+net PE_47.out SW_48
+    attr latency int 0
+    attr actual_latency int 0
+net PE_47.out SW_54
+    attr latency int 0
+    attr actual_latency int 0
+net PE_49.Pass PE_49.out
+net PE_49.Pass PE_49.reg_0
+net PE_49.Pass PE_49.reg_1
+net PE_49.Pass PE_49.reg_2
+net PE_49.Pass PE_49.reg_3
+net PE_49.Pass PE_49.reg_4
+net PE_49.Pass PE_49.reg_5
+net PE_49.Pass PE_49.reg_6
+net PE_49.Pass PE_49.reg_7
+net PE_49.Pass PE_49.reg_8
+net PE_49.Pass PE_49.reg_9
+net PE_49.Pass PE_49.reg_10
+net PE_49.Pass PE_49.reg_11
+net PE_49.Pass PE_49.reg_12
+net PE_49.Pass PE_49.reg_13
+net PE_49.Pass PE_49.reg_14
+net PE_49.Pass PE_49.reg_15
+net PE_49.Add32x2 PE_49.out
+net PE_49.Add32x2 PE_49.reg_0
+net PE_49.Add32x2 PE_49.reg_1
+net PE_49.Add32x2 PE_49.reg_2
+net PE_49.Add32x2 PE_49.reg_3
+net PE_49.Add32x2 PE_49.reg_4
+net PE_49.Add32x2 PE_49.reg_5
+net PE_49.Add32x2 PE_49.reg_6
+net PE_49.Add32x2 PE_49.reg_7
+net PE_49.Add32x2 PE_49.reg_8
+net PE_49.Add32x2 PE_49.reg_9
+net PE_49.Add32x2 PE_49.reg_10
+net PE_49.Add32x2 PE_49.reg_11
+net PE_49.Add32x2 PE_49.reg_12
+net PE_49.Add32x2 PE_49.reg_13
+net PE_49.Add32x2 PE_49.reg_14
+net PE_49.Add32x2 PE_49.reg_15
+net PE_49.Mul32x2 PE_49.out
+net PE_49.Mul32x2 PE_49.reg_0
+net PE_49.Mul32x2 PE_49.reg_1
+net PE_49.Mul32x2 PE_49.reg_2
+net PE_49.Mul32x2 PE_49.reg_3
+net PE_49.Mul32x2 PE_49.reg_4
+net PE_49.Mul32x2 PE_49.reg_5
+net PE_49.Mul32x2 PE_49.reg_6
+net PE_49.Mul32x2 PE_49.reg_7
+net PE_49.Mul32x2 PE_49.reg_8
+net PE_49.Mul32x2 PE_49.reg_9
+net PE_49.Mul32x2 PE_49.reg_10
+net PE_49.Mul32x2 PE_49.reg_11
+net PE_49.Mul32x2 PE_49.reg_12
+net PE_49.Mul32x2 PE_49.reg_13
+net PE_49.Mul32x2 PE_49.reg_14
+net PE_49.Mul32x2 PE_49.reg_15
+net PE_49.Add32 PE_49.out
+net PE_49.Add32 PE_49.reg_0
+net PE_49.Add32 PE_49.reg_1
+net PE_49.Add32 PE_49.reg_2
+net PE_49.Add32 PE_49.reg_3
+net PE_49.Add32 PE_49.reg_4
+net PE_49.Add32 PE_49.reg_5
+net PE_49.Add32 PE_49.reg_6
+net PE_49.Add32 PE_49.reg_7
+net PE_49.Add32 PE_49.reg_8
+net PE_49.Add32 PE_49.reg_9
+net PE_49.Add32 PE_49.reg_10
+net PE_49.Add32 PE_49.reg_11
+net PE_49.Add32 PE_49.reg_12
+net PE_49.Add32 PE_49.reg_13
+net PE_49.Add32 PE_49.reg_14
+net PE_49.Add32 PE_49.reg_15
+net PE_49.Mul32 PE_49.out
+net PE_49.Mul32 PE_49.reg_0
+net PE_49.Mul32 PE_49.reg_1
+net PE_49.Mul32 PE_49.reg_2
+net PE_49.Mul32 PE_49.reg_3
+net PE_49.Mul32 PE_49.reg_4
+net PE_49.Mul32 PE_49.reg_5
+net PE_49.Mul32 PE_49.reg_6
+net PE_49.Mul32 PE_49.reg_7
+net PE_49.Mul32 PE_49.reg_8
+net PE_49.Mul32 PE_49.reg_9
+net PE_49.Mul32 PE_49.reg_10
+net PE_49.Mul32 PE_49.reg_11
+net PE_49.Mul32 PE_49.reg_12
+net PE_49.Mul32 PE_49.reg_13
+net PE_49.Mul32 PE_49.reg_14
+net PE_49.Mul32 PE_49.reg_15
+net PE_49.reg_0 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_0 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_0 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_0 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_0 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_1 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_1 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_1 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_1 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_1 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_2 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_2 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_2 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_2 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_2 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_3 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_3 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_3 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_3 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_3 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_4 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_4 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_4 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_4 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_4 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_5 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_5 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_5 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_5 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_5 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_6 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_6 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_6 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_6 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_6 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_7 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_7 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_7 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_7 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_7 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_8 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_8 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_8 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_8 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_8 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_9 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_9 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_9 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_9 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_9 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_10 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_10 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_10 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_10 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_10 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_11 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_11 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_11 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_11 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_11 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_12 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_12 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_12 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_12 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_12 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_13 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_13 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_13 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_13 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_13 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_14 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_14 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_14 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_14 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_14 PE_49.Mul32
+    attr latency int 3
+net PE_49.reg_15 PE_49.Pass
+    attr latency int 3
+net PE_49.reg_15 PE_49.Add32x2
+    attr latency int 3
+net PE_49.reg_15 PE_49.Mul32x2
+    attr latency int 3
+net PE_49.reg_15 PE_49.Add32
+    attr latency int 3
+net PE_49.reg_15 PE_49.Mul32
+    attr latency int 3
+net PE_49.in PE_49.Pass
+net PE_49.in PE_49.Add32x2
+net PE_49.in PE_49.Mul32x2
+net PE_49.in PE_49.Add32
+net PE_49.in PE_49.Mul32
+net PE_49.out SW_50
+    attr latency int 0
+    attr actual_latency int 0
+net PE_49.out SW_55
+    attr latency int 0
+    attr actual_latency int 0
+net PE_51.Pass PE_51.out
+net PE_51.Pass PE_51.reg_0
+net PE_51.Pass PE_51.reg_1
+net PE_51.Pass PE_51.reg_2
+net PE_51.Pass PE_51.reg_3
+net PE_51.Pass PE_51.reg_4
+net PE_51.Pass PE_51.reg_5
+net PE_51.Pass PE_51.reg_6
+net PE_51.Pass PE_51.reg_7
+net PE_51.Pass PE_51.reg_8
+net PE_51.Pass PE_51.reg_9
+net PE_51.Pass PE_51.reg_10
+net PE_51.Pass PE_51.reg_11
+net PE_51.Pass PE_51.reg_12
+net PE_51.Pass PE_51.reg_13
+net PE_51.Pass PE_51.reg_14
+net PE_51.Pass PE_51.reg_15
+net PE_51.Add32x2 PE_51.out
+net PE_51.Add32x2 PE_51.reg_0
+net PE_51.Add32x2 PE_51.reg_1
+net PE_51.Add32x2 PE_51.reg_2
+net PE_51.Add32x2 PE_51.reg_3
+net PE_51.Add32x2 PE_51.reg_4
+net PE_51.Add32x2 PE_51.reg_5
+net PE_51.Add32x2 PE_51.reg_6
+net PE_51.Add32x2 PE_51.reg_7
+net PE_51.Add32x2 PE_51.reg_8
+net PE_51.Add32x2 PE_51.reg_9
+net PE_51.Add32x2 PE_51.reg_10
+net PE_51.Add32x2 PE_51.reg_11
+net PE_51.Add32x2 PE_51.reg_12
+net PE_51.Add32x2 PE_51.reg_13
+net PE_51.Add32x2 PE_51.reg_14
+net PE_51.Add32x2 PE_51.reg_15
+net PE_51.Mul32x2 PE_51.out
+net PE_51.Mul32x2 PE_51.reg_0
+net PE_51.Mul32x2 PE_51.reg_1
+net PE_51.Mul32x2 PE_51.reg_2
+net PE_51.Mul32x2 PE_51.reg_3
+net PE_51.Mul32x2 PE_51.reg_4
+net PE_51.Mul32x2 PE_51.reg_5
+net PE_51.Mul32x2 PE_51.reg_6
+net PE_51.Mul32x2 PE_51.reg_7
+net PE_51.Mul32x2 PE_51.reg_8
+net PE_51.Mul32x2 PE_51.reg_9
+net PE_51.Mul32x2 PE_51.reg_10
+net PE_51.Mul32x2 PE_51.reg_11
+net PE_51.Mul32x2 PE_51.reg_12
+net PE_51.Mul32x2 PE_51.reg_13
+net PE_51.Mul32x2 PE_51.reg_14
+net PE_51.Mul32x2 PE_51.reg_15
+net PE_51.Add32 PE_51.out
+net PE_51.Add32 PE_51.reg_0
+net PE_51.Add32 PE_51.reg_1
+net PE_51.Add32 PE_51.reg_2
+net PE_51.Add32 PE_51.reg_3
+net PE_51.Add32 PE_51.reg_4
+net PE_51.Add32 PE_51.reg_5
+net PE_51.Add32 PE_51.reg_6
+net PE_51.Add32 PE_51.reg_7
+net PE_51.Add32 PE_51.reg_8
+net PE_51.Add32 PE_51.reg_9
+net PE_51.Add32 PE_51.reg_10
+net PE_51.Add32 PE_51.reg_11
+net PE_51.Add32 PE_51.reg_12
+net PE_51.Add32 PE_51.reg_13
+net PE_51.Add32 PE_51.reg_14
+net PE_51.Add32 PE_51.reg_15
+net PE_51.Mul32 PE_51.out
+net PE_51.Mul32 PE_51.reg_0
+net PE_51.Mul32 PE_51.reg_1
+net PE_51.Mul32 PE_51.reg_2
+net PE_51.Mul32 PE_51.reg_3
+net PE_51.Mul32 PE_51.reg_4
+net PE_51.Mul32 PE_51.reg_5
+net PE_51.Mul32 PE_51.reg_6
+net PE_51.Mul32 PE_51.reg_7
+net PE_51.Mul32 PE_51.reg_8
+net PE_51.Mul32 PE_51.reg_9
+net PE_51.Mul32 PE_51.reg_10
+net PE_51.Mul32 PE_51.reg_11
+net PE_51.Mul32 PE_51.reg_12
+net PE_51.Mul32 PE_51.reg_13
+net PE_51.Mul32 PE_51.reg_14
+net PE_51.Mul32 PE_51.reg_15
+net PE_51.reg_0 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_0 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_0 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_0 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_0 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_1 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_1 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_1 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_1 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_1 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_2 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_2 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_2 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_2 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_2 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_3 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_3 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_3 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_3 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_3 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_4 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_4 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_4 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_4 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_4 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_5 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_5 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_5 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_5 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_5 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_6 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_6 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_6 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_6 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_6 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_7 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_7 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_7 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_7 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_7 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_8 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_8 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_8 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_8 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_8 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_9 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_9 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_9 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_9 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_9 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_10 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_10 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_10 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_10 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_10 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_11 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_11 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_11 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_11 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_11 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_12 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_12 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_12 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_12 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_12 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_13 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_13 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_13 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_13 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_13 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_14 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_14 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_14 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_14 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_14 PE_51.Mul32
+    attr latency int 3
+net PE_51.reg_15 PE_51.Pass
+    attr latency int 3
+net PE_51.reg_15 PE_51.Add32x2
+    attr latency int 3
+net PE_51.reg_15 PE_51.Mul32x2
+    attr latency int 3
+net PE_51.reg_15 PE_51.Add32
+    attr latency int 3
+net PE_51.reg_15 PE_51.Mul32
+    attr latency int 3
+net PE_51.in PE_51.Pass
+net PE_51.in PE_51.Add32x2
+net PE_51.in PE_51.Mul32x2
+net PE_51.in PE_51.Add32
+net PE_51.in PE_51.Mul32
+net PE_51.out SW_52
+    attr latency int 0
+    attr actual_latency int 0
+net PE_51.out SW_56
+    attr latency int 0
+    attr actual_latency int 0
+net SW_1 SW_5
+    attr latency int 0
+    attr actual_latency int 0
+net SW_1 PE_6.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_1 SW_7
+    attr latency int 0
+    attr actual_latency int 0
+net SW_2 SW_7
+    attr latency int 0
+    attr actual_latency int 0
+net SW_2 PE_8.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_2 SW_9
+    attr latency int 0
+    attr actual_latency int 0
+net SW_3 SW_9
+    attr latency int 0
+    attr actual_latency int 0
+net SW_3 PE_10.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_3 SW_11
+    attr latency int 0
+    attr actual_latency int 0
+net SW_4 SW_11
+    attr latency int 0
+    attr actual_latency int 0
+net SW_4 PE_12.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_4 SW_13
+    attr latency int 0
+    attr actual_latency int 0
+net SW_5 SW_1
+    attr latency int 0
+    attr actual_latency int 0
+net SW_5 PE_6.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_5 SW_14
+    attr latency int 0
+    attr actual_latency int 0
+net SW_7 SW_1
+    attr latency int 0
+    attr actual_latency int 0
+net SW_7 SW_2
+    attr latency int 0
+    attr actual_latency int 0
+net SW_7 PE_8.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_7 SW_14
+    attr latency int 0
+    attr actual_latency int 0
+net SW_7 SW_15
+    attr latency int 0
+    attr actual_latency int 0
+net SW_9 SW_2
+    attr latency int 0
+    attr actual_latency int 0
+net SW_9 SW_3
+    attr latency int 0
+    attr actual_latency int 0
+net SW_9 PE_10.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_9 SW_15
+    attr latency int 0
+    attr actual_latency int 0
+net SW_9 SW_16
+    attr latency int 0
+    attr actual_latency int 0
+net SW_11 SW_3
+    attr latency int 0
+    attr actual_latency int 0
+net SW_11 SW_4
+    attr latency int 0
+    attr actual_latency int 0
+net SW_11 PE_12.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_11 SW_16
+    attr latency int 0
+    attr actual_latency int 0
+net SW_11 SW_17
+    attr latency int 0
+    attr actual_latency int 0
+net SW_13 SW_4
+    attr latency int 0
+    attr actual_latency int 0
+net SW_13 SW_17
+    attr latency int 0
+    attr actual_latency int 0
+net SW_14 SW_5
+    attr latency int 0
+    attr actual_latency int 0
+net SW_14 SW_7
+    attr latency int 0
+    attr actual_latency int 0
+net SW_14 SW_18
+    attr latency int 0
+    attr actual_latency int 0
+net SW_14 PE_19.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_14 SW_20
+    attr latency int 0
+    attr actual_latency int 0
+net SW_15 SW_7
+    attr latency int 0
+    attr actual_latency int 0
+net SW_15 SW_9
+    attr latency int 0
+    attr actual_latency int 0
+net SW_15 SW_20
+    attr latency int 0
+    attr actual_latency int 0
+net SW_15 PE_21.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_15 SW_22
+    attr latency int 0
+    attr actual_latency int 0
+net SW_16 SW_9
+    attr latency int 0
+    attr actual_latency int 0
+net SW_16 SW_11
+    attr latency int 0
+    attr actual_latency int 0
+net SW_16 SW_22
+    attr latency int 0
+    attr actual_latency int 0
+net SW_16 PE_23.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_16 SW_24
+    attr latency int 0
+    attr actual_latency int 0
+net SW_17 SW_11
+    attr latency int 0
+    attr actual_latency int 0
+net SW_17 SW_13
+    attr latency int 0
+    attr actual_latency int 0
+net SW_17 SW_24
+    attr latency int 0
+    attr actual_latency int 0
+net SW_17 PE_25.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_17 SW_26
+    attr latency int 0
+    attr actual_latency int 0
+net SW_18 SW_14
+    attr latency int 0
+    attr actual_latency int 0
+net SW_18 PE_19.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_18 SW_27
+    attr latency int 0
+    attr actual_latency int 0
+net SW_20 SW_14
+    attr latency int 0
+    attr actual_latency int 0
+net SW_20 SW_15
+    attr latency int 0
+    attr actual_latency int 0
+net SW_20 PE_21.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_20 SW_27
+    attr latency int 0
+    attr actual_latency int 0
+net SW_20 SW_28
+    attr latency int 0
+    attr actual_latency int 0
+net SW_22 SW_15
+    attr latency int 0
+    attr actual_latency int 0
+net SW_22 SW_16
+    attr latency int 0
+    attr actual_latency int 0
+net SW_22 PE_23.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_22 SW_28
+    attr latency int 0
+    attr actual_latency int 0
+net SW_22 SW_29
+    attr latency int 0
+    attr actual_latency int 0
+net SW_24 SW_16
+    attr latency int 0
+    attr actual_latency int 0
+net SW_24 SW_17
+    attr latency int 0
+    attr actual_latency int 0
+net SW_24 PE_25.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_24 SW_29
+    attr latency int 0
+    attr actual_latency int 0
+net SW_24 SW_30
+    attr latency int 0
+    attr actual_latency int 0
+net SW_26 SW_17
+    attr latency int 0
+    attr actual_latency int 0
+net SW_26 SW_30
+    attr latency int 0
+    attr actual_latency int 0
+net SW_27 SW_18
+    attr latency int 0
+    attr actual_latency int 0
+net SW_27 SW_20
+    attr latency int 0
+    attr actual_latency int 0
+net SW_27 SW_31
+    attr latency int 0
+    attr actual_latency int 0
+net SW_27 PE_32.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_27 SW_33
+    attr latency int 0
+    attr actual_latency int 0
+net SW_28 SW_20
+    attr latency int 0
+    attr actual_latency int 0
+net SW_28 SW_22
+    attr latency int 0
+    attr actual_latency int 0
+net SW_28 SW_33
+    attr latency int 0
+    attr actual_latency int 0
+net SW_28 PE_34.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_28 SW_35
+    attr latency int 0
+    attr actual_latency int 0
+net SW_29 SW_22
+    attr latency int 0
+    attr actual_latency int 0
+net SW_29 SW_24
+    attr latency int 0
+    attr actual_latency int 0
+net SW_29 SW_35
+    attr latency int 0
+    attr actual_latency int 0
+net SW_29 PE_36.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_29 SW_37
+    attr latency int 0
+    attr actual_latency int 0
+net SW_30 SW_24
+    attr latency int 0
+    attr actual_latency int 0
+net SW_30 SW_26
+    attr latency int 0
+    attr actual_latency int 0
+net SW_30 SW_37
+    attr latency int 0
+    attr actual_latency int 0
+net SW_30 PE_38.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_30 SW_39
+    attr latency int 0
+    attr actual_latency int 0
+net SW_31 SW_27
+    attr latency int 0
+    attr actual_latency int 0
+net SW_31 PE_32.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_31 SW_40
+    attr latency int 0
+    attr actual_latency int 0
+net SW_33 SW_27
+    attr latency int 0
+    attr actual_latency int 0
+net SW_33 SW_28
+    attr latency int 0
+    attr actual_latency int 0
+net SW_33 PE_34.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_33 SW_40
+    attr latency int 0
+    attr actual_latency int 0
+net SW_33 SW_41
+    attr latency int 0
+    attr actual_latency int 0
+net SW_35 SW_28
+    attr latency int 0
+    attr actual_latency int 0
+net SW_35 SW_29
+    attr latency int 0
+    attr actual_latency int 0
+net SW_35 PE_36.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_35 SW_41
+    attr latency int 0
+    attr actual_latency int 0
+net SW_35 SW_42
+    attr latency int 0
+    attr actual_latency int 0
+net SW_37 SW_29
+    attr latency int 0
+    attr actual_latency int 0
+net SW_37 SW_30
+    attr latency int 0
+    attr actual_latency int 0
+net SW_37 PE_38.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_37 SW_42
+    attr latency int 0
+    attr actual_latency int 0
+net SW_37 SW_43
+    attr latency int 0
+    attr actual_latency int 0
+net SW_39 SW_30
+    attr latency int 0
+    attr actual_latency int 0
+net SW_39 SW_43
+    attr latency int 0
+    attr actual_latency int 0
+net SW_40 SW_31
+    attr latency int 0
+    attr actual_latency int 0
+net SW_40 SW_33
+    attr latency int 0
+    attr actual_latency int 0
+net SW_40 SW_44
+    attr latency int 0
+    attr actual_latency int 0
+net SW_40 PE_45.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_40 SW_46
+    attr latency int 0
+    attr actual_latency int 0
+net SW_41 SW_33
+    attr latency int 0
+    attr actual_latency int 0
+net SW_41 SW_35
+    attr latency int 0
+    attr actual_latency int 0
+net SW_41 SW_46
+    attr latency int 0
+    attr actual_latency int 0
+net SW_41 PE_47.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_41 SW_48
+    attr latency int 0
+    attr actual_latency int 0
+net SW_42 SW_35
+    attr latency int 0
+    attr actual_latency int 0
+net SW_42 SW_37
+    attr latency int 0
+    attr actual_latency int 0
+net SW_42 SW_48
+    attr latency int 0
+    attr actual_latency int 0
+net SW_42 PE_49.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_42 SW_50
+    attr latency int 0
+    attr actual_latency int 0
+net SW_43 SW_37
+    attr latency int 0
+    attr actual_latency int 0
+net SW_43 SW_39
+    attr latency int 0
+    attr actual_latency int 0
+net SW_43 SW_50
+    attr latency int 0
+    attr actual_latency int 0
+net SW_43 PE_51.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_43 SW_52
+    attr latency int 0
+    attr actual_latency int 0
+net SW_44 SW_40
+    attr latency int 0
+    attr actual_latency int 0
+net SW_44 PE_45.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_44 SW_53
+    attr latency int 0
+    attr actual_latency int 0
+net SW_46 SW_40
+    attr latency int 0
+    attr actual_latency int 0
+net SW_46 SW_41
+    attr latency int 0
+    attr actual_latency int 0
+net SW_46 PE_47.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_46 SW_53
+    attr latency int 0
+    attr actual_latency int 0
+net SW_46 SW_54
+    attr latency int 0
+    attr actual_latency int 0
+net SW_48 SW_41
+    attr latency int 0
+    attr actual_latency int 0
+net SW_48 SW_42
+    attr latency int 0
+    attr actual_latency int 0
+net SW_48 PE_49.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_48 SW_54
+    attr latency int 0
+    attr actual_latency int 0
+net SW_48 SW_55
+    attr latency int 0
+    attr actual_latency int 0
+net SW_50 SW_42
+    attr latency int 0
+    attr actual_latency int 0
+net SW_50 SW_43
+    attr latency int 0
+    attr actual_latency int 0
+net SW_50 PE_51.in
+    attr latency int 0
+    attr actual_latency int 0
+net SW_50 SW_55
+    attr latency int 0
+    attr actual_latency int 0
+net SW_50 SW_56
+    attr latency int 0
+    attr actual_latency int 0
+net SW_52 SW_43
+    attr latency int 0
+    attr actual_latency int 0
+net SW_52 SW_56
+    attr latency int 0
+    attr actual_latency int 0
+net SW_53 SW_44
+    attr latency int 0
+    attr actual_latency int 0
+net SW_53 SW_46
+    attr latency int 0
+    attr actual_latency int 0
+net SW_53 OutPort_60
+    attr latency int 0
+    attr actual_latency int 0
+net SW_54 SW_46
+    attr latency int 0
+    attr actual_latency int 0
+net SW_54 SW_48
+    attr latency int 0
+    attr actual_latency int 0
+net SW_54 OutPort_60
+    attr latency int 0
+    attr actual_latency int 0
+net SW_55 SW_48
+    attr latency int 0
+    attr actual_latency int 0
+net SW_55 SW_50
+    attr latency int 0
+    attr actual_latency int 0
+net SW_55 OutPort_60
+    attr latency int 0
+    attr actual_latency int 0
+net SW_56 SW_50
+    attr latency int 0
+    attr actual_latency int 0
+net SW_56 SW_52
+    attr latency int 0
+    attr actual_latency int 0
+net SW_56 OutPort_60
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_57 SW_1
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_57 SW_2
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_57 SW_3
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_57 SW_4
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_58 SW_5
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_58 SW_18
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_58 SW_31
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_58 SW_44
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_59 SW_1
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_59 SW_2
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_59 SW_3
+    attr latency int 0
+    attr actual_latency int 0
+net InPort_59 SW_4
+    attr latency int 0
+    attr actual_latency int 0
+net OutPort_60 SW_1
+    attr latency int 0
+    attr actual_latency int 0
+net OutPort_60 SW_2
+    attr latency int 0
+    attr actual_latency int 0
+net OutPort_60 SW_3
+    attr latency int 0
+    attr actual_latency int 0
+net OutPort_60 SW_4
+    attr latency int 0
+    attr actual_latency int 0

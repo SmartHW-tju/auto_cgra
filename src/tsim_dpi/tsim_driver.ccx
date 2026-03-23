@@ -1,0 +1,241 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+#include <tvm/runtime/module.h>
+#include <tvm/runtime/registry.h>
+#include <rsat/driver.h>
+#include <rsat/dpi/module.h>
+
+#include "../vmem/virtual_memory.h"
+
+namespace rsat {
+namespace tsim {
+
+using tvm::runtime::Module;
+using rsat::dpi::DPIModuleNode;
+
+class Profiler {
+ public:
+  Profiler() {
+    counters_ = new int[num_counters_];
+    this->ClearAll();
+  }
+
+  ~Profiler() {
+    delete [] counters_;
+  }
+
+  /*! \brief update one event counter */
+  void Update(uint32_t idx, uint32_t value) {
+    counters_[idx] += value;
+  }
+
+  /*! \brief clear one event counter*/
+  void Clear(uint32_t idx) {
+    counters_[idx] = 0;
+  }
+
+  /*! \brief clear all event counters */
+  void ClearAll() {
+    for (uint32_t i = 0; i < num_counters_; i++) {
+      counters_[i] = 0;
+    }
+  }
+
+  /*! \brief return counters as json */
+  std::string AsJSON() {
+    std::ostringstream os;
+    os << "{\n"
+       << " \"cycle_count\":" << counters_[0] << "\n"
+       <<"}\n";
+    return os.str();
+  }
+
+  static Profiler* Global() {
+    static Profiler inst;
+    return &inst;
+  }
+
+ private:
+  /*! \brief total number of event counters */
+  uint32_t num_counters_{1};
+  /*! \brief event counters */
+  int* counters_{nullptr};
+};
+
+class DPILoader {
+ public:
+  ~DPILoader() {
+    dpi_->SimResume();
+    dpi_->SimFinish();
+  }
+
+  void Init(Module module) {
+    mod_ = module;
+    dpi_ = this->Get();
+    dpi_->SimLaunch();
+    dpi_->SimWait();
+  }
+
+  DPIModuleNode* Get() {
+    return static_cast<DPIModuleNode*>(mod_.operator->());
+  }
+
+  static DPILoader* Global() {
+    static DPILoader inst;
+    return &inst;
+  }
+
+  // TVM module
+  Module mod_;
+  // DPI Module
+  DPIModuleNode* dpi_{nullptr};
+};
+
+class Device {
+ public:
+  Device() {
+    loader_ = DPILoader::Global();
+    prof_ = Profiler::Global();
+  }
+
+  int Run(rsat_phy_addr_t insn_phy_addr,
+          uint32_t insn_count,
+          uint32_t wait_cycles) {
+    this->Init();
+    this->Launch(insn_phy_addr,
+                 insn_count,
+                 wait_cycles);
+    this->WaitForCompletion(wait_cycles);
+    return 0;
+  }
+
+ private:
+  void Init() {
+    dpi_ = loader_->Get();
+    dpi_->SimResume();
+  }
+
+  void Launch(rsat_phy_addr_t insn_phy_addr,
+              uint32_t insn_count,
+              uint32_t wait_cycles) {
+    dpi_->WriteReg(0x10, insn_count);
+    dpi_->WriteReg(0x14, 0);
+    dpi_->WriteReg(0x18, 0);
+    dpi_->WriteReg(0x1C, 0);
+    dpi_->WriteReg(0x20, insn_phy_addr);
+    dpi_->WriteReg(0x24, 0);
+    dpi_->WriteReg(0x28, 0);
+    dpi_->WriteReg(0x2C, 0);
+    dpi_->WriteReg(0x30, 0);
+    dpi_->WriteReg(0x34, 0);
+    dpi_->WriteReg(0x38, 0);
+    dpi_->WriteReg(0x3c, 0);
+    dpi_->WriteReg(0x40, 0);
+    dpi_->WriteReg(0x44, 0);
+    dpi_->WriteReg(0x48, 0);
+    dpi_->WriteReg(0x4c, 0);
+    // start
+    dpi_->WriteReg(0x00, 0x1);
+  }
+
+  void WaitForCompletion(uint32_t wait_cycles) {
+    uint32_t i, val;
+    for (i = 0; i < wait_cycles; i++) {
+      val = dpi_->ReadReg(0x00);
+      val &= 0x2;
+      if (val == 0x2) break;  // finish
+    }
+    prof_->Update(0, dpi_->ReadReg(0x04));
+    dpi_->SimWait();
+  }
+
+  // Profiler
+  Profiler* prof_;
+  // DPI loader
+  DPILoader* loader_;
+  // DPI Module
+  DPIModuleNode* dpi_;
+};
+
+using tvm::runtime::TVMRetValue;
+using tvm::runtime::TVMArgs;
+
+TVM_REGISTER_GLOBAL("rsat.tsim.init")
+.set_body([](TVMArgs args, TVMRetValue* rv) {
+    Module m = args[0];
+    DPILoader::Global()->Init(m);
+  });
+
+TVM_REGISTER_GLOBAL("rsat.tsim.profiler_clear")
+.set_body([](TVMArgs args, TVMRetValue* rv) {
+    Profiler::Global()->ClearAll();
+  });
+
+TVM_REGISTER_GLOBAL("rsat.tsim.profiler_status")
+.set_body([](TVMArgs args, TVMRetValue* rv) {
+    *rv = Profiler::Global()->AsJSON();
+  });
+
+}  // namespace tsim
+}  // namespace rsat
+
+void* RSATMemAlloc(size_t size, int cached) {
+  return rsat::vmem::VirtualMemoryManager::Global()->Alloc(size);
+}
+
+void RSATMemFree(void* buf) {
+  rsat::vmem::VirtualMemoryManager::Global()->Free(buf);
+}
+
+rsat_phy_addr_t RSATMemGetPhyAddr(void* buf) {
+  return rsat::vmem::VirtualMemoryManager::Global()->GetPhyAddr(buf);
+}
+
+void RSATMemCopyFromHost(void* dst, const void* src, size_t size) {
+  memcpy(dst, src, size);
+}
+
+void RSATMemCopyToHost(void* dst, const void* src, size_t size) {
+  memcpy(dst, src, size);
+}
+
+void RSATFlushCache(void* vir_addr, rsat_phy_addr_t phy_addr, int size) {
+}
+
+void RSATInvalidateCache(void* vir_addr, rsat_phy_addr_t phy_addr, int size) {
+}
+
+RSATDeviceHandle RSATDeviceAlloc() {
+  return new rsat::tsim::Device();
+}
+
+void RSATDeviceFree(RSATDeviceHandle handle) {
+  delete static_cast<rsat::tsim::Device*>(handle);
+}
+
+int RSATDeviceRun(RSATDeviceHandle handle,
+                 rsat_phy_addr_t insn_phy_addr,
+                 uint32_t insn_count,
+                 uint32_t wait_cycles) {
+  return static_cast<rsat::tsim::Device*>(handle)->Run(
+      insn_phy_addr,
+      insn_count,
+      wait_cycles);
+}

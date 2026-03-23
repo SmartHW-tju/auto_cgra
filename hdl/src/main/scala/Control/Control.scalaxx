@@ -1,0 +1,98 @@
+package rsat.ctrl
+
+import rsat.top.dsl.IRPrintable
+import rsat.util.config._
+import rsat.ctrl.bundle.ctrl._
+import rsat.axi.AXILiteClient
+
+import chisel3.util._
+import chisel3._
+
+import scala.collection.mutable
+/** Control Registers.
+ *
+ * This unit provides control registers (32 and 64 bits) to be used by a control'
+ * unit, typically a host processor. These registers are read-only by the core
+ * at the moment but this will likely change once we add support to general purpose
+ * registers that could be used as event counters by the Core unit.
+ */
+class Control(
+  prop:mutable.Map[String,Any], 
+  debug: Boolean = false
+  )(implicit val p: Parameters) extends Module with IRPrintable{
+  apply(prop)
+
+  val cp = p(CoreKey).ctrlParams
+  val mp = p(CoreKey).memParams
+  val hp = p(CoreKey).hostParams
+
+  val io = IO(
+    new Bundle{
+      val ap_start = IO(Input(Bool()))
+      val ap_idle  = IO(Output(Bool()))
+      val ap_done  = IO(Output(Bool()))
+      val ap_ready = IO(Output(Bool()))
+      val event_nt = Output(UInt(vp.regBits.W))
+      val ins_count = Input(UInt(vp.regBits.W))
+      val ins_baddr = Input(UInt(mp.addrBits.W))
+      val aff_baddr = Input(UInt(mp.addrBits.W))
+      val cfg_baddr = Input(UInt(mp.addrBits.W))
+      val inp1_baddr = Input(UInt(mp.addrBits.W))
+      val inp2_baddr = Input(UInt(mp.addrBits.W))
+      val out1_baddr = Input(UInt(mp.addrBits.W))
+      val out2_baddr = Input(UInt(mp.addrBits.W))
+      val EventCounters_e = Output(UInt(vp.regBits.W))
+      val EventCounters_u = Output(UInt(vp.regBits.W))
+    }
+  )
+  
+ ap_idle := false.B
+  ap_done := false.B
+  ap_ready := false.B
+
+  val reset_w = Wire(Bool())
+  reset_asyncReset := reset_w.asAsyncReset
+  reset_w := false.B
+
+  val sIdle :: sReset1 :: sReset2 :: sBusy :: sDone :: Nil = Enum(5)
+
+  val apStartN_asyncReset = Wire(new AsyncReset)
+  apStartN_asyncReset  := (!ap_start).asAsyncReset
+  
+  val state_r = withClockAndReset(ap_clk, apStartN_asyncReset)(RegInit(sIdle))
+
+
+  switch(state_r) {
+    is(sIdle) {
+      ap_idle := true.B
+      reset_w := true.B
+      when(ap_start) {
+        state_r := sReset1
+      }
+    }
+    is(sReset1) {
+      reset_w := true.B
+      state_r := sReset2
+    }
+    is(sReset2) {
+      reset_w := true.B
+      state_r := sBusy
+    }
+    is(sBusy) {
+      when(kernel.io.done) {
+        state_r := sDone
+      }
+    }
+    is(sDone) {
+      ap_done  := true.B
+      ap_ready := true.B
+      state_r  := sIdle
+    }
+  }
+
+
+  // Post process
+  def postprocess(): Unit = {
+    print(this)
+  }
+}

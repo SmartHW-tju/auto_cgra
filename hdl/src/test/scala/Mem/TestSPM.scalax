@@ -1,0 +1,165 @@
+package rsat.mem
+
+import rsat.top.config.DefaultConfig
+import rsat.util.config._
+import scala.math._
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import org.scalatest.flatspec.AnyFlatSpec
+import scala.collection.mutable
+import unittest.util.CgraTestUtil._
+import unittest.util.GenericTest
+
+class TestSPM extends AnyFlatSpec with ChiselScalatestTester {
+
+    implicit val p: Parameters = new DefaultConfig
+
+    val mp = p(MemKey).spmParams
+    val node = mutable.Map[String, Any]()
+    val id: Int = 5
+    val num_node: Int = 10
+    val num_ports: Int = 2
+
+    node("id") = id
+    node("num_node") = num_node
+    node("num_ports") = num_ports
+
+    val writeConfig: IndexedSeq[BigInt] = generate_config(id, 
+                                num_node, 
+                                0, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, log2Ceil(mp.mem_depth), p(MemKey).config_width,
+                                List(List(1,0,0,0,0,0), List(1,0,0,0,0,0)),
+                                List(0,0),
+                                List(List(10,0,0,0,0,0),List(10,0,0,0,0,0)),
+                                List(1,1),
+                                List(List(1,0,0,0,0,0),List(1,0,0,0,0,0)),
+                                List(0,0))
+
+    val readConfig: IndexedSeq[BigInt] = generate_config(id, 
+                                num_node, 
+                                1, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, log2Ceil(mp.mem_depth), p(MemKey).config_width,
+                                List(List(1,0,0,0,0,0), List(1,0,0,0,0,0)),
+                                List(0,0),
+                                List(List(10,0,0,0,0,0),List(10,0,0,0,0,0)),
+                                List(1,1),
+                                List(List(1,0,0,0,0,0),List(1,0,0,0,0,0)),
+                                List(0,5))
+
+    // val test = List(List(16,1,2), List(16,4,5))
+    // val config_message = {BigInt(0) |*| (test.flatten, 3*2, log2Ceil(mem_depth))}
+    // println(s"addr_width = ${log2Ceil(mem_depth)}, test = ${config_message.U(6*log2Ceil(mem_depth)-1, 0)}")
+
+    "SPM_test" should "pass" in {
+    test(new Scratchpad(node)) { dut =>
+
+        dut.io.en.poke(false.B)
+        dut.io.flush.poke(false.B)
+        dut.io.config.valid.poke(false.B)
+
+        dut.clock.step(1)
+        for(i <- 0 until writeConfig.distinct.length){
+            dut.io.config.bits.poke(writeConfig(i).U)
+            dut.io.config.valid.poke(true.B)
+            dut.clock.step(1)
+        }
+        for(i <- 0 until readConfig.distinct.length){
+            dut.io.config.bits.poke(readConfig(i).U)
+            dut.io.config.valid.poke(true.B)
+            dut.clock.step(1)
+        }
+        dut.io.config.valid.poke(false.B)
+        dut.clock.step(1)
+        dut.io.flush.poke(true.B)
+        dut.clock.step(1)
+        dut.io.flush.poke(false.B)
+        dut.io.en.poke(true.B)
+        dut.io.writeEnable.poke(false.B)
+        dut.io.readEnable.poke(false.B)
+        dut.clock.step(5)
+        dut.io.writeEnable.poke(true.B)
+
+        for(i<-0 until 50){
+            if(i%2 == 0){
+                dut.io.input_ports(0).valid.poke(true.B)
+            }else{
+                dut.io.input_ports(0).valid.poke(false.B)
+            }
+            if(i%2 == 1){
+                dut.io.input_ports(1).valid.poke(true.B)
+            }else{
+                dut.io.input_ports(1).valid.poke(false.B)
+            }
+            dut.io.input_ports(0).bits.poke((i+1).U)
+            dut.io.input_ports(1).bits.poke(i.U)
+            dut.clock.step(1)
+        }
+        dut.io.writeEnable.poke(false.B)
+        dut.io.readEnable.poke(true.B)
+        for(i<-0 until 50){
+            if(i%2 == 0){
+                dut.io.output_ports(0).ready.poke(true.B)
+            }else{
+                dut.io.output_ports(0).ready.poke(false.B)
+            }
+            if(i%2 == 1){
+                dut.io.output_ports(1).ready.poke(true.B)
+            }else{
+                dut.io.output_ports(1).ready.poke(false.B)
+            }
+
+            dut.clock.step(1)
+        }
+        dut.clock.step(5)
+        }
+    }
+
+    def generate_config(id: Int,
+                        num_node: Int,
+                        cfg_type: Int,
+                        num_cfg_type: Int,
+                        mask_bits: Int,
+                        num_ports: Int,
+                        max_dim: Int,
+                        addr_width: Int,
+                        config_width: Int,
+                        addrStrides: List[List[Int]],
+                        addrStartAddr: List[Int],
+                        forRange: List[List[Int]],
+                        forDimensionality: List[Int],
+                        schStrides: List[List[Int]],
+                        schStartAddr: List[Int]): IndexedSeq[BigInt] = {
+
+    val num_id_bit : Int = log2Ceil(num_node)
+    val config_type_bit: Int = log2Ceil(num_cfg_type)
+    val cfg_need_bits: Int = num_ports*(3*max_dim + 2)*addr_width + log2Ceil(max_dim)*(num_ports)
+    val unit_cfg_bits: Int = (config_width - num_id_bit - mask_bits - config_type_bit)
+    val cfg_index: Int = (cfg_need_bits / unit_cfg_bits) + 1
+    val total_cfg_bits: Int = cfg_index * unit_cfg_bits
+    val num_tail_zero: Int = total_cfg_bits - cfg_need_bits
+
+    val head_id = BigInt(id).Bi(num_id_bit)
+    val head_cfg_type = BigInt(cfg_type).Bi(config_type_bit)
+
+    val config_message = {
+        BigInt(0) |*| (addrStrides.flatten, (num_ports*max_dim), addr_width) |*|
+        (addrStartAddr, num_ports, addr_width) |*|
+        (forRange.flatten, (num_ports*max_dim), addr_width) |*|
+        (forDimensionality, num_ports, log2Ceil(max_dim)) |*|
+        (schStrides.flatten, (num_ports*max_dim), addr_width) |*|
+        (schStartAddr, num_ports, addr_width) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+    }
+    val config_str = config_message.Bi(total_cfg_bits)
+    for(i <- 0 until cfg_index)yield{
+        val head_mask = BigInt(i).Bi(mask_bits)
+        val info = head_id + head_cfg_type + head_mask + config_str.substring((cfg_index-i-1)*unit_cfg_bits, (cfg_index-i)*unit_cfg_bits)
+        BigInt(info,2)
+    }
+}
+}

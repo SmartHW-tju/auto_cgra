@@ -1,0 +1,200 @@
+package rsat.comp
+
+import rsat.comp.bundle.VecDecoupledConfBundle
+import rsat.comp.bundle.{NxtSwitchConfigInfoWrapper,SwitchStoredConfigInfoWrapper}
+import rsat.comp.module.{RegisterFile,DuplicatorN,Delay,SubnetShifter,Multiplexer}
+import rsat.top.dsl.IRPrintable
+import rsat.util.config._
+import rsat.top.config.DefaultConfig
+
+import chisel3.util._
+import chisel3._
+import scala.collection.mutable
+import scala.util.Random
+import rsat.ctrl.CoreKey
+
+
+class Switch(prop:mutable.Map[String,Any])(implicit val p: Parameters) extends Module
+  with IRPrintable{
+  // Assign initial properties
+  apply(prop)
+  val mp = p(CompKey).swParams
+
+  // Derived Parameters
+  private val id = getValue(getPropByKey("id")).asInstanceOf[Int]
+  private val num_node = getPropByKey("num_node").asInstanceOf[Int]
+  private val num_input:Int = getPropByKey("num_input").asInstanceOf[Int]
+  private val num_output:Int = getPropByKey("num_output").asInstanceOf[Int]
+
+  private val config_width = p(CoreKey).configBits 
+  private val data_width:Int = p(CompKey).data_width
+  private val granularity = p(CompKey).granularity
+  private val flow_control = p(CompKey).flow_control
+  private val max_util = mp.max_util
+  require(max_util > 0, "Switch must have utility greater than zero")
+  private val max_delay = mp.max_delay
+
+  private val decomposer:Int = data_width / granularity
+  // Internal Defined Parameter
+  // least one type is needed for non-config mode (dataflow mode)
+
+
+  this.suggestName(s"switch_${id}")
+
+  // ------ Create Hardware ------
+
+  // Initialize the I/O port
+  val io = IO(new VecDecoupledConfBundle(num_input, num_output, data_width, config_width))
+  // one more for control bit
+
+  // --- Internal Logic ---
+  // Enable
+  private val enable = io.en
+
+  // Decode the next configuration information
+  private val nxt_config_info_bits : UInt = io.config.bits
+  private val nxt_config_info_valid : Bool= io.config.valid
+  private val nxt_config_info = NxtSwitchConfigInfoWrapper(
+    id, num_node,
+    num_input, num_output, decomposer,
+    max_util, config_width,
+    RegNext(nxt_config_info_bits), RegNext(nxt_config_info_valid))
+
+  // Update the configuration information when reconfigured
+  val config_file = RegInit(VecInit(Seq.fill(max_util)(0.U(nxt_config_info.num_conf_reg_bit.W))))
+  val reconfig_mode : Bool =  enable && nxt_config_info.config_enable
+  val reconfig_this : Bool = reconfig_mode && nxt_config_info.config_this
+  val dataflow_mode : Bool = enable && !reconfig_mode
+  when(reconfig_this){
+    // Use the config type to indicate which config to write
+    config_file(nxt_config_info.config_idx) :=
+      nxt_config_info.config_reg_info
+  }
+  // val curr_util : UInt =
+  //   RegEnable(nxt_config_info.curr_num_util, 0.U, reconfig_this)
+  // curr_util.suggestName("curr_util")
+
+  val curr_util : UInt = RegInit(0.U(log2Ceil(max_util).W))
+  when(reconfig_this){
+    curr_util:= nxt_config_info.curr_num_util
+  }
+
+
+  // Select the configuration by Round-Robin
+  val config_pointer : UInt = if(max_util > 1) {
+    RegInit(0.U(log2Ceil(max_util).W))
+  }else{
+    0.U(1.W)
+  }
+  
+  private val curr_config = SwitchStoredConfigInfoWrapper(
+    num_input, num_output, decomposer, max_util,
+    config_file(config_pointer))
+
+  val firedSignals : Seq[(UInt, Bool)]= (0 until num_input).map(x=>{
+      x.U -> io.input_ports(x).fire()
+  })
+
+  // private val next_config = SwitchStoredConfigInfoWrapper(
+  //   num_input, num_output, decomposer, max_util,
+  //   config_file(next_config_pointer))
+  // val firedSignals : Seq[UInt] = {
+  //   for(input_idx <- 0 until num_input) yield{
+  //     io.input_ports(input_idx).fire()
+  //   }
+  // }
+  val last_port_fired = MuxLookup(curr_config.earliest_port,false.B, firedSignals)
+  if (max_util > 1){
+    when(dataflow_mode & last_port_fired){
+    // when(dataflow_mode & VecInit(firedSignals).asUInt.orR){
+      config_pointer :=
+        Mux(config_pointer === curr_util,0.U,config_pointer + 1.U)
+    }.elsewhen(reconfig_this){
+      config_pointer := 0.U
+    }
+  }
+
+  for(out_idx <- 0 until num_output){
+    val source_select = curr_config.sources_select(out_idx)
+    val mux_io = Module(new Multiplexer(data_width, num_input)).io
+    // Connect Mux IO
+    io.output_ports(out_idx) <> mux_io.output_ports
+    for(in_idx <- 0 until num_input){
+      mux_io.input_ports(in_idx) <> io.input_ports(in_idx)
+    }
+    if(num_input>1){
+      mux_io.config := source_select
+    }else{
+      mux_io.config := DontCare
+    }
+  }
+
+  // if (num_input > 1) {
+  //   val muxs = Array.fill(num_output) { Module(new Multiplexer(data_width, num_input)).io }
+  //   for (output_idx <- 0 until num_output) {
+  //     val source_select = curr_config.sources_select(output_idx)
+  //     for (input_idx <- 0 until num_input) {
+  //       muxs(output_idx).input_ports(input_idx) <> io.input_ports(input_idx)
+  //     }
+  //     io.output_ports(output_idx) <> muxs(output_idx).output_ports
+  //     muxs(output_idx).config := source_select
+  //   }
+  // } else { // num_input == 1
+  //   (0 until num_output).map { i => io.output_ports(i) <> io.input_ports(0) }
+  // }
+
+
+
+  // Post process
+  def postprocess(): Unit = {
+    addProp("flow_control", flow_control)
+    addProp("granularity", p(CompKey).granularity)
+    addProp("config_width", p(CoreKey).configBits)
+    addProp("data_width", p(CompKey).data_width)
+    addProp("max_util", mp.max_util)
+    // print(this)
+  }
+  
+
+  // //  ----- Debug -----
+  // when(dataflow_mode){
+  //   printf(nxt_config_info.toPrintable)
+  //   print_config_file
+  // }
+
+  def print_config_file = {
+    printf(" ---- config file ---- \n")
+    for(idx <- 0 until max_util){
+      printf(p"$idx : ${config_file(idx)}\n")}
+      for(output_idx <- 0 until num_output){
+        printf(p"  output ${output_idx} - source ${curr_config.sources_select(output_idx)}\n")
+      }
+      for(output_idx <- 0 until num_output){
+        printf(p"  output ${output_idx} - offset ${curr_config.offset_select(output_idx)}\n")
+      }
+
+    }
+  // println(prop)
+
+}
+
+object GenSwitch extends App{
+
+  implicit val p: Parameters = new DefaultConfig
+  // Config switch
+  val node = mutable.Map[String, Any]()
+  val id : Int = 0
+  val num_node : Int = 44
+  val num_input : Int = 4
+  val num_output : Int = 3
+
+
+  node("id") = id
+  node("num_node") = num_node
+  node("num_input") = num_input
+  node("num_output") = num_output
+
+
+  (new chisel3.stage.ChiselStage).emitVerilog(new Switch(node))
+
+}

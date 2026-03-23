@@ -1,0 +1,255 @@
+package rsat.top.emu
+
+import chisel3._
+import chisel3.util._
+import scala.collection.mutable
+import scala.collection.mutable.ListBuffer
+
+import rsat.top.dsl.IRPrintable
+import rsat.top.util.Encoding._
+import rsat.util.config._
+import rsat.axi._
+import rsat.ctrl._
+import rsat.mem._
+import rsat.comp._
+import rsat.comp.module._
+import rsat.ctrl.bundle._
+import rsat.mem.bundle._
+import rsat.comp.bundle._
+import rsat.ctrl.bundle.me._
+import rsat.ctrl.bundle.ctrl._
+import rsat.top.config.DefaultConfig
+
+class EmuAXISlave(prop:mutable.Map[String, Any], debug: Boolean = false)(implicit val p: Parameters) extends Module
+  with IRPrintable {
+    // add the initial property
+    apply(prop)
+    val io = new AXIClient(p(CoreKey).memParams)
+
+    val depth = 16
+    val mem_data_width = 32
+
+    val mp = p(CoreKey).memParams
+
+
+    val axi_awaddr = RegInit(0.U(mp.addrBits.W))
+	val axi_awready = RegInit(false.B)
+
+	val axi_wready = RegInit(false.B)
+
+	val axi_bresp = RegInit(0.U(mp.respBits.W))
+	val axi_bvalid = RegInit(false.B)
+
+	val axi_araddr = RegInit(0.U(mp.addrBits.W))
+	val axi_arready = RegInit(false.B)
+
+	val axi_rdata = RegInit(0.U(mp.dataBits.W))
+	val axi_rresp = RegInit(0.U(mp.respBits.W))
+	val axi_rlast = RegInit(false.B)
+	val axi_rvalid = RegInit(false.B)
+	
+
+	val axi_awv_awr_flag = RegInit(false.B)
+	val axi_arv_arr_flag = RegInit(false.B)
+
+	val axi_awlen_cntr = RegInit(0.U(mp.lenBits.W))
+	val axi_arlen_cntr = RegInit(0.U(mp.lenBits.W))
+
+	val axi_arburst = RegInit(0.U(mp.burstBits.W))
+	val axi_awburst = RegInit(0.U(mp.burstBits.W))
+
+	val axi_arlen = RegInit(0.U(mp.lenBits.W))
+	val axi_awlen = RegInit(0.U(mp.lenBits.W))
+
+
+	val ADDR_LSB = mp.addrBits/32 + 1
+	val OPT_MEM_ADDR_BITS = 3 	//is 5 for 256 Bytes; 3 for 64 Bytes
+
+	val mem_address = UInt(width = OPT_MEM_ADDR_BITS + 1) 
+	val mem_data_out = Reg(mp.dataBits.W)
+
+
+	io.aw.ready			:= axi_awready
+	
+	io.w.ready			:= axi_wready
+
+	io.b.bits.resp		:= axi_bresp
+	io.b.valid			:= axi_bvalid
+	io.b.bits.id 		:= io.aw.bits.id
+	
+	io.ar.ready			:= axi_arready
+	
+	io.r.bits.data		:= axi_rdata
+	io.r.bits.resp		:= axi_rresp
+	io.r.bits.last		:= axi_rlast
+	io.r.valid			:= axi_rvalid
+	io.r.bits.id 		:= io.ar.bits.id
+
+	//AWREADY
+	when(!axi_awready && io.aw.valid && !axi_awv_awr_flag && !axi_arv_arr_flag) {
+		axi_awready := Bool(true)
+		axi_awv_awr_flag := Bool(true)
+	} .elsewhen(io.w.bits.last && axi_wready) {
+		axi_awv_awr_flag := Bool(false)
+	} .otherwise {
+		axi_awready := Bool(false)
+	}
+
+	//AWADDR 
+	when(!axi_awready && io.aw.valid && !axi_awv_awr_flag) {
+		axi_awaddr := io.aw.bits.addr(addrWidth-1, 0)
+		axi_awburst := io.aw.bits.burst
+		axi_awlen := io.aw.bits.len
+		axi_awlen_cntr := UInt(0)
+	} .elsewhen((axi_awlen_cntr <= axi_awlen) && axi_wready && io.w.valid) {
+		axi_awlen_cntr := axi_awlen_cntr + UInt(1)
+		when(axi_awburst === UInt(0)) {
+			axi_awaddr := axi_awaddr
+		} .elsewhen(axi_awburst === UInt(1)) {
+			//Wrapping burst not supported
+			axi_awaddr(addrWidth-1, ADDR_LSB) := axi_awaddr(addrWidth-1, ADDR_LSB) + UInt(1)
+			axi_awaddr(ADDR_LSB-1, 0) := UInt(0, ADDR_LSB)
+		} .otherwise {
+			axi_awaddr := axi_awaddr(addrWidth-1, ADDR_LSB) + UInt(1)
+		}
+	}
+	
+	//WREADY
+	when(!axi_wready && io.w.valid && axi_awv_awr_flag) {
+		axi_wready := Bool(true)
+	} .elsewhen (io.w.bits.last && axi_wready) {
+		axi_wready := Bool(false)
+	}
+
+	//BRESP
+    	when(axi_awv_awr_flag && axi_wready && io.w.valid && ~axi_bvalid && io.w.bits.last) {
+    		axi_bvalid := Bool(true)
+    		axi_bresp := UInt(0)
+    	} .otherwise {
+    		when(io.b.ready && axi_bvalid) {
+    			axi_bvalid := Bool(false)
+    		}
+    	}
+
+	//ARREADY
+    	when(!axi_arready && io.ar.valid && !axi_awv_awr_flag && !axi_arv_arr_flag) {
+    		axi_arready := Bool(true)
+    		axi_arv_arr_flag := Bool(true)
+    	} .elsewhen(axi_rvalid && io.r.ready && (axi_arlen_cntr === axi_arlen)) {
+    		axi_arv_arr_flag := Bool(false)
+    	} .otherwise {
+    		axi_arready := Bool(false)
+    	}
+
+	//ARADDR
+    	when(!axi_arready && io.ar.valid && !axi_arv_arr_flag) {
+    		axi_araddr := io.ar.bits.addr(addrWidth-1, 0)
+    		axi_arburst := io.ar.bits.burst
+    		axi_arlen := io.ar.bits.len
+    		axi_arlen_cntr := UInt(0)
+    		axi_rlast := Bool(false)
+    	} .elsewhen((axi_arlen_cntr <= axi_arlen) && axi_rvalid && io.r.ready) {
+    		axi_arlen_cntr := axi_arlen_cntr + UInt(1)
+    		axi_rlast := Bool(false)
+    		when(axi_arburst === UInt(0)) {
+    			axi_araddr := axi_araddr
+    		} .elsewhen(axi_arburst === UInt(1)) {
+    			//Wrapping burst not supported
+    			axi_araddr(addrWidth-1, ADDR_LSB) := axi_araddr(addrWidth-1, ADDR_LSB) + UInt(1)
+    			axi_araddr(ADDR_LSB-1, 0) := UInt(0, ADDR_LSB)
+    		} .otherwise {//TODO check if this makes sense
+    			axi_araddr := axi_araddr(addrWidth-1, ADDR_LSB) + UInt(1)
+    		}
+    	} .elsewhen((axi_arlen_cntr === axi_arlen) && !axi_rlast && axi_arv_arr_flag) {
+    		axi_rlast := Bool(true)
+    	} .elsewhen(io.r.ready) {
+    		axi_rlast := Bool(false)
+    	}
+
+    //RVALID
+    		when(axi_arv_arr_flag && !axi_rvalid) {
+    			axi_rvalid := Bool(true)
+    			axi_rresp  := UInt(0)
+    		} .elsewhen(axi_rvalid && io.r.ready) {
+    			axi_rvalid := Bool(false)
+    		}
+
+	//example
+	mem_address := Mux(axi_arv_arr_flag, axi_araddr(ADDR_LSB+OPT_MEM_ADDR_BITS, ADDR_LSB), Mux(axi_awv_awr_flag, axi_awaddr(ADDR_LSB+OPT_MEM_ADDR_BITS, ADDR_LSB), UInt(0)))
+	
+	//BRAM
+	//begin generate
+	val mem_rden = Bool()
+	val mem_wren = Bool()
+	
+	mem_wren := axi_wready && io.w.valid
+	mem_rden := axi_arv_arr_flag
+
+//	for(mem_byte_index <- 0 until dataWidth/8) {
+//		val data_in = UInt(width = 8)
+//		val data_out = UInt(width = 8)
+//		val byte_ram = Reg(Vec.fill(16) {UInt(width = 8)})
+//		
+//		data_in := io.w.bits.data((mem_byte_index*8+7), mem_byte_index*8)
+//		data_out := byte_ram(mem_address)
+//
+//		when(mem_wren && io.w.bits.strb(mem_byte_index)) {
+//			byte_ram(mem_address) := data_in
+//		}
+//
+//		when(mem_rden) {
+//			mem_data_out(mem_byte_index*8+7, mem_byte_index*8) := data_out
+//		}
+//	}
+	//end generate
+	val bram : UInt = Reg(init = Vec.fill(depth) {UInt(0xDEAD, width = depth)})
+	val data_in : UInt = Wire(32.W)
+	val data_out : UInt = Wire(32.W)
+
+	//for(i <- 0 until 16) {
+	//	when(!reset) {
+	//		bram(i) := UInt(0xDEADBEEF)
+	//	}
+	//}
+
+	data_in := io.w.bits.data
+	data_out := bram(mem_address)
+
+//	val strobe = Reg(init = UInt(0, width = 32))
+//	strobe := Cat(Fill(8,io.w.bits.strb(3)), Fill(8,io.w.bits.strb(2)), Fill(8,io.w.bits.strb(1)), Fill(8,io.w.bits.strb(0)))
+//
+//	when(mem_wren) {
+//		bram(mem_address) := bram(mem_address) | (data_in & strobe)
+////		debug_reg(15) := UInt(1)
+//	}
+
+	when(mem_wren) {// && io.w.bits.strb(0)) {
+		bram(mem_address) := data_in
+		//io.debug.stat(12) := UInt(1)
+	}
+//	.elsewhen(mem_wren && io.w.bits.strb(1)) {
+//		bram(mem_address)(15,8) := data_in(15,8)
+//		//io.debug.stat(13) := UInt(1)
+//	} .elsewhen(mem_wren && io.w.bits.strb(2)) {
+//		bram(mem_address)(23,16) := data_in(23,16)
+//		//io.debug.stat(14) := UInt(1)
+//	} .elsewhen(mem_wren && io.w.bits.strb(3)) {
+//		bram(mem_address)(31,24) := data_in(31,24)
+//		//io.debug.stat(15) := UInt(1)
+//	}
+//	
+	when(mem_rden) {//TODO check this out
+		mem_data_out := data_out
+		axi_rdata := data_out
+	}
+
+	//Output reg or mem read data
+//	when(axi_rvalid) {
+//		axi_rdata := mem_data_out
+//	} .otherwise {
+//		axi_rdata := UInt(0)
+//	}
+
+  override def postprocess(): Unit = { }
+
+}

@@ -1,0 +1,298 @@
+
+preLoad 	placement and routing infomation:
+(Dict: {
+	 -- INPUT_C: 	OutPort_20
+	 -- op1: 	PE_4.Pass
+	 -- op3: 	PE_6.Pass
+	 -- op2: 	PE_11.Pass
+	 -- op4: 	PE_13.Pass
+	 -- C_0_0: 	PE_4.reg_0
+	 -- C_1_0: 	PE_6.reg_0
+	 -- C_0_1: 	PE_11.reg_0
+	 -- C_1_1: 	PE_13.reg_0
+})
+(Dict: {
+	 -- ('INPUT_C', 'op1'): 	['OutPort_20.out0', 'SW_1.in4', 'SW_1.out1', 'PE_4.in0', 'PE_4.Pass.in0']
+	 -- ('INPUT_C', 'op3'): 	['OutPort_20.out1', 'SW_2.in4', 'SW_2.out1', 'PE_6.in0', 'PE_6.Pass.in0']
+	 -- ('op1', 'op2'): 	['PE_4.Pass.out0', 'PE_4.out1', 'SW_8.in2', 'SW_8.out3', 'PE_11.in0', 'PE_11.Pass.in0']
+	 -- ('op3', 'op4'): 	['PE_6.Pass.out0', 'PE_6.out1', 'SW_9.in2', 'SW_9.out2', 'SW_12.in4', 'SW_12.out2', 'PE_13.in1', 'PE_13.Pass.in0']
+	 -- ('op1', 'C_0_0'): 	['PE_4.Pass.out0', 'PE_4.reg_0.in0']
+	 -- ('op3', 'C_1_0'): 	['PE_6.Pass.out0', 'PE_6.reg_0.in0']
+	 -- ('op2', 'C_0_1'): 	['PE_11.Pass.out0', 'PE_11.reg_0.in0']
+	 -- ('op4', 'C_1_1'): 	['PE_13.Pass.out0', 'PE_13.reg_0.in0']
+})
+
+compute 	placement and routing infomation:
+(Dict: {
+	 -- OUTPUT_C: 	OutPort_20
+	 -- INPUT_A: 	InPort_17
+	 -- INPUT_B: 	InPort_18
+	 -- C_0_0: 	PE_4.reg_0
+	 -- C_0_1: 	PE_11.reg_0
+	 -- C_1_0: 	PE_6.reg_0
+	 -- C_1_1: 	PE_13.reg_0
+	 -- op1: 	PE_4.Mul32
+	 -- op3: 	PE_11.Mul32
+	 -- op2: 	PE_11.Add32
+	 -- op5: 	PE_6.Mul32
+	 -- op4: 	PE_6.Add32
+	 -- op7: 	PE_13.Mul32
+	 -- op6: 	PE_13.Add32
+	 -- op0: 	PE_4.Add32
+})
+(Dict: {
+	 -- ('INPUT_A', 'op1'): 	['InPort_17.out0', 'SW_1.in2', 'SW_1.out1', 'PE_4.in0', 'PE_4.Mul32.in0']
+	 -- ('INPUT_B', 'op1'): 	['InPort_18.out0', 'SW_3.in2', 'SW_3.out1', 'PE_4.in1', 'PE_4.Mul32.in1']
+	 -- ('op1', 'op0'): 	['PE_4.Mul32.out0', 'PE_4.reg_1.in0', 'PE_4.reg_1', 'PE_4.reg_1.out0', 'PE_4.Add32.in1']
+	 -- ('C_0_0', 'op0'): 	['PE_4.reg_0.out0', 'PE_4.Add32.in0']
+	 -- ('op0', 'C_0_0'): 	['PE_4.Add32.out0', 'PE_4.reg_0.in0']
+	 -- ('op0', 'OUTPUT_C'): 	['PE_4.Add32.out0', 'PE_4.out1', 'SW_8.in2', 'SW_8.out2', 'SW_10.in1', 'SW_10.out2', 'SW_15.in1', 'SW_15.out2', 'OutPort_20.in0']
+	 -- ('INPUT_A', 'op3'): 	['InPort_17.out0', 'SW_1.in2', 'SW_1.out0', 'SW_3.in1', 'SW_3.out2', 'SW_8.in3', 'SW_8.out3', 'PE_11.in0', 'PE_11.Mul32.in0']
+	 -- ('INPUT_B', 'op3'): 	['InPort_18.out1', 'SW_10.in2', 'SW_10.out1', 'PE_11.in1', 'PE_11.Mul32.in1']
+	 -- ('op3', 'op2'): 	['PE_11.Mul32.out0', 'PE_11.reg_1.in0', 'PE_11.reg_1', 'PE_11.reg_1.out0', 'PE_11.Add32.in1']
+	 -- ('C_0_1', 'op2'): 	['PE_11.reg_0.out0', 'PE_11.Add32.in0']
+	 -- ('op2', 'C_0_1'): 	['PE_11.Add32.out0', 'PE_11.reg_0.in0']
+	 -- ('op2', 'OUTPUT_C'): 	['PE_11.Add32.out0', 'PE_11.out1', 'SW_15.in0', 'SW_15.out2', 'OutPort_20.in0']
+	 -- ('INPUT_A', 'op5'): 	['InPort_17.out1', 'SW_2.in2', 'SW_2.out1', 'PE_6.in0', 'PE_6.Mul32.in0']
+	 -- ('INPUT_B', 'op5'): 	['InPort_18.out0', 'SW_3.in2', 'SW_3.out0', 'SW_1.in0', 'SW_1.out2', 'SW_5.in0', 'SW_5.out2', 'PE_6.in1', 'PE_6.Mul32.in1']
+	 -- ('op5', 'op4'): 	['PE_6.Mul32.out0', 'PE_6.reg_1.in0', 'PE_6.reg_1', 'PE_6.reg_1.out0', 'PE_6.Add32.in1']
+	 -- ('C_1_0', 'op4'): 	['PE_6.reg_0.out0', 'PE_6.Add32.in0']
+	 -- ('op4', 'C_1_0'): 	['PE_6.Add32.out0', 'PE_6.reg_0.in0']
+	 -- ('op4', 'OUTPUT_C'): 	['PE_6.Add32.out0', 'PE_6.out1', 'SW_9.in2', 'SW_9.out2', 'SW_12.in4', 'SW_12.out4', 'SW_16.in1', 'SW_16.out2', 'OutPort_20.in1']
+	 -- ('INPUT_A', 'op7'): 	['InPort_17.out1', 'SW_2.in2', 'SW_2.out0', 'SW_5.in4', 'SW_5.out4', 'SW_9.in3', 'SW_9.out3', 'PE_13.in0', 'PE_13.Mul32.in0']
+	 -- ('INPUT_B', 'op7'): 	['InPort_18.out1', 'SW_10.in2', 'SW_10.out2', 'SW_15.in1', 'SW_15.out1', 'SW_12.in1', 'SW_12.out2', 'PE_13.in1', 'PE_13.Mul32.in1']
+	 -- ('op7', 'op6'): 	['PE_13.Mul32.out0', 'PE_13.reg_1.in0', 'PE_13.reg_1', 'PE_13.reg_1.out0', 'PE_13.Add32.in1']
+	 -- ('C_1_1', 'op6'): 	['PE_13.reg_0.out0', 'PE_13.Add32.in0']
+	 -- ('op6', 'C_1_1'): 	['PE_13.Add32.out0', 'PE_13.reg_0.in0']
+	 -- ('op6', 'OUTPUT_C'): 	['PE_13.Add32.out0', 'PE_13.out1', 'SW_16.in0', 'SW_16.out2', 'OutPort_20.in1']
+})
+
+preLoad configure infomation:
+adgNode: OutPort_20
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                                                                         out0                   INPUT_C.out0      op1.in0                   
+	                                                                         out1                   INPUT_C.out1      op3.in0                   
+	inPortUsed:{}
+	outPortUsed:{'out0': True, 'out1': True}
+
+adgNode: SW_1
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_20.out0', 'in4', 0)                             out1                   INPUT_C.out0      op1.in0                   
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_4
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                            ['out1', 'reg_0']             INPUT_C.out0      op1.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_2
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_20.out1', 'in4', 0)                             out1                   INPUT_C.out1      op3.in0                   
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_6
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                            ['out1', 'reg_0']             INPUT_C.out1      op3.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_8
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4               ('PE_4.out1', 'in2', 4)                                out3                     op1.out0        op2.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_11
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6                   [('in0', 'in0')]                                ['reg_0']                   op1.out0        op2.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True}
+	outPortUsed:{}
+
+adgNode: SW_9
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4               ('PE_6.out1', 'in2', 4)                                out2                     op3.out0        op4.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out2': True}
+
+adgNode: SW_12
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  5               ('SW_9.out2', 'in4', 5)                                out2                     op3.out0        op4.in0                   
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out2': True}
+
+adgNode: PE_13
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  7                   [('in1', 'in0')]                                ['reg_0']                   op3.out0        op4.in0       Pass        
+	inPortUsed:{'in1': True, 'reg_0': True}
+	outPortUsed:{}
+
+
+compute configure infomation:
+adgNode: InPort_17
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                            out0                                                                INPUT_A.out0      op1.in0                   
+	                            out0                                                                INPUT_A.out0      op3.in0                1  
+	                            out1                                                                INPUT_A.out1      op5.in0                1  
+	                            out1                                                                INPUT_A.out1      op7.in0                1  
+	inPortUsed:{'out0': True, 'out1': True}
+	outPortUsed:{}
+
+adgNode: SW_1
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_17.out0', 'in2', 0)                             out1                   INPUT_A.out0      op1.in0                   
+	                ('InPort_17.out0', 'in2', 0)                             out0                   INPUT_A.out0      op3.in0                1  
+	  1               ('SW_3.out0', 'in0', 1)                                out2                   INPUT_B.out0      op5.in0                1  
+	inPortUsed:{'in2': True, 'in0': True}
+	outPortUsed:{'out1': True, 'out0': True, 'out2': True}
+
+adgNode: PE_4
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2           [('in0', 'in0'), ('in1', 'in1')]                        ['reg_1']                 INPUT_A.out0      op1.in0      Mul32        
+	  7         [('reg_1', 'in1'), ('reg_0', 'in0')]                      ['reg_0']                   op1.out0        op0.in0      Add32        
+	                                                                        reg_0                    C_0_0.out0       op0.in0      reg_0        
+	 18                 [('reg_0', 'reg_0')]                               ['out1']                   op0.out0     OUTPUT_C.in0     Pass        
+	inPortUsed:{'in0': True, 'in1': True, 'reg_1': True, 'reg_0': True}
+	outPortUsed:{'reg_0': True}
+
+adgNode: InPort_18
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                            out0                                                                INPUT_B.out0      op1.in0                   
+	                            out1                                                                INPUT_B.out1      op3.in0                1  
+	                            out0                                                                INPUT_B.out0      op5.in0                1  
+	                            out1                                                                INPUT_B.out1      op7.in0                1  
+	inPortUsed:{'out0': True, 'out1': True}
+	outPortUsed:{}
+
+adgNode: SW_3
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_18.out0', 'in2', 0)                             out1                   INPUT_B.out0      op1.in0                   
+	  1               ('SW_1.out0', 'in1', 1)                                out2                   INPUT_A.out0      op3.in0                1  
+	                ('InPort_18.out0', 'in2', 0)                             out0                   INPUT_B.out0      op5.in0                1  
+	inPortUsed:{'in2': True, 'in1': True}
+	outPortUsed:{'out1': True, 'out2': True, 'out0': True}
+
+adgNode: SW_8
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 18            ('PE_4.Add32.out0', 'in2', 18)                            out2                     op0.out0     OUTPUT_C.in0                 
+	  2               ('SW_3.out2', 'in3', 2)                                out3                   INPUT_A.out0      op3.in0                1  
+	inPortUsed:{'in2': True, 'in3': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: SW_10
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 19               ('SW_8.out2', 'in1', 19)                               out2                     op0.out0     OUTPUT_C.in0                 
+	                ('InPort_18.out1', 'in2', 0)                             out1                   INPUT_B.out1      op3.in0                1  
+	                ('InPort_18.out1', 'in2', 0)                             out2                   INPUT_B.out1      op7.in0                1  
+	inPortUsed:{'in1': True, 'in2': True}
+	outPortUsed:{'out2': True, 'out1': True}
+
+adgNode: SW_15
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20              ('SW_10.out2', 'in1', 20)                               out2                     op0.out0     OUTPUT_C.in0                 
+	 20           ('PE_11.Add32.out0', 'in0', 20)                            out2                     op2.out0     OUTPUT_C.in0              1  
+	  1               ('SW_10.out2', 'in1', 1)                               out1                   INPUT_B.out1      op7.in0                1  
+	inPortUsed:{'in1': True, 'in0': True}
+	outPortUsed:{'out2': True, 'out1': True}
+
+adgNode: OutPort_20
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 21                                                                      in0                      op0.out0     OUTPUT_C.in0                 
+	 21                                                                      in0                      op2.out0     OUTPUT_C.in0              1  
+	 23                                                                      in1                      op4.out0     OUTPUT_C.in1              1  
+	 21                                                                      in1                      op6.out0     OUTPUT_C.in1              1  
+	inPortUsed:{}
+	outPortUsed:{'in0': True, 'in1': True}
+
+adgNode: PE_11
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4           [('in0', 'in0'), ('in1', 'in1')]                        ['reg_1']                 INPUT_A.out0      op3.in0      Mul32     1  
+	  9         [('reg_1', 'in1'), ('reg_0', 'in0')]                      ['reg_0']                   op3.out0        op2.in0      Add32     1  
+	                                                                        reg_0                    C_0_1.out0       op2.in0      reg_0     1  
+	 20                 [('reg_0', 'reg_0')]                               ['out1']                   op2.out0     OUTPUT_C.in0     Pass     1  
+	inPortUsed:{'in0': True, 'in1': True, 'reg_1': True, 'reg_0': True}
+	outPortUsed:{'reg_0': True}
+
+adgNode: SW_2
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_17.out1', 'in2', 0)                             out1                   INPUT_A.out1      op5.in0                1  
+	                ('InPort_17.out1', 'in2', 0)                             out0                   INPUT_A.out1      op7.in0                1  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True, 'out0': True}
+
+adgNode: PE_6
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4           [('in0', 'in0'), ('in1', 'in1')]                        ['reg_1']                 INPUT_A.out1      op5.in0      Mul32     1  
+	  9         [('reg_1', 'in1'), ('reg_0', 'in0')]                      ['reg_0']                   op5.out0        op4.in0      Add32     1  
+	                                                                        reg_0                    C_1_0.out0       op4.in0      reg_0     1  
+	 20                 [('reg_0', 'reg_0')]                               ['out1']                   op4.out0     OUTPUT_C.in1     Pass     1  
+	inPortUsed:{'in0': True, 'in1': True, 'reg_1': True, 'reg_0': True}
+	outPortUsed:{'reg_0': True}
+
+adgNode: SW_5
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2               ('SW_1.out2', 'in0', 2)                                out2                   INPUT_B.out0      op5.in0                1  
+	  1               ('SW_2.out0', 'in4', 1)                                out4                   INPUT_A.out1      op7.in0                1  
+	inPortUsed:{'in0': True, 'in4': True}
+	outPortUsed:{'out2': True, 'out4': True}
+
+adgNode: SW_9
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20            ('PE_6.Add32.out0', 'in2', 20)                            out2                     op4.out0     OUTPUT_C.in1              1  
+	  2               ('SW_5.out4', 'in3', 2)                                out3                   INPUT_A.out1      op7.in0                1  
+	inPortUsed:{'in2': True, 'in3': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: SW_12
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 21               ('SW_9.out2', 'in4', 21)                               out4                     op4.out0     OUTPUT_C.in1              1  
+	  2               ('SW_15.out1', 'in1', 2)                               out2                   INPUT_B.out1      op7.in0                1  
+	inPortUsed:{'in4': True, 'in1': True}
+	outPortUsed:{'out4': True, 'out2': True}
+
+adgNode: SW_16
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 22              ('SW_12.out4', 'in1', 22)                               out2                     op4.out0     OUTPUT_C.in1              1  
+	 20           ('PE_13.Add32.out0', 'in0', 20)                            out2                     op6.out0     OUTPUT_C.in1              1  
+	inPortUsed:{'in1': True, 'in0': True}
+	outPortUsed:{'out2': True}
+
+adgNode: PE_13
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4           [('in0', 'in0'), ('in1', 'in1')]                        ['reg_1']                 INPUT_A.out1      op7.in0      Mul32     1  
+	  9         [('reg_1', 'in1'), ('reg_0', 'in0')]                      ['reg_0']                   op7.out0        op6.in0      Add32     1  
+	                                                                        reg_0                    C_1_1.out0       op6.in0      reg_0     1  
+	 20                 [('reg_0', 'reg_0')]                               ['out1']                   op6.out0     OUTPUT_C.in1     Pass     1  
+	inPortUsed:{'in0': True, 'in1': True, 'reg_1': True, 'reg_0': True}
+	outPortUsed:{'reg_0': True}
+
+{'preLoad': 7, 'compute': 23}

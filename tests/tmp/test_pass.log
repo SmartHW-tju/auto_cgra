@@ -1,0 +1,274 @@
+preload:
+
+Ub 19
+port_sel affine infomation:
+        range: [2, 2]
+        stride: [1, 0]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [2, 4]
+        cycle_start_addr: 0
+        cycle_dim: 2
+
+write port affine infomation
+port id0
+        range: [2, 2]
+        stride: [1, 1]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [2, 4]
+        cycle_start_addr: 0
+        cycle_dim: 2
+
+port id1
+        range: [2, 2]
+        stride: [1, 1]
+        start_addr: -1
+        dim: 2
+        cycle_stride: [2, 4]
+        cycle_start_addr: 0
+        cycle_dim: 2
+
+
+read port affine infomation
+port id 0
+        range: [2]
+        stride: [2]
+        start_addr: 0
+        dim: 1
+        cycle_stride: [9]
+        cycle_start_addr: 6
+        cycle_dim: 1
+
+port id 1
+        range: [2]
+        stride: [2]
+        start_addr: 0
+        dim: 1
+        cycle_stride: [9]
+        cycle_start_addr: 6
+        cycle_dim: 1
+
+
+spm_addr_gen affine infomation
+        range: [2, 2]
+        stride: [1, 4]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [2, 4]
+        cycle_start_addr: 0
+        cycle_dim: 2
+
+shifter affine infomation
+        range: [2, 2]
+        stride: [4, 0]
+        start_addr: 0
+        dim: 2
+        cycle_stride: []
+        cycle_start_addr: 0
+        cycle_dim: 0
+compute:
+
+Ub 17
+port_sel affine infomation:
+        range: [2, 2, 2]
+        stride: [1, 0, 0]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+write port affine infomation
+port id0
+        range: [2, 2, 2]
+        stride: [1, 1, 1]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+port id1
+        range: [2, 2, 2]
+        stride: [1, 1, 1]
+        start_addr: -1
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+
+read port affine infomation
+port id 0
+        range: [2, 2]
+        stride: [2, 2]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [28, 28]
+        cycle_start_addr: 7
+        cycle_dim: 2
+
+port id 1
+        range: [2, 2]
+        stride: [2, 2]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [28, 28]
+        cycle_start_addr: 32
+        cycle_dim: 2
+
+
+spm_addr_gen affine infomation
+        range: [2, 2, 2]
+        stride: [1, 4, 2]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+shifter affine infomation
+        range: [2, 2, 2]
+        stride: [4, 0, 0]
+        start_addr: 0
+        dim: 3
+        cycle_stride: []
+        cycle_start_addr: 0
+        cycle_dim: 0
+
+Ub 18
+port_sel affine infomation:
+        range: [2, 2, 2]
+        stride: [1, 0, 0]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+write port affine infomation
+port id0
+        range: [2, 2, 2]
+        stride: [1, 1, 1]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+port id1
+        range: [2, 2, 2]
+        stride: [1, 1, 1]
+        start_addr: -1
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+
+read port affine infomation
+port id 0
+        range: [2, 2]
+        stride: [2, 2]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [28, 28]
+        cycle_start_addr: 7
+        cycle_dim: 2
+
+port id 1
+        range: [2, 2]
+        stride: [2, 2]
+        start_addr: 0
+        dim: 2
+        cycle_stride: [28, 28]
+        cycle_start_addr: 32
+        cycle_dim: 2
+
+
+spm_addr_gen affine infomation
+        range: [2, 2, 2]
+        stride: [1, 4, 2]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 26]
+        cycle_start_addr: 0
+        cycle_dim: 3
+
+shifter affine infomation
+        range: [2, 2, 2]
+        stride: [4, 0, 0]
+        start_addr: 0
+        dim: 3
+        cycle_stride: []
+        cycle_start_addr: 0
+        cycle_dim: 0
+
+Ub 19
+port_sel affine infomation:
+        range: [2, 2, 2, 2]
+        stride: [1, 0, 0, 0]
+        start_addr: 0
+        dim: 4
+        cycle_stride: [8, 8, 8, 8]
+        cycle_start_addr: 33
+        cycle_dim: 4
+
+write port affine infomation
+port id0
+        range: [2, 2, 2]
+        stride: [2, 2, 2]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 2]
+        cycle_start_addr: 23
+        cycle_dim: 3
+
+port id1
+        range: [2, 2, 2]
+        stride: [2, 2, 2]
+        start_addr: 0
+        dim: 3
+        cycle_stride: [2, 2, 2]
+        cycle_start_addr: 46
+        cycle_dim: 3
+
+
+read port affine infomation
+port id 0
+        range: [2, 2, 2, 2]
+        stride: [0, 2, 2, 2]
+        start_addr: 0
+        dim: 4
+        cycle_stride: [8, 8, 8, 8]
+        cycle_start_addr: 33
+        cycle_dim: 4
+
+port id 1
+        range: [2, 2, 2, 2]
+        stride: [0, 2, 2, 2]
+        start_addr: 0
+        dim: 4
+        cycle_stride: [8, 8, 8, 8]
+        cycle_start_addr: 33
+        cycle_dim: 4
+
+
+spm_addr_gen affine infomation
+        range: [2, 2, 2, 2]
+        stride: [4, 1, 0, 0]
+        start_addr: 0
+        dim: 4
+        cycle_stride: [8, 8, 8, 8]
+        cycle_start_addr: 33
+        cycle_dim: 4
+
+shifter affine infomation
+        range: [2, 2, 2, 2]
+        stride: [0, 4, 0, 0]
+        start_addr: 0
+        dim: 4
+        cycle_stride: []
+        cycle_start_addr: 0
+        cycle_dim: 0

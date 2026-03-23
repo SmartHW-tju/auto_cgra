@@ -1,0 +1,390 @@
+package rsat.comp
+
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import scala.util.Random._
+import scala.math._
+import scala.collection.mutable
+import org.scalatest.flatspec.AnyFlatSpec
+import rsat.top.config.DefaultConfig
+import rsat.ctrl._
+import rsat.util.config._
+import unittest.util.CgraTestUtil._
+import rsat.top.util.FullInst.insts_prop
+
+
+class TestPEDot extends AnyFlatSpec with ChiselScalatestTester {
+  // Config fu
+  implicit val p: Parameters = new DefaultConfig
+  val mp = p(CompKey).peParams
+  val data_width:Int = p(CompKey).data_width
+  val config_width = p(CoreKey).configBits  
+  val granularity = p(CompKey).granularity
+  val flow_control = p(CompKey).flow_control
+  val max_delay = mp.max_delay
+  val max_util = mp.max_util
+  val register_file_size = mp.reg_file_size  
+  val latency_bit = mp.latency_bit
+
+  val decomposer = data_width / granularity
+
+  val node = mutable.Map[String, Any]()
+  val id : Int = 13
+  val num_node : Int = 59
+  val num_input : Int = 3
+  val num_output : Int = 3  
+  val instructions : List[String] =
+    // List("Pass","Add64", "Mul32")  
+
+  node("id") = id
+  node("num_node") = num_node
+  node("num_input") = num_input
+  node("num_output") = num_output
+  node("instructions") = instructions
+
+  // Numeric / Config ratio
+  val reconfig_every_num_cycle = 100
+
+  // Calculate the internal parameter
+  private val num_config_index_bit = log2Ceil(max_util)
+  private val num_curr_util_bit = log2Ceil(max_util)
+  private val num_id_bit = log2Ceil(num_node)
+  private val num_opcode : Int = instructions.distinct.length
+  private val max_num_operand : Int =
+    instructions.map(insts_prop(_).numOperands) max
+  private val num_operand_sel_bit : Int = log2Ceil(num_input + register_file_size + 1) // One more for Zero
+  private val num_delay_sel_bit : Int = if(flow_control){
+    log2Ceil(max_delay + 1)
+  }else{
+    1
+  }
+  private val num_opcode_bit : Int = log2Ceil(num_opcode + 1) // One more for Pass
+  private val num_offset_bit : Int = log2Ceil(decomposer)
+  private val num_output_bit : Int = log2Ceil(num_output + register_file_size + 1) // One more for Zero
+
+  private val num_tail_zero = if(!flow_control){config_width -
+    num_config_index_bit - num_curr_util_bit - num_id_bit -
+    max_num_operand * (num_operand_sel_bit + num_delay_sel_bit) -
+    num_opcode_bit - num_offset_bit - num_output_bit - 1 //output_broadcast
+  }else{
+    config_width -num_config_index_bit - num_curr_util_bit - num_id_bit -
+    max_num_operand * (num_operand_sel_bit) -
+    num_opcode_bit - num_offset_bit - num_output_bit - 1 //output_broadcast
+    }
+
+  "pe_simple_alu" should "pass" in {
+    test(new ProcessingElement(node)) { dut =>
+      var cycle : Int = 0
+      val total_cycle = 1000
+      var config_message : BigInt = 0;
+
+      dut.io.en.poke(false.B)
+      running_cycle(10)
+      dut.io.en.poke(true.B)
+
+      running_cycle(20)
+      generate_info_message(generate_sataion_config_message)
+      running_cycle(1)
+      feed_random_values()
+      running_cycle(1)
+      feed_random_values()
+      running_cycle(1)
+      feed_random_values()
+      running_cycle(1)
+      feed_random_values()
+      running_cycle(20)
+      generate_info_message(generate_sataion_MUL_config_message)
+      // running_cycle(1)
+      generate_info_message(generate_sataion_alu_config_message)
+      // running_cycle(1)
+      // generate_info_message(generate_read_reg_config_message)
+      // // running_cycle(1)
+      // generate_info_message(generate_pass_config_message)
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(10)
+      feed_random_values()
+      running_cycle(50)
+
+      def feed_random_values() : Boolean = {
+        val input_values_0 = for(input_idx <- 0 until num_input) yield {generate_random_numeric_value}
+        val input_valids_0 = for(input_idx <- 0 until num_input) yield {true}
+        val output_readys_0 = for(_ <- 0 until num_output) yield {true}
+        for (input_idx <- 0 until num_input){
+          dut.io.input_ports(input_idx).valid.poke(input_valids_0(input_idx).B)
+          dut.io.input_ports(input_idx).bits.poke(input_values_0(input_idx).U)
+        }
+        for (output_idx <- 0 until num_output){
+          dut.io.output_ports(output_idx).ready.poke(output_readys_0(output_idx).B)
+        }
+        running_cycle(1)
+        val input_values_1 = for(input_idx <- 0 until num_input) yield {0}
+        val input_valids_1 = for(input_idx <- 0 until num_input) yield {false}
+        for (input_idx <- 0 until num_input){
+          dut.io.input_ports(input_idx).valid.poke(input_valids_1(input_idx).B)
+          dut.io.input_ports(input_idx).bits.poke(input_values_1(input_idx).U)
+        }
+        true
+      }
+
+      def generate_info_message(config:BigInt) : Boolean ={
+        dut.io.config.valid.poke(true.B)
+        dut.io.config.bits.poke(config.U)
+        running_cycle(1)
+        dut.io.config.valid.poke(false.B)
+        dut.io.config.bits.poke(0.U)
+        true
+      }
+
+      def running_cycle(time:Int)={
+        for(_ <- 0 until time){
+          dut.clock.step(1)
+        }
+      }
+    }
+  }
+
+  def generate_sataion_config_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val config_index = 0//nextInt(curr_util + 1)
+      val curr_util = 0//nextInt(max_util)
+      val opcode = 0 // Pass
+      val operand_0_source = 1
+      val operand_1_source = 0
+      val operand_0_delay = 0
+      val operand_1_delay = 0
+      val offset_select = 0 //nextInt(decomposer)
+      val output_select =  4
+      val output_broadcast = 1
+      if(!flow_control){
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (operand_0_delay, num_delay_sel_bit) |||
+        (operand_1_delay, num_delay_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }else{
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }
+    }
+    config_message
+  }
+  def generate_sataion_MUL_config_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val config_index = 0//nextInt(curr_util + 1)
+      val curr_util = 1//nextInt(max_util)
+      val opcode = 2 // Pass
+      val random_decomposer = 0 //nextInt(decomposer)
+      val operand_0_source = 2
+      val operand_1_source = 4
+      val operand_0_delay = 0
+      val operand_1_delay = 0
+      val offset_select = 0 //nextInt(decomposer)
+      val output_select = 5
+      val output_broadcast = 0
+      if(!flow_control){
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (operand_0_delay, num_delay_sel_bit) |||
+        (operand_1_delay, num_delay_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }else{
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }
+    }
+    config_message
+  }
+
+  def generate_sataion_alu_config_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val config_index = 1//nextInt(curr_util + 1)
+      val curr_util = 1//nextInt(max_util)
+      val opcode = 1 // Pass
+      val operand_0_source = 1
+      val operand_1_source = 5
+      val operand_0_delay = 0
+      val operand_1_delay = 0
+      val offset_select = 0 //nextInt(decomposer)
+      val output_select = 1
+      val output_broadcast = 0
+      if(!flow_control){
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (operand_0_delay, num_delay_sel_bit) |||
+        (operand_1_delay, num_delay_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }else{
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }
+    }
+    config_message
+  }
+
+  def generate_read_reg_config_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val config_index = 2//nextInt(curr_util + 1)
+      val curr_util = 1//nextInt(max_util)
+      val opcode = 0 // Pass
+      val operand_0_source = 3
+      val operand_1_source = 0
+      val operand_0_delay = 0
+      val operand_1_delay = 0
+      val offset_select = 0 //nextInt(decomposer)
+      val output_select = 1
+      val output_broadcast = 0
+      if(!flow_control){
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (operand_0_delay, num_delay_sel_bit) |||
+        (operand_1_delay, num_delay_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }else{
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }
+    }
+    config_message
+  }
+
+  def generate_pass_config_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val config_index = 3//nextInt(curr_util + 1)
+      val curr_util = 1//nextInt(max_util)
+      val opcode = 0 // Pass
+      val operand_0_source = 1
+      val operand_1_source = 0
+      val operand_0_delay = 0
+      val operand_1_delay = 0
+      val offset_select = 0 //nextInt(decomposer)
+      val output_select =  1
+      val output_broadcast = 0
+      if(!flow_control){
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (operand_0_delay, num_delay_sel_bit) |||
+        (operand_1_delay, num_delay_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }else{
+      BigInt(0) ||| (config_index,num_config_index_bit) |||
+        (curr_util,num_curr_util_bit) |||
+        (id, num_id_bit) ||| 
+        (operand_0_source, num_operand_sel_bit) |||
+        (operand_1_source, num_operand_sel_bit) |||
+        (opcode, num_opcode_bit) |||
+        (offset_select, num_offset_bit) |||
+        (output_select, num_output_bit) |||
+        (output_broadcast, 1) |||
+        ("1111111111111111111111111111111", num_tail_zero)
+      }
+    }
+    config_message
+  }
+
+  def generate_mate_info_message: BigInt = {
+    // Construct config message
+    val config_message = {
+      val last_reg_0_latency_time = 20//nextInt(curr_util + 1)
+      val last_reg_0 = 2//nextInt(max_util)
+      val last_reg_1_latency_time = 20 // Pass
+      val last_reg_1 = 3
+      BigInt(1) ||| 
+      (last_reg_0_latency_time,latency_bit) |||
+      (last_reg_0,num_config_index_bit) |||
+      (last_reg_1_latency_time, latency_bit) ||| 
+      (last_reg_1, num_config_index_bit)
+    }
+    config_message
+  }
+
+  def generate_random_numeric_value: BigInt = {
+    val nxt_val : BigInt = BigInt(data_width, scala.util.Random)
+    // val nxt_val : BigInt = BigInt(8)
+    BigInt(0) ||| (nxt_val,data_width)
+  }
+
+}

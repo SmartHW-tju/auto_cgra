@@ -1,0 +1,229 @@
+package unittest.mem
+
+import chisel3._
+import chisel3.util._
+import chiseltest._
+import chisel3.iotesters.PeekPokeTester
+import scala.math._
+import scala.util.Random._
+import rsat.top._
+import rsat.util.config._
+import rsat.mem.module._
+import rsat.mem._
+import rsat.comp._
+import rsat.ctrl._
+import unittest.util._
+import unittest.util.CgraTestUtil._
+import unittest.configGen
+
+import scala.collection.mutable.Map
+import scala.collection.mutable.ListBuffer
+
+class AggregatorTest_1_Port(c: Aggregator, node: Map[String, Any]) extends PeekPokeTester(c) with configGen {
+
+    val mp = c.p(MemKey).aggrParams
+
+    val id = node("id").asInstanceOf[Int]
+    val num_node = node("num_node").asInstanceOf[Int]
+    val num_ports = node("num_input").asInstanceOf[Int]
+    val num_output = 1
+
+    val data_width = c.p(CompKey).data_width
+    val mem_width = c.p(CoreKey).vectorSize * data_width
+    val agg_height = c.p(MemKey).ub_height
+    val fetch_width: Int = mem_width / data_width
+    val fetch_addr_width = max(log2Ceil(fetch_width), 1)
+    val height_addr_width = max(log2Ceil(agg_height),1)    
+    val port_sel_addr_width = max(log2Ceil(num_ports),1)
+    val rd_wr_addr_width: Int = height_addr_width + fetch_addr_width
+
+
+    val in2aggConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                0, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, rd_wr_addr_width, c.p(MemKey).configBits,
+                                addrStrides = ListBuffer(ListBuffer(1,65533,65533,65533,0,0)),
+                                addrStartAddr = ListBuffer(0),
+                                forRange = ListBuffer(ListBuffer(2,2,14,65535,0,0)),
+                                forDimensionality = ListBuffer(4),                        
+                                schStrides = ListBuffer(ListBuffer(1,1,1,65281,0,0)),
+                                schStartAddr = ListBuffer(0),
+                                mode=0)
+
+    val aggr2outConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                1, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, rd_wr_addr_width, c.p(MemKey).configBits ,
+                                addrStrides = ListBuffer(ListBuffer(0,0,0,0,0,0)),
+                                addrStartAddr = ListBuffer(0),
+                                forRange = ListBuffer(ListBuffer(2,14,65535,0,0,0)),
+                                forDimensionality = ListBuffer(3),                        
+                                schStrides = ListBuffer(ListBuffer(0,0,0,0,0,0)),
+                                schStartAddr = ListBuffer(0),
+                                mode=0)
+
+    val portSelConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                2, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                1, mp.ndim, port_sel_addr_width, c.p(MemKey).configBits ,
+                                addrStrides = ListBuffer(ListBuffer(0,0,0,0,0,0)),
+                                addrStartAddr = ListBuffer(0),
+                                forRange = ListBuffer(ListBuffer(2,14,65535,0,0,0)),
+                                forDimensionality = ListBuffer(3),                           
+                                schStrides = ListBuffer(ListBuffer(4,4,65284,0,0,0)),
+                                schStartAddr = ListBuffer(4),
+                                mode=0)
+
+    poke( c.io.en, false.B)
+    poke( c.io.flush, false.B)
+    poke( c.io.config.valid, false.B)
+    step(1)
+
+    step(1)
+    for(i <- 0 until in2aggConfig.distinct.length){
+        poke( c.io.config.bits, in2aggConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+    }
+    for(i <- 0 until aggr2outConfig.distinct.length){
+        poke( c.io.config.bits, aggr2outConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+      }
+    for(i <- 0 until portSelConfig.distinct.length){
+        poke( c.io.config.bits, portSelConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+      }
+    poke( c.io.config.valid, false.B)
+    step(1)
+
+    step(5)
+
+    poke( c.io.en, true.B)
+
+    for(i<-0 until 1500){
+        for(idx <- 0 until num_ports){
+            val r = scala.util.Random.nextInt(10000) // 
+            poke( c.io.input_ports(idx).bits, r.U)
+            poke( c.io.input_ports(idx).valid, true.B)
+        }
+            // dut.io.dataIn(1), i.U)
+      step(1)
+    }
+}
+
+class AggregatorTest_demo_mode_1(c: Aggregator, node: Map[String, Any]) extends PeekPokeTester(c) with configGen {
+
+    val mp = c.p(MemKey).aggrParams
+
+    val id = node("id").asInstanceOf[Int]
+    val num_node = node("num_node").asInstanceOf[Int]
+    val num_ports = node("num_input").asInstanceOf[Int]
+    val num_output = 1
+
+    val data_width = c.p(CompKey).data_width
+    val mem_width = c.p(CoreKey).vectorSize * data_width
+    val agg_height = mp.agg_height
+    val fetch_width: Int = mem_width / data_width
+    val fetch_addr_width = max(log2Ceil(fetch_width), 1)
+    val height_addr_width = max(log2Ceil(agg_height),1)    
+    val port_sel_addr_width = max(log2Ceil(num_ports),1)
+    val rd_wr_addr_width: Int = height_addr_width + fetch_addr_width
+
+    val in2aggConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                0, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, rd_wr_addr_width, c.p(MemKey).configBits,
+                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                addrStartAddr = ListBuffer(0,0),
+                                forRange = ListBuffer(ListBuffer(0,0),ListBuffer(0,0)),
+                                forDimensionality = ListBuffer(2,2),
+                                schStrides = ListBuffer(ListBuffer(4,4),ListBuffer(4,4)),
+                                schStartAddr = ListBuffer(4,4),
+                                mode=0)
+
+    val aggr2outConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                1, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                num_ports, mp.ndim, rd_wr_addr_width, c.p(MemKey).configBits,
+                                addrStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                addrStartAddr = ListBuffer(0,0),
+                                forRange = ListBuffer(ListBuffer(0,0),ListBuffer(0,0)),
+                                forDimensionality = ListBuffer(2,2),
+                                schStrides = ListBuffer(ListBuffer(1,1),ListBuffer(1,1)),
+                                schStartAddr = ListBuffer(4,4),
+                                mode=0)
+
+    val portSelConfig: IndexedSeq[BigInt] = affCfgGen(id, 
+                                num_node, 
+                                2, 
+                                mp.config_type,
+                                mp.mask_bits,
+                                1, mp.ndim, port_sel_addr_width, c.p(MemKey).configBits,
+                                addrStrides = ListBuffer(ListBuffer(1,1)),
+                                addrStartAddr = ListBuffer(0),
+                                forRange = ListBuffer(ListBuffer(0,0)),
+                                forDimensionality = ListBuffer(2),
+                                schStrides = ListBuffer(ListBuffer(1,1)),
+                                schStartAddr = ListBuffer(4),
+                                mode=1)
+                                
+
+    poke( c.io.en, false.B)
+    poke( c.io.flush, false.B)
+    poke( c.io.config.valid, false.B)
+    step(1)
+
+    step(1)
+    for(i <- 0 until in2aggConfig.distinct.length){
+        poke( c.io.config.bits, in2aggConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+    }
+    for(i <- 0 until aggr2outConfig.distinct.length){
+        poke( c.io.config.bits, aggr2outConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+      }
+    for(i <- 0 until portSelConfig.distinct.length){
+        poke( c.io.config.bits, portSelConfig(i).U)
+        poke( c.io.config.valid, true.B)
+        step(1)
+      }
+    poke( c.io.config.valid, false.B)
+    step(1)
+    poke( c.io.flush, true.B)
+    step(1)
+    poke( c.io.flush, false.B)
+    step(5)
+
+    poke( c.io.en, true.B)
+
+    for(i<-0 until 1000){
+        for(idx <- 0 until num_ports){
+            val r = scala.util.Random.nextInt(1000)
+            poke( c.io.input_ports(idx).bits, r.U)
+            poke( c.io.input_ports(idx).valid, true.B)
+        }
+      // val r = scala.util.Random.nextInt(500)
+      // poke( c.io.input_ports.bits(idx), r.U)
+      
+            // dut.io.dataIn(1), i.U)
+      step(1)
+    }
+}
+
+class AggrTest_1_Port extends GenericTest( "Aggregator", (p:Parameters) => new Aggregator(Map("id"->5, "num_node"->10, "num_input"->1),true)(p), (c:Aggregator) => new AggregatorTest_1_Port(c, node=Map("id"->5, "num_node"->10, "num_input"->1)))
+
+class AggrTest_demo_mode_1 extends GenericTest( "Aggregator", (p:Parameters) => new Aggregator(Map("id"->8, "num_node"->13, "num_input"->2),true)(p), (c:Aggregator) => new AggregatorTest_demo_mode_1(c, node=Map("id"->8, "num_node"->13, "num_input"->2)))

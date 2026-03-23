@@ -1,0 +1,2037 @@
+
+preLoad 	placement and routing infomation:
+(Dict: {
+	 -- INPUT_B: 	InPort_57
+	 -- op1: 	PE_6.Pass
+	 -- op9: 	PE_6.Pass
+	 -- op17: 	PE_8.Pass
+	 -- op25: 	PE_8.Pass
+	 -- op33: 	PE_10.Pass
+	 -- op41: 	PE_10.Pass
+	 -- op49: 	PE_12.Pass
+	 -- op57: 	PE_12.Pass
+	 -- op2: 	PE_6.Pass
+	 -- op10: 	PE_6.Pass
+	 -- op18: 	PE_8.Pass
+	 -- op26: 	PE_8.Pass
+	 -- op34: 	PE_10.Pass
+	 -- op42: 	PE_10.Pass
+	 -- op50: 	PE_12.Pass
+	 -- op58: 	PE_12.Pass
+	 -- B_0_0: 	PE_6.reg_0
+	 -- B_1_0: 	PE_6.reg_1
+	 -- B_2_0: 	PE_8.reg_0
+	 -- B_3_0: 	PE_8.reg_1
+	 -- B_4_0: 	PE_10.reg_0
+	 -- B_5_0: 	PE_10.reg_1
+	 -- B_6_0: 	PE_12.reg_0
+	 -- B_7_0: 	PE_12.reg_1
+	 -- op3: 	PE_19.Pass
+	 -- op11: 	PE_19.Pass
+	 -- op19: 	PE_21.Pass
+	 -- op27: 	PE_21.Pass
+	 -- op35: 	PE_23.Pass
+	 -- op43: 	PE_23.Pass
+	 -- op51: 	PE_25.Pass
+	 -- op59: 	PE_25.Pass
+	 -- B_0_1: 	PE_6.reg_2
+	 -- B_1_1: 	PE_6.reg_3
+	 -- B_2_1: 	PE_8.reg_2
+	 -- B_3_1: 	PE_8.reg_3
+	 -- B_4_1: 	PE_10.reg_2
+	 -- B_5_1: 	PE_10.reg_3
+	 -- B_6_1: 	PE_12.reg_2
+	 -- B_7_1: 	PE_12.reg_3
+	 -- op4: 	PE_19.Pass
+	 -- op12: 	PE_19.Pass
+	 -- op20: 	PE_21.Pass
+	 -- op28: 	PE_21.Pass
+	 -- op36: 	PE_23.Pass
+	 -- op44: 	PE_23.Pass
+	 -- op52: 	PE_25.Pass
+	 -- op60: 	PE_25.Pass
+	 -- B_0_2: 	PE_19.reg_0
+	 -- B_1_2: 	PE_19.reg_1
+	 -- B_2_2: 	PE_21.reg_0
+	 -- B_3_2: 	PE_21.reg_1
+	 -- B_4_2: 	PE_23.reg_0
+	 -- B_5_2: 	PE_23.reg_1
+	 -- B_6_2: 	PE_25.reg_0
+	 -- B_7_2: 	PE_25.reg_1
+	 -- op5: 	PE_32.Pass
+	 -- op13: 	PE_32.Pass
+	 -- op21: 	PE_34.Pass
+	 -- op29: 	PE_34.Pass
+	 -- op37: 	PE_36.Pass
+	 -- op45: 	PE_36.Pass
+	 -- op53: 	PE_38.Pass
+	 -- op61: 	PE_38.Pass
+	 -- B_0_3: 	PE_19.reg_2
+	 -- B_1_3: 	PE_19.reg_3
+	 -- B_2_3: 	PE_21.reg_2
+	 -- B_3_3: 	PE_21.reg_3
+	 -- B_4_3: 	PE_23.reg_2
+	 -- B_5_3: 	PE_23.reg_3
+	 -- B_6_3: 	PE_25.reg_2
+	 -- B_7_3: 	PE_25.reg_3
+	 -- op6: 	PE_32.Pass
+	 -- op14: 	PE_32.Pass
+	 -- op22: 	PE_34.Pass
+	 -- op30: 	PE_34.Pass
+	 -- op38: 	PE_36.Pass
+	 -- op46: 	PE_36.Pass
+	 -- op54: 	PE_38.Pass
+	 -- op62: 	PE_38.Pass
+	 -- B_0_4: 	PE_32.reg_0
+	 -- B_1_4: 	PE_32.reg_1
+	 -- B_2_4: 	PE_34.reg_0
+	 -- B_3_4: 	PE_34.reg_1
+	 -- B_4_4: 	PE_36.reg_0
+	 -- B_5_4: 	PE_36.reg_1
+	 -- B_6_4: 	PE_38.reg_0
+	 -- B_7_4: 	PE_38.reg_1
+	 -- op7: 	PE_45.Pass
+	 -- op15: 	PE_45.Pass
+	 -- op23: 	PE_47.Pass
+	 -- op31: 	PE_47.Pass
+	 -- op39: 	PE_49.Pass
+	 -- op47: 	PE_49.Pass
+	 -- op55: 	PE_51.Pass
+	 -- op63: 	PE_51.Pass
+	 -- B_0_5: 	PE_32.reg_2
+	 -- B_1_5: 	PE_32.reg_3
+	 -- B_2_5: 	PE_34.reg_2
+	 -- B_3_5: 	PE_34.reg_3
+	 -- B_4_5: 	PE_36.reg_2
+	 -- B_5_5: 	PE_36.reg_3
+	 -- B_6_5: 	PE_38.reg_2
+	 -- B_7_5: 	PE_38.reg_3
+	 -- op8: 	PE_45.Pass
+	 -- op16: 	PE_45.Pass
+	 -- op24: 	PE_47.Pass
+	 -- op32: 	PE_47.Pass
+	 -- op40: 	PE_49.Pass
+	 -- op48: 	PE_49.Pass
+	 -- op56: 	PE_51.Pass
+	 -- op64: 	PE_51.Pass
+	 -- B_0_6: 	PE_45.reg_0
+	 -- B_1_6: 	PE_45.reg_1
+	 -- B_2_6: 	PE_47.reg_0
+	 -- B_3_6: 	PE_47.reg_1
+	 -- B_4_6: 	PE_49.reg_0
+	 -- B_5_6: 	PE_49.reg_1
+	 -- B_6_6: 	PE_51.reg_0
+	 -- B_7_6: 	PE_51.reg_1
+	 -- B_0_7: 	PE_45.reg_2
+	 -- B_1_7: 	PE_45.reg_3
+	 -- B_2_7: 	PE_47.reg_2
+	 -- B_3_7: 	PE_47.reg_3
+	 -- B_4_7: 	PE_49.reg_2
+	 -- B_5_7: 	PE_49.reg_3
+	 -- B_6_7: 	PE_51.reg_2
+	 -- B_7_7: 	PE_51.reg_3
+})
+(Dict: {
+	 -- ('INPUT_B', 'op1'): 	['InPort_57.out0', 'SW_1.in2', 'SW_1.out1', 'PE_6.in0', 'PE_6.Pass.in0']
+	 -- ('INPUT_B', 'op9'): 	['InPort_57.out0', 'SW_1.in2', 'SW_1.out1', 'PE_6.in0', 'PE_6.Pass.in0']
+	 -- ('INPUT_B', 'op17'): 	['InPort_57.out1', 'SW_2.in2', 'SW_2.out1', 'PE_8.in0', 'PE_8.Pass.in0']
+	 -- ('INPUT_B', 'op25'): 	['InPort_57.out1', 'SW_2.in2', 'SW_2.out1', 'PE_8.in0', 'PE_8.Pass.in0']
+	 -- ('INPUT_B', 'op33'): 	['InPort_57.out2', 'SW_3.in2', 'SW_3.out1', 'PE_10.in0', 'PE_10.Pass.in0']
+	 -- ('INPUT_B', 'op41'): 	['InPort_57.out2', 'SW_3.in2', 'SW_3.out1', 'PE_10.in0', 'PE_10.Pass.in0']
+	 -- ('INPUT_B', 'op49'): 	['InPort_57.out3', 'SW_4.in2', 'SW_4.out1', 'PE_12.in0', 'PE_12.Pass.in0']
+	 -- ('INPUT_B', 'op57'): 	['InPort_57.out3', 'SW_4.in2', 'SW_4.out1', 'PE_12.in0', 'PE_12.Pass.in0']
+	 -- ('op1', 'op2'): 	['PE_6.Pass.out0', 'PE_6.reg_0.in0', 'PE_6.reg_0', 'PE_6.reg_0.out0', 'PE_6.Pass.in0']
+	 -- ('op9', 'op10'): 	['PE_6.Pass.out0', 'PE_6.reg_1.in0', 'PE_6.reg_1', 'PE_6.reg_1.out0', 'PE_6.Pass.in0']
+	 -- ('op17', 'op18'): 	['PE_8.Pass.out0', 'PE_8.reg_0.in0', 'PE_8.reg_0', 'PE_8.reg_0.out0', 'PE_8.Pass.in0']
+	 -- ('op25', 'op26'): 	['PE_8.Pass.out0', 'PE_8.reg_1.in0', 'PE_8.reg_1', 'PE_8.reg_1.out0', 'PE_8.Pass.in0']
+	 -- ('op33', 'op34'): 	['PE_10.Pass.out0', 'PE_10.reg_0.in0', 'PE_10.reg_0', 'PE_10.reg_0.out0', 'PE_10.Pass.in0']
+	 -- ('op41', 'op42'): 	['PE_10.Pass.out0', 'PE_10.reg_1.in0', 'PE_10.reg_1', 'PE_10.reg_1.out0', 'PE_10.Pass.in0']
+	 -- ('op49', 'op50'): 	['PE_12.Pass.out0', 'PE_12.reg_0.in0', 'PE_12.reg_0', 'PE_12.reg_0.out0', 'PE_12.Pass.in0']
+	 -- ('op57', 'op58'): 	['PE_12.Pass.out0', 'PE_12.reg_1.in0', 'PE_12.reg_1', 'PE_12.reg_1.out0', 'PE_12.Pass.in0']
+	 -- ('op1', 'B_0_0'): 	['PE_6.Pass.out0', 'PE_6.reg_0.in0']
+	 -- ('op9', 'B_1_0'): 	['PE_6.Pass.out0', 'PE_6.reg_1.in0']
+	 -- ('op17', 'B_2_0'): 	['PE_8.Pass.out0', 'PE_8.reg_0.in0']
+	 -- ('op25', 'B_3_0'): 	['PE_8.Pass.out0', 'PE_8.reg_1.in0']
+	 -- ('op33', 'B_4_0'): 	['PE_10.Pass.out0', 'PE_10.reg_0.in0']
+	 -- ('op41', 'B_5_0'): 	['PE_10.Pass.out0', 'PE_10.reg_1.in0']
+	 -- ('op49', 'B_6_0'): 	['PE_12.Pass.out0', 'PE_12.reg_0.in0']
+	 -- ('op57', 'B_7_0'): 	['PE_12.Pass.out0', 'PE_12.reg_1.in0']
+	 -- ('op2', 'op3'): 	['PE_6.Pass.out0', 'PE_6.out1', 'SW_14.in2', 'SW_14.out3', 'PE_19.in0', 'PE_19.Pass.in0']
+	 -- ('op10', 'op11'): 	['PE_6.Pass.out0', 'PE_6.out1', 'SW_14.in2', 'SW_14.out3', 'PE_19.in0', 'PE_19.Pass.in0']
+	 -- ('op18', 'op19'): 	['PE_8.Pass.out0', 'PE_8.out1', 'SW_15.in2', 'SW_15.out3', 'PE_21.in0', 'PE_21.Pass.in0']
+	 -- ('op26', 'op27'): 	['PE_8.Pass.out0', 'PE_8.out1', 'SW_15.in2', 'SW_15.out3', 'PE_21.in0', 'PE_21.Pass.in0']
+	 -- ('op34', 'op35'): 	['PE_10.Pass.out0', 'PE_10.out1', 'SW_16.in2', 'SW_16.out3', 'PE_23.in0', 'PE_23.Pass.in0']
+	 -- ('op42', 'op43'): 	['PE_10.Pass.out0', 'PE_10.out1', 'SW_16.in2', 'SW_16.out3', 'PE_23.in0', 'PE_23.Pass.in0']
+	 -- ('op50', 'op51'): 	['PE_12.Pass.out0', 'PE_12.out1', 'SW_17.in2', 'SW_17.out3', 'PE_25.in0', 'PE_25.Pass.in0']
+	 -- ('op58', 'op59'): 	['PE_12.Pass.out0', 'PE_12.out1', 'SW_17.in2', 'SW_17.out3', 'PE_25.in0', 'PE_25.Pass.in0']
+	 -- ('op2', 'B_0_1'): 	['PE_6.Pass.out0', 'PE_6.reg_2.in0']
+	 -- ('op10', 'B_1_1'): 	['PE_6.Pass.out0', 'PE_6.reg_3.in0']
+	 -- ('op18', 'B_2_1'): 	['PE_8.Pass.out0', 'PE_8.reg_2.in0']
+	 -- ('op26', 'B_3_1'): 	['PE_8.Pass.out0', 'PE_8.reg_3.in0']
+	 -- ('op34', 'B_4_1'): 	['PE_10.Pass.out0', 'PE_10.reg_2.in0']
+	 -- ('op42', 'B_5_1'): 	['PE_10.Pass.out0', 'PE_10.reg_3.in0']
+	 -- ('op50', 'B_6_1'): 	['PE_12.Pass.out0', 'PE_12.reg_2.in0']
+	 -- ('op58', 'B_7_1'): 	['PE_12.Pass.out0', 'PE_12.reg_3.in0']
+	 -- ('op3', 'op4'): 	['PE_19.Pass.out0', 'PE_19.reg_0.in0', 'PE_19.reg_0', 'PE_19.reg_0.out0', 'PE_19.Pass.in0']
+	 -- ('op11', 'op12'): 	['PE_19.Pass.out0', 'PE_19.reg_1.in0', 'PE_19.reg_1', 'PE_19.reg_1.out0', 'PE_19.Pass.in0']
+	 -- ('op19', 'op20'): 	['PE_21.Pass.out0', 'PE_21.reg_0.in0', 'PE_21.reg_0', 'PE_21.reg_0.out0', 'PE_21.Pass.in0']
+	 -- ('op27', 'op28'): 	['PE_21.Pass.out0', 'PE_21.reg_1.in0', 'PE_21.reg_1', 'PE_21.reg_1.out0', 'PE_21.Pass.in0']
+	 -- ('op35', 'op36'): 	['PE_23.Pass.out0', 'PE_23.reg_0.in0', 'PE_23.reg_0', 'PE_23.reg_0.out0', 'PE_23.Pass.in0']
+	 -- ('op43', 'op44'): 	['PE_23.Pass.out0', 'PE_23.reg_1.in0', 'PE_23.reg_1', 'PE_23.reg_1.out0', 'PE_23.Pass.in0']
+	 -- ('op51', 'op52'): 	['PE_25.Pass.out0', 'PE_25.reg_0.in0', 'PE_25.reg_0', 'PE_25.reg_0.out0', 'PE_25.Pass.in0']
+	 -- ('op59', 'op60'): 	['PE_25.Pass.out0', 'PE_25.reg_1.in0', 'PE_25.reg_1', 'PE_25.reg_1.out0', 'PE_25.Pass.in0']
+	 -- ('op3', 'B_0_2'): 	['PE_19.Pass.out0', 'PE_19.reg_0.in0']
+	 -- ('op11', 'B_1_2'): 	['PE_19.Pass.out0', 'PE_19.reg_1.in0']
+	 -- ('op19', 'B_2_2'): 	['PE_21.Pass.out0', 'PE_21.reg_0.in0']
+	 -- ('op27', 'B_3_2'): 	['PE_21.Pass.out0', 'PE_21.reg_1.in0']
+	 -- ('op35', 'B_4_2'): 	['PE_23.Pass.out0', 'PE_23.reg_0.in0']
+	 -- ('op43', 'B_5_2'): 	['PE_23.Pass.out0', 'PE_23.reg_1.in0']
+	 -- ('op51', 'B_6_2'): 	['PE_25.Pass.out0', 'PE_25.reg_0.in0']
+	 -- ('op59', 'B_7_2'): 	['PE_25.Pass.out0', 'PE_25.reg_1.in0']
+	 -- ('op4', 'op5'): 	['PE_19.Pass.out0', 'PE_19.out1', 'SW_27.in2', 'SW_27.out3', 'PE_32.in0', 'PE_32.Pass.in0']
+	 -- ('op12', 'op13'): 	['PE_19.Pass.out0', 'PE_19.out1', 'SW_27.in2', 'SW_27.out3', 'PE_32.in0', 'PE_32.Pass.in0']
+	 -- ('op20', 'op21'): 	['PE_21.Pass.out0', 'PE_21.out1', 'SW_28.in2', 'SW_28.out3', 'PE_34.in0', 'PE_34.Pass.in0']
+	 -- ('op28', 'op29'): 	['PE_21.Pass.out0', 'PE_21.out1', 'SW_28.in2', 'SW_28.out3', 'PE_34.in0', 'PE_34.Pass.in0']
+	 -- ('op36', 'op37'): 	['PE_23.Pass.out0', 'PE_23.out1', 'SW_29.in2', 'SW_29.out3', 'PE_36.in0', 'PE_36.Pass.in0']
+	 -- ('op44', 'op45'): 	['PE_23.Pass.out0', 'PE_23.out1', 'SW_29.in2', 'SW_29.out3', 'PE_36.in0', 'PE_36.Pass.in0']
+	 -- ('op52', 'op53'): 	['PE_25.Pass.out0', 'PE_25.out1', 'SW_30.in2', 'SW_30.out3', 'PE_38.in0', 'PE_38.Pass.in0']
+	 -- ('op60', 'op61'): 	['PE_25.Pass.out0', 'PE_25.out1', 'SW_30.in2', 'SW_30.out3', 'PE_38.in0', 'PE_38.Pass.in0']
+	 -- ('op4', 'B_0_3'): 	['PE_19.Pass.out0', 'PE_19.reg_2.in0']
+	 -- ('op12', 'B_1_3'): 	['PE_19.Pass.out0', 'PE_19.reg_3.in0']
+	 -- ('op20', 'B_2_3'): 	['PE_21.Pass.out0', 'PE_21.reg_2.in0']
+	 -- ('op28', 'B_3_3'): 	['PE_21.Pass.out0', 'PE_21.reg_3.in0']
+	 -- ('op36', 'B_4_3'): 	['PE_23.Pass.out0', 'PE_23.reg_2.in0']
+	 -- ('op44', 'B_5_3'): 	['PE_23.Pass.out0', 'PE_23.reg_3.in0']
+	 -- ('op52', 'B_6_3'): 	['PE_25.Pass.out0', 'PE_25.reg_2.in0']
+	 -- ('op60', 'B_7_3'): 	['PE_25.Pass.out0', 'PE_25.reg_3.in0']
+	 -- ('op5', 'op6'): 	['PE_32.Pass.out0', 'PE_32.reg_0.in0', 'PE_32.reg_0', 'PE_32.reg_0.out0', 'PE_32.Pass.in0']
+	 -- ('op13', 'op14'): 	['PE_32.Pass.out0', 'PE_32.reg_1.in0', 'PE_32.reg_1', 'PE_32.reg_1.out0', 'PE_32.Pass.in0']
+	 -- ('op21', 'op22'): 	['PE_34.Pass.out0', 'PE_34.reg_0.in0', 'PE_34.reg_0', 'PE_34.reg_0.out0', 'PE_34.Pass.in0']
+	 -- ('op29', 'op30'): 	['PE_34.Pass.out0', 'PE_34.reg_1.in0', 'PE_34.reg_1', 'PE_34.reg_1.out0', 'PE_34.Pass.in0']
+	 -- ('op37', 'op38'): 	['PE_36.Pass.out0', 'PE_36.reg_0.in0', 'PE_36.reg_0', 'PE_36.reg_0.out0', 'PE_36.Pass.in0']
+	 -- ('op45', 'op46'): 	['PE_36.Pass.out0', 'PE_36.reg_1.in0', 'PE_36.reg_1', 'PE_36.reg_1.out0', 'PE_36.Pass.in0']
+	 -- ('op53', 'op54'): 	['PE_38.Pass.out0', 'PE_38.reg_0.in0', 'PE_38.reg_0', 'PE_38.reg_0.out0', 'PE_38.Pass.in0']
+	 -- ('op61', 'op62'): 	['PE_38.Pass.out0', 'PE_38.reg_1.in0', 'PE_38.reg_1', 'PE_38.reg_1.out0', 'PE_38.Pass.in0']
+	 -- ('op5', 'B_0_4'): 	['PE_32.Pass.out0', 'PE_32.reg_0.in0']
+	 -- ('op13', 'B_1_4'): 	['PE_32.Pass.out0', 'PE_32.reg_1.in0']
+	 -- ('op21', 'B_2_4'): 	['PE_34.Pass.out0', 'PE_34.reg_0.in0']
+	 -- ('op29', 'B_3_4'): 	['PE_34.Pass.out0', 'PE_34.reg_1.in0']
+	 -- ('op37', 'B_4_4'): 	['PE_36.Pass.out0', 'PE_36.reg_0.in0']
+	 -- ('op45', 'B_5_4'): 	['PE_36.Pass.out0', 'PE_36.reg_1.in0']
+	 -- ('op53', 'B_6_4'): 	['PE_38.Pass.out0', 'PE_38.reg_0.in0']
+	 -- ('op61', 'B_7_4'): 	['PE_38.Pass.out0', 'PE_38.reg_1.in0']
+	 -- ('op6', 'op7'): 	['PE_32.Pass.out0', 'PE_32.out1', 'SW_40.in2', 'SW_40.out3', 'PE_45.in0', 'PE_45.Pass.in0']
+	 -- ('op14', 'op15'): 	['PE_32.Pass.out0', 'PE_32.out1', 'SW_40.in2', 'SW_40.out3', 'PE_45.in0', 'PE_45.Pass.in0']
+	 -- ('op22', 'op23'): 	['PE_34.Pass.out0', 'PE_34.out1', 'SW_41.in2', 'SW_41.out3', 'PE_47.in0', 'PE_47.Pass.in0']
+	 -- ('op30', 'op31'): 	['PE_34.Pass.out0', 'PE_34.out1', 'SW_41.in2', 'SW_41.out3', 'PE_47.in0', 'PE_47.Pass.in0']
+	 -- ('op38', 'op39'): 	['PE_36.Pass.out0', 'PE_36.out1', 'SW_42.in2', 'SW_42.out3', 'PE_49.in0', 'PE_49.Pass.in0']
+	 -- ('op46', 'op47'): 	['PE_36.Pass.out0', 'PE_36.out1', 'SW_42.in2', 'SW_42.out3', 'PE_49.in0', 'PE_49.Pass.in0']
+	 -- ('op54', 'op55'): 	['PE_38.Pass.out0', 'PE_38.out1', 'SW_43.in2', 'SW_43.out3', 'PE_51.in0', 'PE_51.Pass.in0']
+	 -- ('op62', 'op63'): 	['PE_38.Pass.out0', 'PE_38.out1', 'SW_43.in2', 'SW_43.out3', 'PE_51.in0', 'PE_51.Pass.in0']
+	 -- ('op6', 'B_0_5'): 	['PE_32.Pass.out0', 'PE_32.reg_2.in0']
+	 -- ('op14', 'B_1_5'): 	['PE_32.Pass.out0', 'PE_32.reg_3.in0']
+	 -- ('op22', 'B_2_5'): 	['PE_34.Pass.out0', 'PE_34.reg_2.in0']
+	 -- ('op30', 'B_3_5'): 	['PE_34.Pass.out0', 'PE_34.reg_3.in0']
+	 -- ('op38', 'B_4_5'): 	['PE_36.Pass.out0', 'PE_36.reg_2.in0']
+	 -- ('op46', 'B_5_5'): 	['PE_36.Pass.out0', 'PE_36.reg_3.in0']
+	 -- ('op54', 'B_6_5'): 	['PE_38.Pass.out0', 'PE_38.reg_2.in0']
+	 -- ('op62', 'B_7_5'): 	['PE_38.Pass.out0', 'PE_38.reg_3.in0']
+	 -- ('op7', 'op8'): 	['PE_45.Pass.out0', 'PE_45.reg_0.in0', 'PE_45.reg_0', 'PE_45.reg_0.out0', 'PE_45.Pass.in0']
+	 -- ('op15', 'op16'): 	['PE_45.Pass.out0', 'PE_45.reg_1.in0', 'PE_45.reg_1', 'PE_45.reg_1.out0', 'PE_45.Pass.in0']
+	 -- ('op23', 'op24'): 	['PE_47.Pass.out0', 'PE_47.reg_0.in0', 'PE_47.reg_0', 'PE_47.reg_0.out0', 'PE_47.Pass.in0']
+	 -- ('op31', 'op32'): 	['PE_47.Pass.out0', 'PE_47.reg_1.in0', 'PE_47.reg_1', 'PE_47.reg_1.out0', 'PE_47.Pass.in0']
+	 -- ('op39', 'op40'): 	['PE_49.Pass.out0', 'PE_49.reg_0.in0', 'PE_49.reg_0', 'PE_49.reg_0.out0', 'PE_49.Pass.in0']
+	 -- ('op47', 'op48'): 	['PE_49.Pass.out0', 'PE_49.reg_1.in0', 'PE_49.reg_1', 'PE_49.reg_1.out0', 'PE_49.Pass.in0']
+	 -- ('op55', 'op56'): 	['PE_51.Pass.out0', 'PE_51.reg_0.in0', 'PE_51.reg_0', 'PE_51.reg_0.out0', 'PE_51.Pass.in0']
+	 -- ('op63', 'op64'): 	['PE_51.Pass.out0', 'PE_51.reg_1.in0', 'PE_51.reg_1', 'PE_51.reg_1.out0', 'PE_51.Pass.in0']
+	 -- ('op7', 'B_0_6'): 	['PE_45.Pass.out0', 'PE_45.reg_0.in0']
+	 -- ('op15', 'B_1_6'): 	['PE_45.Pass.out0', 'PE_45.reg_1.in0']
+	 -- ('op23', 'B_2_6'): 	['PE_47.Pass.out0', 'PE_47.reg_0.in0']
+	 -- ('op31', 'B_3_6'): 	['PE_47.Pass.out0', 'PE_47.reg_1.in0']
+	 -- ('op39', 'B_4_6'): 	['PE_49.Pass.out0', 'PE_49.reg_0.in0']
+	 -- ('op47', 'B_5_6'): 	['PE_49.Pass.out0', 'PE_49.reg_1.in0']
+	 -- ('op55', 'B_6_6'): 	['PE_51.Pass.out0', 'PE_51.reg_0.in0']
+	 -- ('op63', 'B_7_6'): 	['PE_51.Pass.out0', 'PE_51.reg_1.in0']
+	 -- ('op8', 'B_0_7'): 	['PE_45.Pass.out0', 'PE_45.reg_2.in0']
+	 -- ('op16', 'B_1_7'): 	['PE_45.Pass.out0', 'PE_45.reg_3.in0']
+	 -- ('op24', 'B_2_7'): 	['PE_47.Pass.out0', 'PE_47.reg_2.in0']
+	 -- ('op32', 'B_3_7'): 	['PE_47.Pass.out0', 'PE_47.reg_3.in0']
+	 -- ('op40', 'B_4_7'): 	['PE_49.Pass.out0', 'PE_49.reg_2.in0']
+	 -- ('op48', 'B_5_7'): 	['PE_49.Pass.out0', 'PE_49.reg_3.in0']
+	 -- ('op56', 'B_6_7'): 	['PE_51.Pass.out0', 'PE_51.reg_2.in0']
+	 -- ('op64', 'B_7_7'): 	['PE_51.Pass.out0', 'PE_51.reg_3.in0']
+})
+
+compute 	placement and routing infomation:
+(Dict: {
+	 -- INPUT_C: 	OutPort_60
+	 -- INPUT_A: 	InPort_58
+	 -- OUTPUT_C: 	OutPort_60
+	 -- B_0_0: 	PE_6.reg_0
+	 -- B_0_1: 	PE_6.reg_2
+	 -- B_0_2: 	PE_19.reg_0
+	 -- B_0_3: 	PE_19.reg_2
+	 -- B_0_4: 	PE_32.reg_0
+	 -- B_0_5: 	PE_32.reg_2
+	 -- B_0_6: 	PE_45.reg_0
+	 -- B_0_7: 	PE_45.reg_2
+	 -- B_1_0: 	PE_6.reg_1
+	 -- B_1_1: 	PE_6.reg_3
+	 -- B_1_2: 	PE_19.reg_1
+	 -- B_1_3: 	PE_19.reg_3
+	 -- B_1_4: 	PE_32.reg_1
+	 -- B_1_5: 	PE_32.reg_3
+	 -- B_1_6: 	PE_45.reg_1
+	 -- B_1_7: 	PE_45.reg_3
+	 -- B_2_0: 	PE_8.reg_0
+	 -- B_2_1: 	PE_8.reg_2
+	 -- B_2_2: 	PE_21.reg_0
+	 -- B_2_3: 	PE_21.reg_2
+	 -- B_2_4: 	PE_34.reg_0
+	 -- B_2_5: 	PE_34.reg_2
+	 -- B_2_6: 	PE_47.reg_0
+	 -- B_2_7: 	PE_47.reg_2
+	 -- B_3_0: 	PE_8.reg_1
+	 -- B_3_1: 	PE_8.reg_3
+	 -- B_3_2: 	PE_21.reg_1
+	 -- B_3_3: 	PE_21.reg_3
+	 -- B_3_4: 	PE_34.reg_1
+	 -- B_3_5: 	PE_34.reg_3
+	 -- B_3_6: 	PE_47.reg_1
+	 -- B_3_7: 	PE_47.reg_3
+	 -- B_4_0: 	PE_10.reg_0
+	 -- B_4_1: 	PE_10.reg_2
+	 -- B_4_2: 	PE_23.reg_0
+	 -- B_4_3: 	PE_23.reg_2
+	 -- B_4_4: 	PE_36.reg_0
+	 -- B_4_5: 	PE_36.reg_2
+	 -- B_4_6: 	PE_49.reg_0
+	 -- B_4_7: 	PE_49.reg_2
+	 -- B_5_0: 	PE_10.reg_1
+	 -- B_5_1: 	PE_10.reg_3
+	 -- B_5_2: 	PE_23.reg_1
+	 -- B_5_3: 	PE_23.reg_3
+	 -- B_5_4: 	PE_36.reg_1
+	 -- B_5_5: 	PE_36.reg_3
+	 -- B_5_6: 	PE_49.reg_1
+	 -- B_5_7: 	PE_49.reg_3
+	 -- B_6_0: 	PE_12.reg_0
+	 -- B_6_1: 	PE_12.reg_2
+	 -- B_6_2: 	PE_25.reg_0
+	 -- B_6_3: 	PE_25.reg_2
+	 -- B_6_4: 	PE_38.reg_0
+	 -- B_6_5: 	PE_38.reg_2
+	 -- B_6_6: 	PE_51.reg_0
+	 -- B_6_7: 	PE_51.reg_2
+	 -- B_7_0: 	PE_12.reg_1
+	 -- B_7_1: 	PE_12.reg_3
+	 -- B_7_2: 	PE_25.reg_1
+	 -- B_7_3: 	PE_25.reg_3
+	 -- B_7_4: 	PE_38.reg_1
+	 -- B_7_5: 	PE_38.reg_3
+	 -- B_7_6: 	PE_51.reg_1
+	 -- B_7_7: 	PE_51.reg_3
+	 -- op1: 	PE_6.Mul32
+	 -- op3: 	PE_6.Mul32
+	 -- op2: 	PE_6.Add32
+	 -- op5: 	PE_8.Mul32
+	 -- op4: 	PE_8.Add32
+	 -- op7: 	PE_8.Mul32
+	 -- op6: 	PE_8.Add32
+	 -- op9: 	PE_10.Mul32
+	 -- op8: 	PE_10.Add32
+	 -- op11: 	PE_10.Mul32
+	 -- op10: 	PE_10.Add32
+	 -- op13: 	PE_12.Mul32
+	 -- op12: 	PE_12.Add32
+	 -- op15: 	PE_12.Mul32
+	 -- op14: 	PE_12.Add32
+	 -- op17: 	PE_6.Mul32
+	 -- op16: 	PE_6.Add32
+	 -- op19: 	PE_6.Mul32
+	 -- op18: 	PE_6.Add32
+	 -- op21: 	PE_8.Mul32
+	 -- op20: 	PE_8.Add32
+	 -- op23: 	PE_8.Mul32
+	 -- op22: 	PE_8.Add32
+	 -- op25: 	PE_10.Mul32
+	 -- op24: 	PE_10.Add32
+	 -- op27: 	PE_10.Mul32
+	 -- op26: 	PE_10.Add32
+	 -- op29: 	PE_12.Mul32
+	 -- op28: 	PE_12.Add32
+	 -- op31: 	PE_12.Mul32
+	 -- op30: 	PE_12.Add32
+	 -- op33: 	PE_19.Mul32
+	 -- op32: 	PE_19.Add32
+	 -- op35: 	PE_19.Mul32
+	 -- op34: 	PE_19.Add32
+	 -- op37: 	PE_21.Mul32
+	 -- op36: 	PE_21.Add32
+	 -- op39: 	PE_21.Mul32
+	 -- op38: 	PE_21.Add32
+	 -- op41: 	PE_23.Mul32
+	 -- op40: 	PE_23.Add32
+	 -- op43: 	PE_23.Mul32
+	 -- op42: 	PE_23.Add32
+	 -- op45: 	PE_25.Mul32
+	 -- op44: 	PE_25.Add32
+	 -- op47: 	PE_25.Mul32
+	 -- op46: 	PE_25.Add32
+	 -- op49: 	PE_19.Mul32
+	 -- op48: 	PE_19.Add32
+	 -- op51: 	PE_19.Mul32
+	 -- op50: 	PE_19.Add32
+	 -- op53: 	PE_21.Mul32
+	 -- op52: 	PE_21.Add32
+	 -- op55: 	PE_21.Mul32
+	 -- op54: 	PE_21.Add32
+	 -- op57: 	PE_23.Mul32
+	 -- op56: 	PE_23.Add32
+	 -- op59: 	PE_23.Mul32
+	 -- op58: 	PE_23.Add32
+	 -- op61: 	PE_25.Mul32
+	 -- op60: 	PE_25.Add32
+	 -- op63: 	PE_25.Mul32
+	 -- op62: 	PE_25.Add32
+	 -- op65: 	PE_32.Mul32
+	 -- op64: 	PE_32.Add32
+	 -- op67: 	PE_32.Mul32
+	 -- op66: 	PE_32.Add32
+	 -- op69: 	PE_34.Mul32
+	 -- op68: 	PE_34.Add32
+	 -- op71: 	PE_34.Mul32
+	 -- op70: 	PE_34.Add32
+	 -- op73: 	PE_36.Mul32
+	 -- op72: 	PE_36.Add32
+	 -- op75: 	PE_36.Mul32
+	 -- op74: 	PE_36.Add32
+	 -- op77: 	PE_38.Mul32
+	 -- op76: 	PE_38.Add32
+	 -- op79: 	PE_38.Mul32
+	 -- op78: 	PE_38.Add32
+	 -- op81: 	PE_32.Mul32
+	 -- op80: 	PE_32.Add32
+	 -- op83: 	PE_32.Mul32
+	 -- op82: 	PE_32.Add32
+	 -- op85: 	PE_34.Mul32
+	 -- op84: 	PE_34.Add32
+	 -- op87: 	PE_34.Mul32
+	 -- op86: 	PE_34.Add32
+	 -- op89: 	PE_36.Mul32
+	 -- op88: 	PE_36.Add32
+	 -- op91: 	PE_36.Mul32
+	 -- op90: 	PE_36.Add32
+	 -- op93: 	PE_38.Mul32
+	 -- op92: 	PE_38.Add32
+	 -- op95: 	PE_38.Mul32
+	 -- op94: 	PE_38.Add32
+	 -- op97: 	PE_45.Mul32
+	 -- op96: 	PE_45.Add32
+	 -- op99: 	PE_45.Mul32
+	 -- op98: 	PE_45.Add32
+	 -- op101: 	PE_47.Mul32
+	 -- op100: 	PE_47.Add32
+	 -- op103: 	PE_47.Mul32
+	 -- op102: 	PE_47.Add32
+	 -- op105: 	PE_49.Mul32
+	 -- op104: 	PE_49.Add32
+	 -- op107: 	PE_49.Mul32
+	 -- op106: 	PE_49.Add32
+	 -- op109: 	PE_51.Mul32
+	 -- op108: 	PE_51.Add32
+	 -- op111: 	PE_51.Mul32
+	 -- op110: 	PE_51.Add32
+	 -- op113: 	PE_45.Mul32
+	 -- op112: 	PE_45.Add32
+	 -- op115: 	PE_45.Mul32
+	 -- op114: 	PE_45.Add32
+	 -- op117: 	PE_47.Mul32
+	 -- op116: 	PE_47.Add32
+	 -- op119: 	PE_47.Mul32
+	 -- op118: 	PE_47.Add32
+	 -- op121: 	PE_49.Mul32
+	 -- op120: 	PE_49.Add32
+	 -- op123: 	PE_49.Mul32
+	 -- op122: 	PE_49.Add32
+	 -- op125: 	PE_51.Mul32
+	 -- op124: 	PE_51.Add32
+	 -- op127: 	PE_51.Mul32
+	 -- op126: 	PE_51.Add32
+	 -- op0: 	PE_6.Add32
+})
+(Dict: {
+	 -- ('INPUT_A', 'op1'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out1', 'PE_6.in1', 'PE_6.Mul32.in0']
+	 -- ('B_0_0', 'op1'): 	['PE_6.reg_0.out0', 'PE_6.Mul32.in1']
+	 -- ('op1', 'op0'): 	['PE_6.Mul32.out0', 'PE_6.reg_4.in0', 'PE_6.reg_4', 'PE_6.reg_4.out0', 'PE_6.Add32.in1']
+	 -- ('INPUT_C', 'op0'): 	['OutPort_60.out0', 'SW_1.in4', 'SW_1.out1', 'PE_6.in0', 'PE_6.Add32.in0']
+	 -- ('INPUT_A', 'op3'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out1', 'PE_6.in1', 'PE_6.Mul32.in0']
+	 -- ('B_1_0', 'op3'): 	['PE_6.reg_1.out0', 'PE_6.Mul32.in1']
+	 -- ('op0', 'op2'): 	['PE_6.Add32.out0', 'PE_6.reg_5.in0', 'PE_6.reg_5', 'PE_6.reg_5.out0', 'PE_6.Add32.in0']
+	 -- ('op3', 'op2'): 	['PE_6.Mul32.out0', 'PE_6.reg_6.in0', 'PE_6.reg_6', 'PE_6.reg_6.out0', 'PE_6.Add32.in1']
+	 -- ('INPUT_A', 'op5'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Mul32.in0']
+	 -- ('B_2_0', 'op5'): 	['PE_8.reg_0.out0', 'PE_8.Mul32.in1']
+	 -- ('op2', 'op4'): 	['PE_6.Add32.out0', 'PE_6.out1', 'SW_14.in2', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Add32.in0']
+	 -- ('op5', 'op4'): 	['PE_8.Mul32.out0', 'PE_8.reg_4.in0', 'PE_8.reg_4', 'PE_8.reg_4.out0', 'PE_8.Add32.in1']
+	 -- ('INPUT_A', 'op7'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Mul32.in0']
+	 -- ('B_3_0', 'op7'): 	['PE_8.reg_1.out0', 'PE_8.Mul32.in1']
+	 -- ('op4', 'op6'): 	['PE_8.Add32.out0', 'PE_8.reg_5.in0', 'PE_8.reg_5', 'PE_8.reg_5.out0', 'PE_8.Add32.in0']
+	 -- ('op7', 'op6'): 	['PE_8.Mul32.out0', 'PE_8.reg_6.in0', 'PE_8.reg_6', 'PE_8.reg_6.out0', 'PE_8.Add32.in1']
+	 -- ('INPUT_A', 'op9'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Mul32.in0']
+	 -- ('B_4_0', 'op9'): 	['PE_10.reg_0.out0', 'PE_10.Mul32.in1']
+	 -- ('op6', 'op8'): 	['PE_8.Add32.out0', 'PE_8.out1', 'SW_15.in2', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Add32.in0']
+	 -- ('op9', 'op8'): 	['PE_10.Mul32.out0', 'PE_10.reg_4.in0', 'PE_10.reg_4', 'PE_10.reg_4.out0', 'PE_10.Add32.in1']
+	 -- ('INPUT_A', 'op11'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Mul32.in0']
+	 -- ('B_5_0', 'op11'): 	['PE_10.reg_1.out0', 'PE_10.Mul32.in1']
+	 -- ('op8', 'op10'): 	['PE_10.Add32.out0', 'PE_10.reg_5.in0', 'PE_10.reg_5', 'PE_10.reg_5.out0', 'PE_10.Add32.in0']
+	 -- ('op11', 'op10'): 	['PE_10.Mul32.out0', 'PE_10.reg_6.in0', 'PE_10.reg_6', 'PE_10.reg_6.out0', 'PE_10.Add32.in1']
+	 -- ('INPUT_A', 'op13'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out1', 'SW_11.in1', 'SW_11.out2', 'PE_12.in1', 'PE_12.Mul32.in0']
+	 -- ('B_6_0', 'op13'): 	['PE_12.reg_0.out0', 'PE_12.Mul32.in1']
+	 -- ('op10', 'op12'): 	['PE_10.Add32.out0', 'PE_10.out0', 'SW_11.in2', 'SW_11.out2', 'PE_12.in1', 'PE_12.Add32.in0']
+	 -- ('op13', 'op12'): 	['PE_12.Mul32.out0', 'PE_12.reg_4.in0', 'PE_12.reg_4', 'PE_12.reg_4.out0', 'PE_12.Add32.in1']
+	 -- ('INPUT_A', 'op15'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out1', 'SW_11.in1', 'SW_11.out2', 'PE_12.in1', 'PE_12.Mul32.in0']
+	 -- ('B_7_0', 'op15'): 	['PE_12.reg_1.out0', 'PE_12.Mul32.in1']
+	 -- ('op12', 'op14'): 	['PE_12.Add32.out0', 'PE_12.reg_5.in0', 'PE_12.reg_5', 'PE_12.reg_5.out0', 'PE_12.Add32.in0']
+	 -- ('op15', 'op14'): 	['PE_12.Mul32.out0', 'PE_12.reg_6.in0', 'PE_12.reg_6', 'PE_12.reg_6.out0', 'PE_12.Add32.in1']
+	 -- ('op14', 'OUTPUT_C'): 	['PE_12.Add32.out0', 'PE_12.out1', 'SW_17.in2', 'SW_17.out2', 'SW_24.in4', 'SW_24.out3', 'SW_29.in4', 'SW_29.out2', 'SW_35.in4', 'SW_35.out3', 'SW_41.in4', 'SW_41.out2', 'SW_46.in4', 'SW_46.out3', 'SW_53.in2', 'SW_53.out2', 'OutPort_60.in0']
+	 -- ('INPUT_A', 'op17'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out1', 'PE_6.in1', 'PE_6.Mul32.in0']
+	 -- ('B_0_1', 'op17'): 	['PE_6.reg_2.out0', 'PE_6.Mul32.in1']
+	 -- ('op17', 'op16'): 	['PE_6.Mul32.out0', 'PE_6.reg_7.in0', 'PE_6.reg_7', 'PE_6.reg_7.out0', 'PE_6.Add32.in1']
+	 -- ('INPUT_C', 'op16'): 	['OutPort_60.out0', 'SW_1.in4', 'SW_1.out1', 'PE_6.in0', 'PE_6.Add32.in0']
+	 -- ('INPUT_A', 'op19'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out1', 'PE_6.in1', 'PE_6.Mul32.in0']
+	 -- ('B_1_1', 'op19'): 	['PE_6.reg_3.out0', 'PE_6.Mul32.in1']
+	 -- ('op16', 'op18'): 	['PE_6.Add32.out0', 'PE_6.reg_8.in0', 'PE_6.reg_8', 'PE_6.reg_8.out0', 'PE_6.Add32.in0']
+	 -- ('op19', 'op18'): 	['PE_6.Mul32.out0', 'PE_6.reg_9.in0', 'PE_6.reg_9', 'PE_6.reg_9.out0', 'PE_6.Add32.in1']
+	 -- ('INPUT_A', 'op21'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Mul32.in0']
+	 -- ('B_2_1', 'op21'): 	['PE_8.reg_2.out0', 'PE_8.Mul32.in1']
+	 -- ('op18', 'op20'): 	['PE_6.Add32.out0', 'PE_6.out1', 'SW_14.in2', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Add32.in0']
+	 -- ('op21', 'op20'): 	['PE_8.Mul32.out0', 'PE_8.reg_7.in0', 'PE_8.reg_7', 'PE_8.reg_7.out0', 'PE_8.Add32.in1']
+	 -- ('INPUT_A', 'op23'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out1', 'SW_7.in1', 'SW_7.out2', 'PE_8.in1', 'PE_8.Mul32.in0']
+	 -- ('B_3_1', 'op23'): 	['PE_8.reg_3.out0', 'PE_8.Mul32.in1']
+	 -- ('op20', 'op22'): 	['PE_8.Add32.out0', 'PE_8.reg_8.in0', 'PE_8.reg_8', 'PE_8.reg_8.out0', 'PE_8.Add32.in0']
+	 -- ('op23', 'op22'): 	['PE_8.Mul32.out0', 'PE_8.reg_9.in0', 'PE_8.reg_9', 'PE_8.reg_9.out0', 'PE_8.Add32.in1']
+	 -- ('INPUT_A', 'op25'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Mul32.in0']
+	 -- ('B_4_1', 'op25'): 	['PE_10.reg_2.out0', 'PE_10.Mul32.in1']
+	 -- ('op22', 'op24'): 	['PE_8.Add32.out0', 'PE_8.out1', 'SW_15.in2', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Add32.in0']
+	 -- ('op25', 'op24'): 	['PE_10.Mul32.out0', 'PE_10.reg_7.in0', 'PE_10.reg_7', 'PE_10.reg_7.out0', 'PE_10.Add32.in1']
+	 -- ('INPUT_A', 'op27'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out1', 'SW_9.in1', 'SW_9.out2', 'PE_10.in1', 'PE_10.Mul32.in0']
+	 -- ('B_5_1', 'op27'): 	['PE_10.reg_3.out0', 'PE_10.Mul32.in1']
+	 -- ('op24', 'op26'): 	['PE_10.Add32.out0', 'PE_10.reg_8.in0', 'PE_10.reg_8', 'PE_10.reg_8.out0', 'PE_10.Add32.in0']
+	 -- ('op27', 'op26'): 	['PE_10.Mul32.out0', 'PE_10.reg_9.in0', 'PE_10.reg_9', 'PE_10.reg_9.out0', 'PE_10.Add32.in1']
+	 -- ('INPUT_A', 'op29'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out1', 'SW_11.in1', 'SW_11.out2', 'PE_12.in1', 'PE_12.Mul32.in0']
+	 -- ('B_6_1', 'op29'): 	['PE_12.reg_2.out0', 'PE_12.Mul32.in1']
+	 -- ('op26', 'op28'): 	['PE_10.Add32.out0', 'PE_10.out0', 'SW_11.in2', 'SW_11.out2', 'PE_12.in1', 'PE_12.Add32.in0']
+	 -- ('op29', 'op28'): 	['PE_12.Mul32.out0', 'PE_12.reg_7.in0', 'PE_12.reg_7', 'PE_12.reg_7.out0', 'PE_12.Add32.in1']
+	 -- ('INPUT_A', 'op31'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out1', 'SW_11.in1', 'SW_11.out2', 'PE_12.in1', 'PE_12.Mul32.in0']
+	 -- ('B_7_1', 'op31'): 	['PE_12.reg_3.out0', 'PE_12.Mul32.in1']
+	 -- ('op28', 'op30'): 	['PE_12.Add32.out0', 'PE_12.reg_8.in0', 'PE_12.reg_8', 'PE_12.reg_8.out0', 'PE_12.Add32.in0']
+	 -- ('op31', 'op30'): 	['PE_12.Mul32.out0', 'PE_12.reg_9.in0', 'PE_12.reg_9', 'PE_12.reg_9.out0', 'PE_12.Add32.in1']
+	 -- ('op30', 'OUTPUT_C'): 	['PE_12.Add32.out0', 'PE_12.out1', 'SW_17.in2', 'SW_17.out2', 'SW_24.in4', 'SW_24.out3', 'SW_29.in4', 'SW_29.out2', 'SW_35.in4', 'SW_35.out3', 'SW_41.in4', 'SW_41.out2', 'SW_46.in4', 'SW_46.out3', 'SW_53.in2', 'SW_53.out2', 'OutPort_60.in0']
+	 -- ('INPUT_A', 'op33'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out3', 'PE_19.in0', 'PE_19.Mul32.in0']
+	 -- ('B_0_2', 'op33'): 	['PE_19.reg_0.out0', 'PE_19.Mul32.in1']
+	 -- ('op33', 'op32'): 	['PE_19.Mul32.out0', 'PE_19.reg_4.in0', 'PE_19.reg_4', 'PE_19.reg_4.out0', 'PE_19.Add32.in1']
+	 -- ('INPUT_C', 'op32'): 	['OutPort_60.out1', 'SW_2.in4', 'SW_2.out0', 'SW_7.in4', 'SW_7.out3', 'SW_14.in4', 'SW_14.out3', 'PE_19.in0', 'PE_19.Add32.in0']
+	 -- ('INPUT_A', 'op35'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out3', 'PE_19.in0', 'PE_19.Mul32.in0']
+	 -- ('B_1_2', 'op35'): 	['PE_19.reg_1.out0', 'PE_19.Mul32.in1']
+	 -- ('op32', 'op34'): 	['PE_19.Add32.out0', 'PE_19.reg_5.in0', 'PE_19.reg_5', 'PE_19.reg_5.out0', 'PE_19.Add32.in0']
+	 -- ('op35', 'op34'): 	['PE_19.Mul32.out0', 'PE_19.reg_6.in0', 'PE_19.reg_6', 'PE_19.reg_6.out0', 'PE_19.Add32.in1']
+	 -- ('INPUT_A', 'op37'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out4', 'SW_20.in0', 'SW_20.out2', 'PE_21.in1', 'PE_21.Mul32.in0']
+	 -- ('B_2_2', 'op37'): 	['PE_21.reg_0.out0', 'PE_21.Mul32.in1']
+	 -- ('op34', 'op36'): 	['PE_19.Add32.out0', 'PE_19.out0', 'SW_20.in2', 'SW_20.out1', 'SW_15.in0', 'SW_15.out3', 'PE_21.in0', 'PE_21.Add32.in0']
+	 -- ('op37', 'op36'): 	['PE_21.Mul32.out0', 'PE_21.reg_4.in0', 'PE_21.reg_4', 'PE_21.reg_4.out0', 'PE_21.Add32.in1']
+	 -- ('INPUT_A', 'op39'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out4', 'SW_20.in0', 'SW_20.out2', 'PE_21.in1', 'PE_21.Mul32.in0']
+	 -- ('B_3_2', 'op39'): 	['PE_21.reg_1.out0', 'PE_21.Mul32.in1']
+	 -- ('op36', 'op38'): 	['PE_21.Add32.out0', 'PE_21.reg_5.in0', 'PE_21.reg_5', 'PE_21.reg_5.out0', 'PE_21.Add32.in0']
+	 -- ('op39', 'op38'): 	['PE_21.Mul32.out0', 'PE_21.reg_6.in0', 'PE_21.reg_6', 'PE_21.reg_6.out0', 'PE_21.Add32.in1']
+	 -- ('INPUT_A', 'op41'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out4', 'SW_22.in0', 'SW_22.out2', 'PE_23.in1', 'PE_23.Mul32.in0']
+	 -- ('B_4_2', 'op41'): 	['PE_23.reg_0.out0', 'PE_23.Mul32.in1']
+	 -- ('op38', 'op40'): 	['PE_21.Add32.out0', 'PE_21.out0', 'SW_22.in2', 'SW_22.out1', 'SW_16.in0', 'SW_16.out3', 'PE_23.in0', 'PE_23.Add32.in0']
+	 -- ('op41', 'op40'): 	['PE_23.Mul32.out0', 'PE_23.reg_4.in0', 'PE_23.reg_4', 'PE_23.reg_4.out0', 'PE_23.Add32.in1']
+	 -- ('INPUT_A', 'op43'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out4', 'SW_22.in0', 'SW_22.out2', 'PE_23.in1', 'PE_23.Mul32.in0']
+	 -- ('B_5_2', 'op43'): 	['PE_23.reg_1.out0', 'PE_23.Mul32.in1']
+	 -- ('op40', 'op42'): 	['PE_23.Add32.out0', 'PE_23.reg_5.in0', 'PE_23.reg_5', 'PE_23.reg_5.out0', 'PE_23.Add32.in0']
+	 -- ('op43', 'op42'): 	['PE_23.Mul32.out0', 'PE_23.reg_6.in0', 'PE_23.reg_6', 'PE_23.reg_6.out0', 'PE_23.Add32.in1']
+	 -- ('INPUT_A', 'op45'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out4', 'SW_24.in0', 'SW_24.out2', 'PE_25.in1', 'PE_25.Mul32.in0']
+	 -- ('B_6_2', 'op45'): 	['PE_25.reg_0.out0', 'PE_25.Mul32.in1']
+	 -- ('op42', 'op44'): 	['PE_23.Add32.out0', 'PE_23.out0', 'SW_24.in2', 'SW_24.out1', 'SW_17.in0', 'SW_17.out3', 'PE_25.in0', 'PE_25.Add32.in0']
+	 -- ('op45', 'op44'): 	['PE_25.Mul32.out0', 'PE_25.reg_4.in0', 'PE_25.reg_4', 'PE_25.reg_4.out0', 'PE_25.Add32.in1']
+	 -- ('INPUT_A', 'op47'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out4', 'SW_24.in0', 'SW_24.out2', 'PE_25.in1', 'PE_25.Mul32.in0']
+	 -- ('B_7_2', 'op47'): 	['PE_25.reg_1.out0', 'PE_25.Mul32.in1']
+	 -- ('op44', 'op46'): 	['PE_25.Add32.out0', 'PE_25.reg_5.in0', 'PE_25.reg_5', 'PE_25.reg_5.out0', 'PE_25.Add32.in0']
+	 -- ('op47', 'op46'): 	['PE_25.Mul32.out0', 'PE_25.reg_6.in0', 'PE_25.reg_6', 'PE_25.reg_6.out0', 'PE_25.Add32.in1']
+	 -- ('op46', 'OUTPUT_C'): 	['PE_25.Add32.out0', 'PE_25.out1', 'SW_30.in2', 'SW_30.out2', 'SW_37.in4', 'SW_37.out3', 'SW_42.in4', 'SW_42.out2', 'SW_48.in4', 'SW_48.out3', 'SW_54.in2', 'SW_54.out2', 'OutPort_60.in1']
+	 -- ('INPUT_A', 'op49'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out3', 'PE_19.in0', 'PE_19.Mul32.in0']
+	 -- ('B_0_3', 'op49'): 	['PE_19.reg_2.out0', 'PE_19.Mul32.in1']
+	 -- ('op49', 'op48'): 	['PE_19.Mul32.out0', 'PE_19.reg_7.in0', 'PE_19.reg_7', 'PE_19.reg_7.out0', 'PE_19.Add32.in1']
+	 -- ('INPUT_C', 'op48'): 	['OutPort_60.out1', 'SW_2.in4', 'SW_2.out0', 'SW_7.in4', 'SW_7.out3', 'SW_14.in4', 'SW_14.out3', 'PE_19.in0', 'PE_19.Add32.in0']
+	 -- ('INPUT_A', 'op51'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out3', 'PE_19.in0', 'PE_19.Mul32.in0']
+	 -- ('B_1_3', 'op51'): 	['PE_19.reg_3.out0', 'PE_19.Mul32.in1']
+	 -- ('op48', 'op50'): 	['PE_19.Add32.out0', 'PE_19.reg_8.in0', 'PE_19.reg_8', 'PE_19.reg_8.out0', 'PE_19.Add32.in0']
+	 -- ('op51', 'op50'): 	['PE_19.Mul32.out0', 'PE_19.reg_9.in0', 'PE_19.reg_9', 'PE_19.reg_9.out0', 'PE_19.Add32.in1']
+	 -- ('INPUT_A', 'op53'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out4', 'SW_20.in0', 'SW_20.out2', 'PE_21.in1', 'PE_21.Mul32.in0']
+	 -- ('B_2_3', 'op53'): 	['PE_21.reg_2.out0', 'PE_21.Mul32.in1']
+	 -- ('op50', 'op52'): 	['PE_19.Add32.out0', 'PE_19.out0', 'SW_20.in2', 'SW_20.out1', 'SW_15.in0', 'SW_15.out3', 'PE_21.in0', 'PE_21.Add32.in0']
+	 -- ('op53', 'op52'): 	['PE_21.Mul32.out0', 'PE_21.reg_7.in0', 'PE_21.reg_7', 'PE_21.reg_7.out0', 'PE_21.Add32.in1']
+	 -- ('INPUT_A', 'op55'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out0', 'SW_14.in0', 'SW_14.out4', 'SW_20.in0', 'SW_20.out2', 'PE_21.in1', 'PE_21.Mul32.in0']
+	 -- ('B_3_3', 'op55'): 	['PE_21.reg_3.out0', 'PE_21.Mul32.in1']
+	 -- ('op52', 'op54'): 	['PE_21.Add32.out0', 'PE_21.reg_8.in0', 'PE_21.reg_8', 'PE_21.reg_8.out0', 'PE_21.Add32.in0']
+	 -- ('op55', 'op54'): 	['PE_21.Mul32.out0', 'PE_21.reg_9.in0', 'PE_21.reg_9', 'PE_21.reg_9.out0', 'PE_21.Add32.in1']
+	 -- ('INPUT_A', 'op57'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out4', 'SW_22.in0', 'SW_22.out2', 'PE_23.in1', 'PE_23.Mul32.in0']
+	 -- ('B_4_3', 'op57'): 	['PE_23.reg_2.out0', 'PE_23.Mul32.in1']
+	 -- ('op54', 'op56'): 	['PE_21.Add32.out0', 'PE_21.out0', 'SW_22.in2', 'SW_22.out1', 'SW_16.in0', 'SW_16.out3', 'PE_23.in0', 'PE_23.Add32.in0']
+	 -- ('op57', 'op56'): 	['PE_23.Mul32.out0', 'PE_23.reg_7.in0', 'PE_23.reg_7', 'PE_23.reg_7.out0', 'PE_23.Add32.in1']
+	 -- ('INPUT_A', 'op59'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out1', 'SW_15.in0', 'SW_15.out4', 'SW_22.in0', 'SW_22.out2', 'PE_23.in1', 'PE_23.Mul32.in0']
+	 -- ('B_5_3', 'op59'): 	['PE_23.reg_3.out0', 'PE_23.Mul32.in1']
+	 -- ('op56', 'op58'): 	['PE_23.Add32.out0', 'PE_23.reg_8.in0', 'PE_23.reg_8', 'PE_23.reg_8.out0', 'PE_23.Add32.in0']
+	 -- ('op59', 'op58'): 	['PE_23.Mul32.out0', 'PE_23.reg_9.in0', 'PE_23.reg_9', 'PE_23.reg_9.out0', 'PE_23.Add32.in1']
+	 -- ('INPUT_A', 'op61'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out4', 'SW_24.in0', 'SW_24.out2', 'PE_25.in1', 'PE_25.Mul32.in0']
+	 -- ('B_6_3', 'op61'): 	['PE_25.reg_2.out0', 'PE_25.Mul32.in1']
+	 -- ('op58', 'op60'): 	['PE_23.Add32.out0', 'PE_23.out0', 'SW_24.in2', 'SW_24.out1', 'SW_17.in0', 'SW_17.out3', 'PE_25.in0', 'PE_25.Add32.in0']
+	 -- ('op61', 'op60'): 	['PE_25.Mul32.out0', 'PE_25.reg_7.in0', 'PE_25.reg_7', 'PE_25.reg_7.out0', 'PE_25.Add32.in1']
+	 -- ('INPUT_A', 'op63'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out1', 'SW_16.in0', 'SW_16.out4', 'SW_24.in0', 'SW_24.out2', 'PE_25.in1', 'PE_25.Mul32.in0']
+	 -- ('B_7_3', 'op63'): 	['PE_25.reg_3.out0', 'PE_25.Mul32.in1']
+	 -- ('op60', 'op62'): 	['PE_25.Add32.out0', 'PE_25.reg_8.in0', 'PE_25.reg_8', 'PE_25.reg_8.out0', 'PE_25.Add32.in0']
+	 -- ('op63', 'op62'): 	['PE_25.Mul32.out0', 'PE_25.reg_9.in0', 'PE_25.reg_9', 'PE_25.reg_9.out0', 'PE_25.Add32.in1']
+	 -- ('op62', 'OUTPUT_C'): 	['PE_25.Add32.out0', 'PE_25.out1', 'SW_30.in2', 'SW_30.out2', 'SW_37.in4', 'SW_37.out3', 'SW_42.in4', 'SW_42.out2', 'SW_48.in4', 'SW_48.out3', 'SW_54.in2', 'SW_54.out2', 'OutPort_60.in1']
+	 -- ('INPUT_A', 'op65'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out3', 'PE_32.in0', 'PE_32.Mul32.in0']
+	 -- ('B_0_4', 'op65'): 	['PE_32.reg_0.out0', 'PE_32.Mul32.in1']
+	 -- ('op65', 'op64'): 	['PE_32.Mul32.out0', 'PE_32.reg_4.in0', 'PE_32.reg_4', 'PE_32.reg_4.out0', 'PE_32.Add32.in1']
+	 -- ('INPUT_C', 'op64'): 	['OutPort_60.out2', 'SW_3.in4', 'SW_3.out0', 'SW_9.in4', 'SW_9.out3', 'SW_15.in4', 'SW_15.out2', 'SW_20.in4', 'SW_20.out3', 'SW_27.in4', 'SW_27.out3', 'PE_32.in0', 'PE_32.Add32.in0']
+	 -- ('INPUT_A', 'op67'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out3', 'PE_32.in0', 'PE_32.Mul32.in0']
+	 -- ('B_1_4', 'op67'): 	['PE_32.reg_1.out0', 'PE_32.Mul32.in1']
+	 -- ('op64', 'op66'): 	['PE_32.Add32.out0', 'PE_32.reg_5.in0', 'PE_32.reg_5', 'PE_32.reg_5.out0', 'PE_32.Add32.in0']
+	 -- ('op67', 'op66'): 	['PE_32.Mul32.out0', 'PE_32.reg_6.in0', 'PE_32.reg_6', 'PE_32.reg_6.out0', 'PE_32.Add32.in1']
+	 -- ('INPUT_A', 'op69'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out2', 'PE_34.in1', 'PE_34.Mul32.in0']
+	 -- ('B_2_4', 'op69'): 	['PE_34.reg_0.out0', 'PE_34.Mul32.in1']
+	 -- ('op66', 'op68'): 	['PE_32.Add32.out0', 'PE_32.out0', 'SW_33.in2', 'SW_33.out1', 'SW_28.in0', 'SW_28.out3', 'PE_34.in0', 'PE_34.Add32.in0']
+	 -- ('op69', 'op68'): 	['PE_34.Mul32.out0', 'PE_34.reg_4.in0', 'PE_34.reg_4', 'PE_34.reg_4.out0', 'PE_34.Add32.in1']
+	 -- ('INPUT_A', 'op71'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out2', 'PE_34.in1', 'PE_34.Mul32.in0']
+	 -- ('B_3_4', 'op71'): 	['PE_34.reg_1.out0', 'PE_34.Mul32.in1']
+	 -- ('op68', 'op70'): 	['PE_34.Add32.out0', 'PE_34.reg_5.in0', 'PE_34.reg_5', 'PE_34.reg_5.out0', 'PE_34.Add32.in0']
+	 -- ('op71', 'op70'): 	['PE_34.Mul32.out0', 'PE_34.reg_6.in0', 'PE_34.reg_6', 'PE_34.reg_6.out0', 'PE_34.Add32.in1']
+	 -- ('INPUT_A', 'op73'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out4', 'SW_28.in3', 'SW_28.out4', 'SW_35.in0', 'SW_35.out2', 'PE_36.in1', 'PE_36.Mul32.in0']
+	 -- ('B_4_4', 'op73'): 	['PE_36.reg_0.out0', 'PE_36.Mul32.in1']
+	 -- ('op70', 'op72'): 	['PE_34.Add32.out0', 'PE_34.out0', 'SW_35.in2', 'SW_35.out1', 'SW_29.in0', 'SW_29.out3', 'PE_36.in0', 'PE_36.Add32.in0']
+	 -- ('op73', 'op72'): 	['PE_36.Mul32.out0', 'PE_36.reg_4.in0', 'PE_36.reg_4', 'PE_36.reg_4.out0', 'PE_36.Add32.in1']
+	 -- ('INPUT_A', 'op75'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out4', 'SW_28.in3', 'SW_28.out4', 'SW_35.in0', 'SW_35.out2', 'PE_36.in1', 'PE_36.Mul32.in0']
+	 -- ('B_5_4', 'op75'): 	['PE_36.reg_1.out0', 'PE_36.Mul32.in1']
+	 -- ('op72', 'op74'): 	['PE_36.Add32.out0', 'PE_36.reg_5.in0', 'PE_36.reg_5', 'PE_36.reg_5.out0', 'PE_36.Add32.in0']
+	 -- ('op75', 'op74'): 	['PE_36.Mul32.out0', 'PE_36.reg_6.in0', 'PE_36.reg_6', 'PE_36.reg_6.out0', 'PE_36.Add32.in1']
+	 -- ('INPUT_A', 'op77'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out4', 'SW_29.in3', 'SW_29.out4', 'SW_37.in0', 'SW_37.out2', 'PE_38.in1', 'PE_38.Mul32.in0']
+	 -- ('B_6_4', 'op77'): 	['PE_38.reg_0.out0', 'PE_38.Mul32.in1']
+	 -- ('op74', 'op76'): 	['PE_36.Add32.out0', 'PE_36.out0', 'SW_37.in2', 'SW_37.out1', 'SW_30.in0', 'SW_30.out3', 'PE_38.in0', 'PE_38.Add32.in0']
+	 -- ('op77', 'op76'): 	['PE_38.Mul32.out0', 'PE_38.reg_4.in0', 'PE_38.reg_4', 'PE_38.reg_4.out0', 'PE_38.Add32.in1']
+	 -- ('INPUT_A', 'op79'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out4', 'SW_29.in3', 'SW_29.out4', 'SW_37.in0', 'SW_37.out2', 'PE_38.in1', 'PE_38.Mul32.in0']
+	 -- ('B_7_4', 'op79'): 	['PE_38.reg_1.out0', 'PE_38.Mul32.in1']
+	 -- ('op76', 'op78'): 	['PE_38.Add32.out0', 'PE_38.reg_5.in0', 'PE_38.reg_5', 'PE_38.reg_5.out0', 'PE_38.Add32.in0']
+	 -- ('op79', 'op78'): 	['PE_38.Mul32.out0', 'PE_38.reg_6.in0', 'PE_38.reg_6', 'PE_38.reg_6.out0', 'PE_38.Add32.in1']
+	 -- ('op78', 'OUTPUT_C'): 	['PE_38.Add32.out0', 'PE_38.out1', 'SW_43.in2', 'SW_43.out2', 'SW_50.in4', 'SW_50.out3', 'SW_55.in2', 'SW_55.out2', 'OutPort_60.in2']
+	 -- ('INPUT_A', 'op81'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out3', 'PE_32.in0', 'PE_32.Mul32.in0']
+	 -- ('B_0_5', 'op81'): 	['PE_32.reg_2.out0', 'PE_32.Mul32.in1']
+	 -- ('op81', 'op80'): 	['PE_32.Mul32.out0', 'PE_32.reg_7.in0', 'PE_32.reg_7', 'PE_32.reg_7.out0', 'PE_32.Add32.in1']
+	 -- ('INPUT_C', 'op80'): 	['OutPort_60.out2', 'SW_3.in4', 'SW_3.out0', 'SW_9.in4', 'SW_9.out3', 'SW_15.in4', 'SW_15.out2', 'SW_20.in4', 'SW_20.out3', 'SW_27.in4', 'SW_27.out3', 'PE_32.in0', 'PE_32.Add32.in0']
+	 -- ('INPUT_A', 'op83'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out3', 'PE_32.in0', 'PE_32.Mul32.in0']
+	 -- ('B_1_5', 'op83'): 	['PE_32.reg_3.out0', 'PE_32.Mul32.in1']
+	 -- ('op80', 'op82'): 	['PE_32.Add32.out0', 'PE_32.reg_8.in0', 'PE_32.reg_8', 'PE_32.reg_8.out0', 'PE_32.Add32.in0']
+	 -- ('op83', 'op82'): 	['PE_32.Mul32.out0', 'PE_32.reg_9.in0', 'PE_32.reg_9', 'PE_32.reg_9.out0', 'PE_32.Add32.in1']
+	 -- ('INPUT_A', 'op85'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out2', 'PE_34.in1', 'PE_34.Mul32.in0']
+	 -- ('B_2_5', 'op85'): 	['PE_34.reg_2.out0', 'PE_34.Mul32.in1']
+	 -- ('op82', 'op84'): 	['PE_32.Add32.out0', 'PE_32.out0', 'SW_33.in2', 'SW_33.out1', 'SW_28.in0', 'SW_28.out3', 'PE_34.in0', 'PE_34.Add32.in0']
+	 -- ('op85', 'op84'): 	['PE_34.Mul32.out0', 'PE_34.reg_7.in0', 'PE_34.reg_7', 'PE_34.reg_7.out0', 'PE_34.Add32.in1']
+	 -- ('INPUT_A', 'op87'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out2', 'PE_34.in1', 'PE_34.Mul32.in0']
+	 -- ('B_3_5', 'op87'): 	['PE_34.reg_3.out0', 'PE_34.Mul32.in1']
+	 -- ('op84', 'op86'): 	['PE_34.Add32.out0', 'PE_34.reg_8.in0', 'PE_34.reg_8', 'PE_34.reg_8.out0', 'PE_34.Add32.in0']
+	 -- ('op87', 'op86'): 	['PE_34.Mul32.out0', 'PE_34.reg_9.in0', 'PE_34.reg_9', 'PE_34.reg_9.out0', 'PE_34.Add32.in1']
+	 -- ('INPUT_A', 'op89'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out4', 'SW_28.in3', 'SW_28.out4', 'SW_35.in0', 'SW_35.out2', 'PE_36.in1', 'PE_36.Mul32.in0']
+	 -- ('B_4_5', 'op89'): 	['PE_36.reg_2.out0', 'PE_36.Mul32.in1']
+	 -- ('op86', 'op88'): 	['PE_34.Add32.out0', 'PE_34.out0', 'SW_35.in2', 'SW_35.out1', 'SW_29.in0', 'SW_29.out3', 'PE_36.in0', 'PE_36.Add32.in0']
+	 -- ('op89', 'op88'): 	['PE_36.Mul32.out0', 'PE_36.reg_7.in0', 'PE_36.reg_7', 'PE_36.reg_7.out0', 'PE_36.Add32.in1']
+	 -- ('INPUT_A', 'op91'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out1', 'SW_20.in1', 'SW_20.out4', 'SW_28.in3', 'SW_28.out4', 'SW_35.in0', 'SW_35.out2', 'PE_36.in1', 'PE_36.Mul32.in0']
+	 -- ('B_5_5', 'op91'): 	['PE_36.reg_3.out0', 'PE_36.Mul32.in1']
+	 -- ('op88', 'op90'): 	['PE_36.Add32.out0', 'PE_36.reg_8.in0', 'PE_36.reg_8', 'PE_36.reg_8.out0', 'PE_36.Add32.in0']
+	 -- ('op91', 'op90'): 	['PE_36.Mul32.out0', 'PE_36.reg_9.in0', 'PE_36.reg_9', 'PE_36.reg_9.out0', 'PE_36.Add32.in1']
+	 -- ('INPUT_A', 'op93'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out4', 'SW_29.in3', 'SW_29.out4', 'SW_37.in0', 'SW_37.out2', 'PE_38.in1', 'PE_38.Mul32.in0']
+	 -- ('B_6_5', 'op93'): 	['PE_38.reg_2.out0', 'PE_38.Mul32.in1']
+	 -- ('op90', 'op92'): 	['PE_36.Add32.out0', 'PE_36.out0', 'SW_37.in2', 'SW_37.out1', 'SW_30.in0', 'SW_30.out3', 'PE_38.in0', 'PE_38.Add32.in0']
+	 -- ('op93', 'op92'): 	['PE_38.Mul32.out0', 'PE_38.reg_7.in0', 'PE_38.reg_7', 'PE_38.reg_7.out0', 'PE_38.Add32.in1']
+	 -- ('INPUT_A', 'op95'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out1', 'SW_22.in1', 'SW_22.out4', 'SW_29.in3', 'SW_29.out4', 'SW_37.in0', 'SW_37.out2', 'PE_38.in1', 'PE_38.Mul32.in0']
+	 -- ('B_7_5', 'op95'): 	['PE_38.reg_3.out0', 'PE_38.Mul32.in1']
+	 -- ('op92', 'op94'): 	['PE_38.Add32.out0', 'PE_38.reg_8.in0', 'PE_38.reg_8', 'PE_38.reg_8.out0', 'PE_38.Add32.in0']
+	 -- ('op95', 'op94'): 	['PE_38.Mul32.out0', 'PE_38.reg_9.in0', 'PE_38.reg_9', 'PE_38.reg_9.out0', 'PE_38.Add32.in1']
+	 -- ('op94', 'OUTPUT_C'): 	['PE_38.Add32.out0', 'PE_38.out1', 'SW_43.in2', 'SW_43.out2', 'SW_50.in4', 'SW_50.out3', 'SW_55.in2', 'SW_55.out2', 'OutPort_60.in2']
+	 -- ('INPUT_A', 'op97'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out2', 'SW_31.in1', 'SW_31.out2', 'SW_40.in3', 'SW_40.out3', 'PE_45.in0', 'PE_45.Mul32.in0']
+	 -- ('B_0_6', 'op97'): 	['PE_45.reg_0.out0', 'PE_45.Mul32.in1']
+	 -- ('op97', 'op96'): 	['PE_45.Mul32.out0', 'PE_45.reg_4.in0', 'PE_45.reg_4', 'PE_45.reg_4.out0', 'PE_45.Add32.in1']
+	 -- ('INPUT_C', 'op96'): 	['OutPort_60.out3', 'SW_4.in4', 'SW_4.out0', 'SW_11.in4', 'SW_11.out3', 'SW_16.in4', 'SW_16.out2', 'SW_22.in4', 'SW_22.out3', 'SW_28.in4', 'SW_28.out2', 'SW_33.in4', 'SW_33.out3', 'SW_40.in4', 'SW_40.out3', 'PE_45.in0', 'PE_45.Add32.in0']
+	 -- ('INPUT_A', 'op99'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out2', 'SW_31.in1', 'SW_31.out2', 'SW_40.in3', 'SW_40.out3', 'PE_45.in0', 'PE_45.Mul32.in0']
+	 -- ('B_1_6', 'op99'): 	['PE_45.reg_1.out0', 'PE_45.Mul32.in1']
+	 -- ('op96', 'op98'): 	['PE_45.Add32.out0', 'PE_45.reg_5.in0', 'PE_45.reg_5', 'PE_45.reg_5.out0', 'PE_45.Add32.in0']
+	 -- ('op99', 'op98'): 	['PE_45.Mul32.out0', 'PE_45.reg_6.in0', 'PE_45.reg_6', 'PE_45.reg_6.out0', 'PE_45.Add32.in1']
+	 -- ('INPUT_A', 'op101'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out3', 'PE_47.in0', 'PE_47.Mul32.in0']
+	 -- ('B_2_6', 'op101'): 	['PE_47.reg_0.out0', 'PE_47.Mul32.in1']
+	 -- ('op98', 'op100'): 	['PE_45.Add32.out0', 'PE_45.out0', 'SW_46.in2', 'SW_46.out1', 'SW_41.in0', 'SW_41.out3', 'PE_47.in0', 'PE_47.Add32.in0']
+	 -- ('op101', 'op100'): 	['PE_47.Mul32.out0', 'PE_47.reg_4.in0', 'PE_47.reg_4', 'PE_47.reg_4.out0', 'PE_47.Add32.in1']
+	 -- ('INPUT_A', 'op103'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out3', 'PE_47.in0', 'PE_47.Mul32.in0']
+	 -- ('B_3_6', 'op103'): 	['PE_47.reg_1.out0', 'PE_47.Mul32.in1']
+	 -- ('op100', 'op102'): 	['PE_47.Add32.out0', 'PE_47.reg_5.in0', 'PE_47.reg_5', 'PE_47.reg_5.out0', 'PE_47.Add32.in0']
+	 -- ('op103', 'op102'): 	['PE_47.Mul32.out0', 'PE_47.reg_6.in0', 'PE_47.reg_6', 'PE_47.reg_6.out0', 'PE_47.Add32.in1']
+	 -- ('INPUT_A', 'op105'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out4', 'SW_48.in0', 'SW_48.out2', 'PE_49.in1', 'PE_49.Mul32.in0']
+	 -- ('B_4_6', 'op105'): 	['PE_49.reg_0.out0', 'PE_49.Mul32.in1']
+	 -- ('op102', 'op104'): 	['PE_47.Add32.out0', 'PE_47.out0', 'SW_48.in2', 'SW_48.out1', 'SW_42.in0', 'SW_42.out3', 'PE_49.in0', 'PE_49.Add32.in0']
+	 -- ('op105', 'op104'): 	['PE_49.Mul32.out0', 'PE_49.reg_4.in0', 'PE_49.reg_4', 'PE_49.reg_4.out0', 'PE_49.Add32.in1']
+	 -- ('INPUT_A', 'op107'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out4', 'SW_48.in0', 'SW_48.out2', 'PE_49.in1', 'PE_49.Mul32.in0']
+	 -- ('B_5_6', 'op107'): 	['PE_49.reg_1.out0', 'PE_49.Mul32.in1']
+	 -- ('op104', 'op106'): 	['PE_49.Add32.out0', 'PE_49.reg_5.in0', 'PE_49.reg_5', 'PE_49.reg_5.out0', 'PE_49.Add32.in0']
+	 -- ('op107', 'op106'): 	['PE_49.Mul32.out0', 'PE_49.reg_6.in0', 'PE_49.reg_6', 'PE_49.reg_6.out0', 'PE_49.Add32.in1']
+	 -- ('INPUT_A', 'op109'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out4', 'SW_35.in0', 'SW_35.out4', 'SW_42.in3', 'SW_42.out4', 'SW_50.in0', 'SW_50.out2', 'PE_51.in1', 'PE_51.Mul32.in0']
+	 -- ('B_6_6', 'op109'): 	['PE_51.reg_0.out0', 'PE_51.Mul32.in1']
+	 -- ('op106', 'op108'): 	['PE_49.Add32.out0', 'PE_49.out0', 'SW_50.in2', 'SW_50.out1', 'SW_43.in0', 'SW_43.out3', 'PE_51.in0', 'PE_51.Add32.in0']
+	 -- ('op109', 'op108'): 	['PE_51.Mul32.out0', 'PE_51.reg_4.in0', 'PE_51.reg_4', 'PE_51.reg_4.out0', 'PE_51.Add32.in1']
+	 -- ('INPUT_A', 'op111'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out4', 'SW_35.in0', 'SW_35.out4', 'SW_42.in3', 'SW_42.out4', 'SW_50.in0', 'SW_50.out2', 'PE_51.in1', 'PE_51.Mul32.in0']
+	 -- ('B_7_6', 'op111'): 	['PE_51.reg_1.out0', 'PE_51.Mul32.in1']
+	 -- ('op108', 'op110'): 	['PE_51.Add32.out0', 'PE_51.reg_5.in0', 'PE_51.reg_5', 'PE_51.reg_5.out0', 'PE_51.Add32.in0']
+	 -- ('op111', 'op110'): 	['PE_51.Mul32.out0', 'PE_51.reg_6.in0', 'PE_51.reg_6', 'PE_51.reg_6.out0', 'PE_51.Add32.in1']
+	 -- ('op110', 'OUTPUT_C'): 	['PE_51.Add32.out0', 'PE_51.out1', 'SW_56.in0', 'SW_56.out2', 'OutPort_60.in3']
+	 -- ('INPUT_A', 'op113'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out2', 'SW_31.in1', 'SW_31.out2', 'SW_40.in3', 'SW_40.out3', 'PE_45.in0', 'PE_45.Mul32.in0']
+	 -- ('B_0_7', 'op113'): 	['PE_45.reg_2.out0', 'PE_45.Mul32.in1']
+	 -- ('op113', 'op112'): 	['PE_45.Mul32.out0', 'PE_45.reg_7.in0', 'PE_45.reg_7', 'PE_45.reg_7.out0', 'PE_45.Add32.in1']
+	 -- ('INPUT_C', 'op112'): 	['OutPort_60.out3', 'SW_4.in4', 'SW_4.out0', 'SW_11.in4', 'SW_11.out3', 'SW_16.in4', 'SW_16.out2', 'SW_22.in4', 'SW_22.out3', 'SW_28.in4', 'SW_28.out2', 'SW_33.in4', 'SW_33.out3', 'SW_40.in4', 'SW_40.out3', 'PE_45.in0', 'PE_45.Add32.in0']
+	 -- ('INPUT_A', 'op115'): 	['InPort_58.out0', 'SW_5.in2', 'SW_5.out2', 'SW_14.in3', 'SW_14.out2', 'SW_18.in1', 'SW_18.out2', 'SW_27.in3', 'SW_27.out2', 'SW_31.in1', 'SW_31.out2', 'SW_40.in3', 'SW_40.out3', 'PE_45.in0', 'PE_45.Mul32.in0']
+	 -- ('B_1_7', 'op115'): 	['PE_45.reg_3.out0', 'PE_45.Mul32.in1']
+	 -- ('op112', 'op114'): 	['PE_45.Add32.out0', 'PE_45.reg_8.in0', 'PE_45.reg_8', 'PE_45.reg_8.out0', 'PE_45.Add32.in0']
+	 -- ('op115', 'op114'): 	['PE_45.Mul32.out0', 'PE_45.reg_9.in0', 'PE_45.reg_9', 'PE_45.reg_9.out0', 'PE_45.Add32.in1']
+	 -- ('INPUT_A', 'op117'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out3', 'PE_47.in0', 'PE_47.Mul32.in0']
+	 -- ('B_2_7', 'op117'): 	['PE_47.reg_2.out0', 'PE_47.Mul32.in1']
+	 -- ('op114', 'op116'): 	['PE_45.Add32.out0', 'PE_45.out0', 'SW_46.in2', 'SW_46.out1', 'SW_41.in0', 'SW_41.out3', 'PE_47.in0', 'PE_47.Add32.in0']
+	 -- ('op117', 'op116'): 	['PE_47.Mul32.out0', 'PE_47.reg_7.in0', 'PE_47.reg_7', 'PE_47.reg_7.out0', 'PE_47.Add32.in1']
+	 -- ('INPUT_A', 'op119'): 	['InPort_58.out1', 'SW_18.in2', 'SW_18.out2', 'SW_27.in3', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out3', 'PE_47.in0', 'PE_47.Mul32.in0']
+	 -- ('B_3_7', 'op119'): 	['PE_47.reg_3.out0', 'PE_47.Mul32.in1']
+	 -- ('op116', 'op118'): 	['PE_47.Add32.out0', 'PE_47.reg_8.in0', 'PE_47.reg_8', 'PE_47.reg_8.out0', 'PE_47.Add32.in0']
+	 -- ('op119', 'op118'): 	['PE_47.Mul32.out0', 'PE_47.reg_9.in0', 'PE_47.reg_9', 'PE_47.reg_9.out0', 'PE_47.Add32.in1']
+	 -- ('INPUT_A', 'op121'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out4', 'SW_48.in0', 'SW_48.out2', 'PE_49.in1', 'PE_49.Mul32.in0']
+	 -- ('B_4_7', 'op121'): 	['PE_49.reg_2.out0', 'PE_49.Mul32.in1']
+	 -- ('op118', 'op120'): 	['PE_47.Add32.out0', 'PE_47.out0', 'SW_48.in2', 'SW_48.out1', 'SW_42.in0', 'SW_42.out3', 'PE_49.in0', 'PE_49.Add32.in0']
+	 -- ('op121', 'op120'): 	['PE_49.Mul32.out0', 'PE_49.reg_7.in0', 'PE_49.reg_7', 'PE_49.reg_7.out0', 'PE_49.Add32.in1']
+	 -- ('INPUT_A', 'op123'): 	['InPort_58.out2', 'SW_31.in2', 'SW_31.out0', 'SW_27.in0', 'SW_27.out4', 'SW_33.in0', 'SW_33.out4', 'SW_41.in3', 'SW_41.out4', 'SW_48.in0', 'SW_48.out2', 'PE_49.in1', 'PE_49.Mul32.in0']
+	 -- ('B_5_7', 'op123'): 	['PE_49.reg_3.out0', 'PE_49.Mul32.in1']
+	 -- ('op120', 'op122'): 	['PE_49.Add32.out0', 'PE_49.reg_8.in0', 'PE_49.reg_8', 'PE_49.reg_8.out0', 'PE_49.Add32.in0']
+	 -- ('op123', 'op122'): 	['PE_49.Mul32.out0', 'PE_49.reg_9.in0', 'PE_49.reg_9', 'PE_49.reg_9.out0', 'PE_49.Add32.in1']
+	 -- ('INPUT_A', 'op125'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out4', 'SW_35.in0', 'SW_35.out4', 'SW_42.in3', 'SW_42.out4', 'SW_50.in0', 'SW_50.out2', 'PE_51.in1', 'PE_51.Mul32.in0']
+	 -- ('B_6_7', 'op125'): 	['PE_51.reg_2.out0', 'PE_51.Mul32.in1']
+	 -- ('op122', 'op124'): 	['PE_49.Add32.out0', 'PE_49.out0', 'SW_50.in2', 'SW_50.out1', 'SW_43.in0', 'SW_43.out3', 'PE_51.in0', 'PE_51.Add32.in0']
+	 -- ('op125', 'op124'): 	['PE_51.Mul32.out0', 'PE_51.reg_7.in0', 'PE_51.reg_7', 'PE_51.reg_7.out0', 'PE_51.Add32.in1']
+	 -- ('INPUT_A', 'op127'): 	['InPort_58.out3', 'SW_44.in2', 'SW_44.out0', 'SW_40.in0', 'SW_40.out1', 'SW_33.in1', 'SW_33.out1', 'SW_28.in0', 'SW_28.out4', 'SW_35.in0', 'SW_35.out4', 'SW_42.in3', 'SW_42.out4', 'SW_50.in0', 'SW_50.out2', 'PE_51.in1', 'PE_51.Mul32.in0']
+	 -- ('B_7_7', 'op127'): 	['PE_51.reg_3.out0', 'PE_51.Mul32.in1']
+	 -- ('op124', 'op126'): 	['PE_51.Add32.out0', 'PE_51.reg_8.in0', 'PE_51.reg_8', 'PE_51.reg_8.out0', 'PE_51.Add32.in0']
+	 -- ('op127', 'op126'): 	['PE_51.Mul32.out0', 'PE_51.reg_9.in0', 'PE_51.reg_9', 'PE_51.reg_9.out0', 'PE_51.Add32.in1']
+	 -- ('op126', 'OUTPUT_C'): 	['PE_51.Add32.out0', 'PE_51.out1', 'SW_56.in0', 'SW_56.out2', 'OutPort_60.in3']
+})
+
+preLoad configure infomation:
+adgNode: InPort_57
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                            out0                                                                INPUT_B.out0      op1.in0                   
+	                            out0                                                                INPUT_B.out1      op9.in0                   
+	                            out1                                                                INPUT_B.out2     op17.in0                   
+	                            out1                                                                INPUT_B.out3     op25.in0                   
+	                            out2                                                                INPUT_B.out4     op33.in0                   
+	                            out2                                                                INPUT_B.out5     op41.in0                   
+	                            out3                                                                INPUT_B.out6     op49.in0                   
+	                            out3                                                                INPUT_B.out7     op57.in0                   
+	inPortUsed:{'out0': True, 'out1': True, 'out2': True, 'out3': True}
+	outPortUsed:{}
+
+adgNode: SW_1
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_57.out0', 'in2', 0)                             out1                   INPUT_B.out0      op1.in0                   
+	                ('InPort_57.out0', 'in2', 0)                             out1                   INPUT_B.out1      op9.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_6
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']    INPUT_B.out0      op1.in0       Pass        
+	  2                   [('in0', 'in0')]                            ['reg_1', 'reg_1']            INPUT_B.out1      op9.in0       Pass        
+	  7                  [('reg_0', 'in0')]                               ['reg_2']                   op1.out0        op2.in0       Pass        
+	  7                  [('reg_1', 'in0')]                               ['reg_3']                   op9.out0       op10.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_2
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_57.out1', 'in2', 0)                             out1                   INPUT_B.out2     op17.in0                   
+	                ('InPort_57.out1', 'in2', 0)                             out1                   INPUT_B.out3     op25.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_8
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']    INPUT_B.out2     op17.in0       Pass        
+	  2                   [('in0', 'in0')]                            ['reg_1', 'reg_1']            INPUT_B.out3     op25.in0       Pass        
+	  7                  [('reg_0', 'in0')]                               ['reg_2']                   op17.out0      op18.in0       Pass        
+	  7                  [('reg_1', 'in0')]                               ['reg_3']                   op25.out0      op26.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_3
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_57.out2', 'in2', 0)                             out1                   INPUT_B.out4     op33.in0                   
+	                ('InPort_57.out2', 'in2', 0)                             out1                   INPUT_B.out5     op41.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_10
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']    INPUT_B.out4     op33.in0       Pass        
+	  2                   [('in0', 'in0')]                            ['reg_1', 'reg_1']            INPUT_B.out5     op41.in0       Pass        
+	  7                  [('reg_0', 'in0')]                               ['reg_2']                   op33.out0      op34.in0       Pass        
+	  7                  [('reg_1', 'in0')]                               ['reg_3']                   op41.out0      op42.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_4
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_57.out3', 'in2', 0)                             out1                   INPUT_B.out6     op49.in0                   
+	                ('InPort_57.out3', 'in2', 0)                             out1                   INPUT_B.out7     op57.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True}
+
+adgNode: PE_12
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']    INPUT_B.out6     op49.in0       Pass        
+	  2                   [('in0', 'in0')]                            ['reg_1', 'reg_1']            INPUT_B.out7     op57.in0       Pass        
+	  7                  [('reg_0', 'in0')]                               ['reg_2']                   op49.out0      op50.in0       Pass        
+	  7                  [('reg_1', 'in0')]                               ['reg_3']                   op57.out0      op58.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_14
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  9               ('PE_6.out1', 'in2', 9)                                out3                     op2.out0        op3.in0                   
+	  9               ('PE_6.out1', 'in2', 9)                                out3                     op10.out0      op11.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_19
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 11                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op2.out0        op3.in0       Pass        
+	 11                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op10.out0      op11.in0       Pass        
+	 16                  [('reg_0', 'in0')]                               ['reg_2']                   op3.out0        op4.in0       Pass        
+	 16                  [('reg_1', 'in0')]                               ['reg_3']                   op11.out0      op12.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_15
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  9               ('PE_8.out1', 'in2', 9)                                out3                     op18.out0      op19.in0                   
+	  9               ('PE_8.out1', 'in2', 9)                                out3                     op26.out0      op27.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_21
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 11                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op18.out0      op19.in0       Pass        
+	 11                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op26.out0      op27.in0       Pass        
+	 16                  [('reg_0', 'in0')]                               ['reg_2']                   op19.out0      op20.in0       Pass        
+	 16                  [('reg_1', 'in0')]                               ['reg_3']                   op27.out0      op28.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_16
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  9               ('PE_10.out1', 'in2', 9)                               out3                     op34.out0      op35.in0                   
+	  9               ('PE_10.out1', 'in2', 9)                               out3                     op42.out0      op43.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_23
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 11                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op34.out0      op35.in0       Pass        
+	 11                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op42.out0      op43.in0       Pass        
+	 16                  [('reg_0', 'in0')]                               ['reg_2']                   op35.out0      op36.in0       Pass        
+	 16                  [('reg_1', 'in0')]                               ['reg_3']                   op43.out0      op44.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_17
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  9               ('PE_12.out1', 'in2', 9)                               out3                     op50.out0      op51.in0                   
+	  9               ('PE_12.out1', 'in2', 9)                               out3                     op58.out0      op59.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_25
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 11                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op50.out0      op51.in0       Pass        
+	 11                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op58.out0      op59.in0       Pass        
+	 16                  [('reg_0', 'in0')]                               ['reg_2']                   op51.out0      op52.in0       Pass        
+	 16                  [('reg_1', 'in0')]                               ['reg_3']                   op59.out0      op60.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_27
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 18              ('PE_19.out1', 'in2', 18)                               out3                     op4.out0        op5.in0                   
+	 18              ('PE_19.out1', 'in2', 18)                               out3                     op12.out0      op13.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_32
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op4.out0        op5.in0       Pass        
+	 20                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op12.out0      op13.in0       Pass        
+	 25                  [('reg_0', 'in0')]                               ['reg_2']                   op5.out0        op6.in0       Pass        
+	 25                  [('reg_1', 'in0')]                               ['reg_3']                   op13.out0      op14.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_28
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 18              ('PE_21.out1', 'in2', 18)                               out3                     op20.out0      op21.in0                   
+	 18              ('PE_21.out1', 'in2', 18)                               out3                     op28.out0      op29.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_34
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op20.out0      op21.in0       Pass        
+	 20                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op28.out0      op29.in0       Pass        
+	 25                  [('reg_0', 'in0')]                               ['reg_2']                   op21.out0      op22.in0       Pass        
+	 25                  [('reg_1', 'in0')]                               ['reg_3']                   op29.out0      op30.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_29
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 18              ('PE_23.out1', 'in2', 18)                               out3                     op36.out0      op37.in0                   
+	 18              ('PE_23.out1', 'in2', 18)                               out3                     op44.out0      op45.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_36
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op36.out0      op37.in0       Pass        
+	 20                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op44.out0      op45.in0       Pass        
+	 25                  [('reg_0', 'in0')]                               ['reg_2']                   op37.out0      op38.in0       Pass        
+	 25                  [('reg_1', 'in0')]                               ['reg_3']                   op45.out0      op46.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_30
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 18              ('PE_25.out1', 'in2', 18)                               out3                     op52.out0      op53.in0                   
+	 18              ('PE_25.out1', 'in2', 18)                               out3                     op60.out0      op61.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_38
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 20                   [('in0', 'in0')]                    ['reg_0', 'reg_0', 'out1', 'out1']      op52.out0      op53.in0       Pass        
+	 20                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op60.out0      op61.in0       Pass        
+	 25                  [('reg_0', 'in0')]                               ['reg_2']                   op53.out0      op54.in0       Pass        
+	 25                  [('reg_1', 'in0')]                               ['reg_3']                   op61.out0      op62.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_40
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 27              ('PE_32.out1', 'in2', 27)                               out3                     op6.out0        op7.in0                   
+	 27              ('PE_32.out1', 'in2', 27)                               out3                     op14.out0      op15.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_45
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 29                   [('in0', 'in0')]                            ['reg_0', 'reg_0']              op6.out0        op7.in0       Pass        
+	 29                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op14.out0      op15.in0       Pass        
+	 34                  [('reg_0', 'in0')]                               ['reg_2']                   op7.out0        op8.in0       Pass        
+	 34                  [('reg_1', 'in0')]                               ['reg_3']                   op15.out0      op16.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{}
+
+adgNode: SW_41
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 27              ('PE_34.out1', 'in2', 27)                               out3                     op22.out0      op23.in0                   
+	 27              ('PE_34.out1', 'in2', 27)                               out3                     op30.out0      op31.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_47
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 29                   [('in0', 'in0')]                            ['reg_0', 'reg_0']              op22.out0      op23.in0       Pass        
+	 29                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op30.out0      op31.in0       Pass        
+	 34                  [('reg_0', 'in0')]                               ['reg_2']                   op23.out0      op24.in0       Pass        
+	 34                  [('reg_1', 'in0')]                               ['reg_3']                   op31.out0      op32.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{}
+
+adgNode: SW_42
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 27              ('PE_36.out1', 'in2', 27)                               out3                     op38.out0      op39.in0                   
+	 27              ('PE_36.out1', 'in2', 27)                               out3                     op46.out0      op47.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_49
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 29                   [('in0', 'in0')]                            ['reg_0', 'reg_0']              op38.out0      op39.in0       Pass        
+	 29                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op46.out0      op47.in0       Pass        
+	 34                  [('reg_0', 'in0')]                               ['reg_2']                   op39.out0      op40.in0       Pass        
+	 34                  [('reg_1', 'in0')]                               ['reg_3']                   op47.out0      op48.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{}
+
+adgNode: SW_43
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 27              ('PE_38.out1', 'in2', 27)                               out3                     op54.out0      op55.in0                   
+	 27              ('PE_38.out1', 'in2', 27)                               out3                     op62.out0      op63.in0                   
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out3': True}
+
+adgNode: PE_51
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 29                   [('in0', 'in0')]                            ['reg_0', 'reg_0']              op54.out0      op55.in0       Pass        
+	 29                   [('in0', 'in0')]                            ['reg_1', 'reg_1']              op62.out0      op63.in0       Pass        
+	 34                  [('reg_0', 'in0')]                               ['reg_2']                   op55.out0      op56.in0       Pass        
+	 34                  [('reg_1', 'in0')]                               ['reg_3']                   op63.out0      op64.in0       Pass        
+	inPortUsed:{'in0': True, 'reg_0': True, 'reg_1': True, 'reg_2': True, 'reg_3': True}
+	outPortUsed:{}
+
+
+compute configure infomation:
+adgNode: InPort_58
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                            out0                                                                INPUT_A.out0      op1.in0                   
+	                            out0                                                                INPUT_A.out1      op3.in0                   
+	                            out1                                                                INPUT_A.out2      op5.in0                1  
+	                            out1                                                                INPUT_A.out3      op7.in0                1  
+	                            out2                                                                INPUT_A.out4      op9.in0                2  
+	                            out2                                                                INPUT_A.out5     op11.in0                2  
+	                            out3                                                                INPUT_A.out6     op13.in0                3  
+	                            out3                                                                INPUT_A.out7     op15.in0                3  
+	                            out0                                                                INPUT_A.out0     op17.in0                   
+	                            out0                                                                INPUT_A.out1     op19.in0                   
+	                            out1                                                                INPUT_A.out2     op21.in0                1  
+	                            out1                                                                INPUT_A.out3     op23.in0                1  
+	                            out2                                                                INPUT_A.out4     op25.in0                2  
+	                            out2                                                                INPUT_A.out5     op27.in0                2  
+	                            out3                                                                INPUT_A.out6     op29.in0                3  
+	                            out3                                                                INPUT_A.out7     op31.in0                3  
+	                            out0                                                                INPUT_A.out0     op33.in0                   
+	                            out0                                                                INPUT_A.out1     op35.in0                   
+	                            out1                                                                INPUT_A.out2     op37.in0                1  
+	                            out1                                                                INPUT_A.out3     op39.in0                1  
+	                            out2                                                                INPUT_A.out4     op41.in0                2  
+	                            out2                                                                INPUT_A.out5     op43.in0                2  
+	                            out3                                                                INPUT_A.out6     op45.in0                3  
+	                            out3                                                                INPUT_A.out7     op47.in0                3  
+	                            out0                                                                INPUT_A.out0     op49.in0                   
+	                            out0                                                                INPUT_A.out1     op51.in0                   
+	                            out1                                                                INPUT_A.out2     op53.in0                1  
+	                            out1                                                                INPUT_A.out3     op55.in0                1  
+	                            out2                                                                INPUT_A.out4     op57.in0                2  
+	                            out2                                                                INPUT_A.out5     op59.in0                2  
+	                            out3                                                                INPUT_A.out6     op61.in0                3  
+	                            out3                                                                INPUT_A.out7     op63.in0                3  
+	                            out0                                                                INPUT_A.out0     op65.in0                   
+	                            out0                                                                INPUT_A.out1     op67.in0                   
+	                            out1                                                                INPUT_A.out2     op69.in0                1  
+	                            out1                                                                INPUT_A.out3     op71.in0                1  
+	                            out2                                                                INPUT_A.out4     op73.in0                2  
+	                            out2                                                                INPUT_A.out5     op75.in0                2  
+	                            out3                                                                INPUT_A.out6     op77.in0                3  
+	                            out3                                                                INPUT_A.out7     op79.in0                3  
+	                            out0                                                                INPUT_A.out0     op81.in0                   
+	                            out0                                                                INPUT_A.out1     op83.in0                   
+	                            out1                                                                INPUT_A.out2     op85.in0                1  
+	                            out1                                                                INPUT_A.out3     op87.in0                1  
+	                            out2                                                                INPUT_A.out4     op89.in0                2  
+	                            out2                                                                INPUT_A.out5     op91.in0                2  
+	                            out3                                                                INPUT_A.out6     op93.in0                3  
+	                            out3                                                                INPUT_A.out7     op95.in0                3  
+	                            out0                                                                INPUT_A.out0     op97.in0                   
+	                            out0                                                                INPUT_A.out1     op99.in0                   
+	                            out1                                                                INPUT_A.out2     op101.in0               1  
+	                            out1                                                                INPUT_A.out3     op103.in0               1  
+	                            out2                                                                INPUT_A.out4     op105.in0               2  
+	                            out2                                                                INPUT_A.out5     op107.in0               2  
+	                            out3                                                                INPUT_A.out6     op109.in0               3  
+	                            out3                                                                INPUT_A.out7     op111.in0               3  
+	                            out0                                                                INPUT_A.out0     op113.in0                  
+	                            out0                                                                INPUT_A.out1     op115.in0                  
+	                            out1                                                                INPUT_A.out2     op117.in0               1  
+	                            out1                                                                INPUT_A.out3     op119.in0               1  
+	                            out2                                                                INPUT_A.out4     op121.in0               2  
+	                            out2                                                                INPUT_A.out5     op123.in0               2  
+	                            out3                                                                INPUT_A.out6     op125.in0               3  
+	                            out3                                                                INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'out0': True, 'out1': True, 'out2': True, 'out3': True}
+	outPortUsed:{}
+
+adgNode: SW_5
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_58.out0', 'in2', 0)                             out1                   INPUT_A.out0      op1.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out1                   INPUT_A.out1      op3.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out1                   INPUT_A.out0     op17.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out1                   INPUT_A.out1     op19.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op33.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op35.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op49.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op51.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op65.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op67.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op81.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op83.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op97.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op99.in0                   
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out0     op113.in0                  
+	                ('InPort_58.out0', 'in2', 0)                             out2                   INPUT_A.out1     op115.in0                  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out1': True, 'out2': True}
+
+adgNode: PE_6
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  3          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out0      op1.in0      Mul32        
+	                                                                        reg_0                    B_0_0.out0       op1.in0      reg_0        
+	  8          [('reg_4', 'in1'), ('in0', 'in0')]                       ['reg_5']                   op1.out0        op0.in0      Add32        
+	  3          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out1      op3.in0      Mul32        
+	                                                                        reg_1                    B_1_0.out0       op3.in0      reg_1        
+	 13         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                   op0.out0        op2.in0      Add32        
+	  3          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out0     op17.in0      Mul32        
+	                                                                        reg_2                    B_0_1.out0      op17.in0      reg_2        
+	  8          [('reg_7', 'in1'), ('in0', 'in0')]                       ['reg_8']                   op17.out0      op16.in0      Add32        
+	  3          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out1     op19.in0      Mul32        
+	                                                                        reg_3                    B_1_1.out0      op19.in0      reg_3        
+	 13         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                   op16.out0      op18.in0      Add32        
+	inPortUsed:{'in1': True, 'reg_4': True, 'in0': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: OutPort_60
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                                                                         out0                   INPUT_C.out0      op0.in0                   
+	 47                                                                      in0                      op14.out0    OUTPUT_C.in0              3  
+	                                                                         out0                   INPUT_C.out1     op16.in0                   
+	 47                                                                      in0                      op30.out0    OUTPUT_C.in1              3  
+	                                                                         out1                   INPUT_C.out2     op32.in0                1  
+	 46                                                                      in1                      op46.out0    OUTPUT_C.in2              3  
+	                                                                         out1                   INPUT_C.out3     op48.in0                1  
+	 46                                                                      in1                      op62.out0    OUTPUT_C.in3              3  
+	                                                                         out2                   INPUT_C.out4     op64.in0                2  
+	 46                                                                      in2                      op78.out0    OUTPUT_C.in4              3  
+	                                                                         out2                   INPUT_C.out5     op80.in0                2  
+	 46                                                                      in2                      op94.out0    OUTPUT_C.in5              3  
+	                                                                         out3                   INPUT_C.out6     op96.in0                3  
+	 46                                                                      in3                     op110.out0    OUTPUT_C.in6              3  
+	                                                                         out3                   INPUT_C.out7     op112.in0               3  
+	 46                                                                      in3                     op126.out0    OUTPUT_C.in7              3  
+	inPortUsed:{}
+	outPortUsed:{'out0': True, 'in0': True, 'out1': True, 'in1': True, 'out2': True, 'in2': True, 'out3': True, 'in3': True}
+
+adgNode: SW_1
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_60.out0', 'in4', 0)                             out1                   INPUT_C.out0      op0.in0                   
+	               ('OutPort_60.out0', 'in4', 0)                             out1                   INPUT_C.out1     op16.in0                   
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out1': True}
+
+adgNode: SW_18
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out2      op5.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out3      op7.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out2     op21.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out3     op23.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out2     op37.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out3     op39.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out2     op53.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out0                   INPUT_A.out3     op55.in0                1  
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out0     op65.in0                   
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out1     op67.in0                   
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out2     op69.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out3     op71.in0                1  
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out0     op81.in0                   
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out1     op83.in0                   
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out2     op85.in0                1  
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out3     op87.in0                1  
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out0     op97.in0                   
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out1     op99.in0                   
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out2     op101.in0               1  
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out3     op103.in0               1  
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out0     op113.in0                  
+	  2               ('SW_14.out2', 'in1', 2)                               out2                   INPUT_A.out1     op115.in0                  
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out2     op117.in0               1  
+	                ('InPort_58.out1', 'in2', 0)                             out2                   INPUT_A.out3     op119.in0               1  
+	inPortUsed:{'in2': True, 'in1': True}
+	outPortUsed:{'out0': True, 'out2': True}
+
+adgNode: SW_14
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  1               ('SW_18.out0', 'in0', 1)                               out1                   INPUT_A.out2      op5.in0                1  
+	 14            ('PE_6.Add32.out0', 'in2', 14)                            out1                     op2.out0        op4.in0                   
+	  1               ('SW_18.out0', 'in0', 1)                               out1                   INPUT_A.out3      op7.in0                1  
+	  1               ('SW_18.out0', 'in0', 1)                               out1                   INPUT_A.out2     op21.in0                1  
+	 14            ('PE_6.Add32.out0', 'in2', 14)                            out1                     op18.out0      op20.in0                   
+	  1               ('SW_18.out0', 'in0', 1)                               out1                   INPUT_A.out3     op23.in0                1  
+	  1               ('SW_5.out2', 'in3', 1)                                out3                   INPUT_A.out0     op33.in0                   
+	  2               ('SW_7.out3', 'in4', 2)                                out3                   INPUT_C.out2     op32.in0                1  
+	  1               ('SW_5.out2', 'in3', 1)                                out3                   INPUT_A.out1     op35.in0                   
+	  1               ('SW_18.out0', 'in0', 1)                               out4                   INPUT_A.out2     op37.in0                1  
+	  1               ('SW_18.out0', 'in0', 1)                               out4                   INPUT_A.out3     op39.in0                1  
+	  1               ('SW_5.out2', 'in3', 1)                                out3                   INPUT_A.out0     op49.in0                   
+	  2               ('SW_7.out3', 'in4', 2)                                out3                   INPUT_C.out3     op48.in0                1  
+	  1               ('SW_5.out2', 'in3', 1)                                out3                   INPUT_A.out1     op51.in0                   
+	  1               ('SW_18.out0', 'in0', 1)                               out4                   INPUT_A.out2     op53.in0                1  
+	  1               ('SW_18.out0', 'in0', 1)                               out4                   INPUT_A.out3     op55.in0                1  
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out0     op65.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out1     op67.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out0     op81.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out1     op83.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out0     op97.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out1     op99.in0                   
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out0     op113.in0                  
+	  1               ('SW_5.out2', 'in3', 1)                                out2                   INPUT_A.out1     op115.in0                  
+	inPortUsed:{'in0': True, 'in2': True, 'in3': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True, 'out4': True, 'out2': True}
+
+adgNode: SW_7
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2               ('SW_14.out1', 'in1', 2)                               out2                   INPUT_A.out2      op5.in0                1  
+	 15              ('SW_14.out1', 'in1', 15)                               out2                     op2.out0        op4.in0                   
+	  2               ('SW_14.out1', 'in1', 2)                               out2                   INPUT_A.out3      op7.in0                1  
+	  2               ('SW_14.out1', 'in1', 2)                               out2                   INPUT_A.out2     op21.in0                1  
+	 15              ('SW_14.out1', 'in1', 15)                               out2                     op18.out0      op20.in0                   
+	  2               ('SW_14.out1', 'in1', 2)                               out2                   INPUT_A.out3     op23.in0                1  
+	  1               ('SW_2.out0', 'in4', 1)                                out3                   INPUT_C.out2     op32.in0                1  
+	  1               ('SW_2.out0', 'in4', 1)                                out3                   INPUT_C.out3     op48.in0                1  
+	inPortUsed:{'in1': True, 'in4': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: PE_8
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out2      op5.in0      Mul32     1  
+	                                                                        reg_0                    B_2_0.out0       op5.in0      reg_0        
+	 17          [('in1', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op2.out0        op4.in0      Add32        
+	  4          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out3      op7.in0      Mul32     1  
+	                                                                        reg_1                    B_3_0.out0       op7.in0      reg_1        
+	 22         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                   op4.out0        op6.in0      Add32     1  
+	  4          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out2     op21.in0      Mul32     1  
+	                                                                        reg_2                    B_2_1.out0      op21.in0      reg_2        
+	 17          [('in1', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op18.out0      op20.in0      Add32        
+	  4          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out3     op23.in0      Mul32     1  
+	                                                                        reg_3                    B_3_1.out0      op23.in0      reg_3        
+	 22         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                   op20.out0      op22.in0      Add32     1  
+	inPortUsed:{'in1': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_31
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4      op9.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op11.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op25.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op27.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op41.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op43.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op57.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op59.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op73.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op75.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op89.in0                2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op91.in0                2  
+	  4               ('SW_27.out2', 'in1', 4)                               out2                   INPUT_A.out0     op97.in0                   
+	  4               ('SW_27.out2', 'in1', 4)                               out2                   INPUT_A.out1     op99.in0                   
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op105.in0               2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op107.in0               2  
+	  4               ('SW_27.out2', 'in1', 4)                               out2                   INPUT_A.out0     op113.in0                  
+	  4               ('SW_27.out2', 'in1', 4)                               out2                   INPUT_A.out1     op115.in0                  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out4     op121.in0               2  
+	                ('InPort_58.out2', 'in2', 0)                             out0                   INPUT_A.out5     op123.in0               2  
+	inPortUsed:{'in2': True, 'in1': True}
+	outPortUsed:{'out0': True, 'out2': True}
+
+adgNode: SW_27
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4      op9.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op11.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4     op25.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op27.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4     op41.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op43.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4     op57.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op59.in0                2  
+	  3               ('SW_18.out2', 'in3', 3)                               out3                   INPUT_A.out0     op65.in0                   
+	  4               ('SW_20.out3', 'in4', 4)                               out3                   INPUT_C.out4     op64.in0                2  
+	  3               ('SW_18.out2', 'in3', 3)                               out3                   INPUT_A.out1     op67.in0                   
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out2     op69.in0                1  
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out3     op71.in0                1  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4     op73.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op75.in0                2  
+	  3               ('SW_18.out2', 'in3', 3)                               out3                   INPUT_A.out0     op81.in0                   
+	  4               ('SW_20.out3', 'in4', 4)                               out3                   INPUT_C.out5     op80.in0                2  
+	  3               ('SW_18.out2', 'in3', 3)                               out3                   INPUT_A.out1     op83.in0                   
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out2     op85.in0                1  
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out3     op87.in0                1  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out4     op89.in0                2  
+	  1               ('SW_31.out0', 'in0', 1)                               out1                   INPUT_A.out5     op91.in0                2  
+	  3               ('SW_18.out2', 'in3', 3)                               out2                   INPUT_A.out0     op97.in0                   
+	  3               ('SW_18.out2', 'in3', 3)                               out2                   INPUT_A.out1     op99.in0                   
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out2     op101.in0               1  
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out3     op103.in0               1  
+	  1               ('SW_31.out0', 'in0', 1)                               out4                   INPUT_A.out4     op105.in0               2  
+	  1               ('SW_31.out0', 'in0', 1)                               out4                   INPUT_A.out5     op107.in0               2  
+	  3               ('SW_18.out2', 'in3', 3)                               out2                   INPUT_A.out0     op113.in0                  
+	  3               ('SW_18.out2', 'in3', 3)                               out2                   INPUT_A.out1     op115.in0                  
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out2     op117.in0               1  
+	  1               ('SW_18.out2', 'in3', 1)                               out4                   INPUT_A.out3     op119.in0               1  
+	  1               ('SW_31.out0', 'in0', 1)                               out4                   INPUT_A.out4     op121.in0               2  
+	  1               ('SW_31.out0', 'in0', 1)                               out4                   INPUT_A.out5     op123.in0               2  
+	inPortUsed:{'in0': True, 'in3': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True, 'out4': True, 'out2': True}
+
+adgNode: SW_20
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out4      op9.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out5     op11.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out4     op25.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out5     op27.in0                2  
+	  2               ('SW_14.out4', 'in0', 2)                               out2                   INPUT_A.out2     op37.in0                1  
+	 14           ('PE_19.Add32.out0', 'in2', 14)                            out1                     op34.out0      op36.in0                1  
+	  2               ('SW_14.out4', 'in0', 2)                               out2                   INPUT_A.out3     op39.in0                1  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out4     op41.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out5     op43.in0                2  
+	  2               ('SW_14.out4', 'in0', 2)                               out2                   INPUT_A.out2     op53.in0                1  
+	 14           ('PE_19.Add32.out0', 'in2', 14)                            out1                     op50.out0      op52.in0                1  
+	  2               ('SW_14.out4', 'in0', 2)                               out2                   INPUT_A.out3     op55.in0                1  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out4     op57.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out1                   INPUT_A.out5     op59.in0                2  
+	  3               ('SW_15.out2', 'in4', 3)                               out3                   INPUT_C.out4     op64.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out4                   INPUT_A.out4     op73.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out4                   INPUT_A.out5     op75.in0                2  
+	  3               ('SW_15.out2', 'in4', 3)                               out3                   INPUT_C.out5     op80.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out4                   INPUT_A.out4     op89.in0                2  
+	  2               ('SW_27.out1', 'in1', 2)                               out4                   INPUT_A.out5     op91.in0                2  
+	inPortUsed:{'in1': True, 'in0': True, 'in2': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out2': True, 'out3': True, 'out4': True}
+
+adgNode: SW_15
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  3               ('SW_20.out1', 'in0', 3)                               out1                   INPUT_A.out4      op9.in0                2  
+	 23            ('PE_8.Add32.out0', 'in2', 23)                            out1                     op6.out0        op8.in0                1  
+	  3               ('SW_20.out1', 'in0', 3)                               out1                   INPUT_A.out5     op11.in0                2  
+	  3               ('SW_20.out1', 'in0', 3)                               out1                   INPUT_A.out4     op25.in0                2  
+	 23            ('PE_8.Add32.out0', 'in2', 23)                            out1                     op22.out0      op24.in0                1  
+	  3               ('SW_20.out1', 'in0', 3)                               out1                   INPUT_A.out5     op27.in0                2  
+	 15              ('SW_20.out1', 'in0', 15)                               out3                     op34.out0      op36.in0                1  
+	  3               ('SW_20.out1', 'in0', 3)                               out4                   INPUT_A.out4     op41.in0                2  
+	  3               ('SW_20.out1', 'in0', 3)                               out4                   INPUT_A.out5     op43.in0                2  
+	 15              ('SW_20.out1', 'in0', 15)                               out3                     op50.out0      op52.in0                1  
+	  3               ('SW_20.out1', 'in0', 3)                               out4                   INPUT_A.out4     op57.in0                2  
+	  3               ('SW_20.out1', 'in0', 3)                               out4                   INPUT_A.out5     op59.in0                2  
+	  2               ('SW_9.out3', 'in4', 2)                                out2                   INPUT_C.out4     op64.in0                2  
+	  2               ('SW_9.out3', 'in4', 2)                                out2                   INPUT_C.out5     op80.in0                2  
+	inPortUsed:{'in0': True, 'in2': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True, 'out4': True, 'out2': True}
+
+adgNode: SW_9
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4               ('SW_15.out1', 'in1', 4)                               out2                   INPUT_A.out4      op9.in0                2  
+	 24              ('SW_15.out1', 'in1', 24)                               out2                     op6.out0        op8.in0                1  
+	  4               ('SW_15.out1', 'in1', 4)                               out2                   INPUT_A.out5     op11.in0                2  
+	  4               ('SW_15.out1', 'in1', 4)                               out2                   INPUT_A.out4     op25.in0                2  
+	 24              ('SW_15.out1', 'in1', 24)                               out2                     op22.out0      op24.in0                1  
+	  4               ('SW_15.out1', 'in1', 4)                               out2                   INPUT_A.out5     op27.in0                2  
+	  1               ('SW_3.out0', 'in4', 1)                                out3                   INPUT_C.out4     op64.in0                2  
+	  1               ('SW_3.out0', 'in4', 1)                                out3                   INPUT_C.out5     op80.in0                2  
+	inPortUsed:{'in1': True, 'in4': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: PE_10
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out4      op9.in0      Mul32     2  
+	                                                                        reg_0                    B_4_0.out0       op9.in0      reg_0        
+	 26          [('in1', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op6.out0        op8.in0      Add32     1  
+	  6          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out5     op11.in0      Mul32     2  
+	                                                                        reg_1                    B_5_0.out0      op11.in0      reg_1        
+	 31         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op8.out0       op10.in0      Add32     2  
+	  6          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out4     op25.in0      Mul32     2  
+	                                                                        reg_2                    B_4_1.out0      op25.in0      reg_2        
+	 26          [('in1', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op22.out0      op24.in0      Add32     1  
+	  6          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out5     op27.in0      Mul32     2  
+	                                                                        reg_3                    B_5_1.out0      op27.in0      reg_3        
+	 31         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op24.out0      op26.in0      Add32     2  
+	inPortUsed:{'in1': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_44
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op13.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op15.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op29.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op31.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op45.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op47.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op61.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op63.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op77.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op79.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op93.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op95.in0                3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op109.in0               3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op111.in0               3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out6     op125.in0               3  
+	                ('InPort_58.out3', 'in2', 0)                             out0                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out0': True}
+
+adgNode: SW_40
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op13.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op15.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op29.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op31.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op45.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op47.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op61.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op63.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op77.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op79.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op93.in0                3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op95.in0                3  
+	  5               ('SW_31.out2', 'in3', 5)                               out3                   INPUT_A.out0     op97.in0                   
+	  6               ('SW_33.out3', 'in4', 6)                               out3                   INPUT_C.out6     op96.in0                3  
+	  5               ('SW_31.out2', 'in3', 5)                               out3                   INPUT_A.out1     op99.in0                   
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op109.in0               3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op111.in0               3  
+	  5               ('SW_31.out2', 'in3', 5)                               out3                   INPUT_A.out0     op113.in0                  
+	  6               ('SW_33.out3', 'in4', 6)                               out3                   INPUT_C.out7     op112.in0               3  
+	  5               ('SW_31.out2', 'in3', 5)                               out3                   INPUT_A.out1     op115.in0                  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out6     op125.in0               3  
+	  1               ('SW_44.out0', 'in0', 1)                               out1                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in0': True, 'in3': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True}
+
+adgNode: SW_33
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op13.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op15.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op29.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op31.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op45.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op47.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op61.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op63.in0                3  
+	  2               ('SW_27.out4', 'in0', 2)                               out2                   INPUT_A.out2     op69.in0                1  
+	 16           ('PE_32.Add32.out0', 'in2', 16)                            out1                     op66.out0      op68.in0                2  
+	  2               ('SW_27.out4', 'in0', 2)                               out2                   INPUT_A.out3     op71.in0                1  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op77.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op79.in0                3  
+	  2               ('SW_27.out4', 'in0', 2)                               out2                   INPUT_A.out2     op85.in0                1  
+	 16           ('PE_32.Add32.out0', 'in2', 16)                            out1                     op82.out0      op84.in0                2  
+	  2               ('SW_27.out4', 'in0', 2)                               out2                   INPUT_A.out3     op87.in0                1  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op93.in0                3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op95.in0                3  
+	  5               ('SW_28.out2', 'in4', 5)                               out3                   INPUT_C.out6     op96.in0                3  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out2     op101.in0               1  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out3     op103.in0               1  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out4     op105.in0               2  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out5     op107.in0               2  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op109.in0               3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op111.in0               3  
+	  5               ('SW_28.out2', 'in4', 5)                               out3                   INPUT_C.out7     op112.in0               3  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out2     op117.in0               1  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out3     op119.in0               1  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out4     op121.in0               2  
+	  2               ('SW_27.out4', 'in0', 2)                               out4                   INPUT_A.out5     op123.in0               2  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out6     op125.in0               3  
+	  2               ('SW_40.out1', 'in1', 2)                               out1                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in1': True, 'in0': True, 'in2': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out2': True, 'out3': True, 'out4': True}
+
+adgNode: SW_28
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op13.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op15.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op29.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op31.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op45.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op47.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op61.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op63.in0                3  
+	 17              ('SW_33.out1', 'in0', 17)                               out3                     op66.out0      op68.in0                2  
+	  3               ('SW_20.out4', 'in3', 3)                               out4                   INPUT_A.out4     op73.in0                2  
+	  3               ('SW_20.out4', 'in3', 3)                               out4                   INPUT_A.out5     op75.in0                2  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op77.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op79.in0                3  
+	 17              ('SW_33.out1', 'in0', 17)                               out3                     op82.out0      op84.in0                2  
+	  3               ('SW_20.out4', 'in3', 3)                               out4                   INPUT_A.out4     op89.in0                2  
+	  3               ('SW_20.out4', 'in3', 3)                               out4                   INPUT_A.out5     op91.in0                2  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out6     op93.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out1                   INPUT_A.out7     op95.in0                3  
+	  4               ('SW_22.out3', 'in4', 4)                               out2                   INPUT_C.out6     op96.in0                3  
+	  3               ('SW_33.out1', 'in0', 3)                               out4                   INPUT_A.out6     op109.in0               3  
+	  3               ('SW_33.out1', 'in0', 3)                               out4                   INPUT_A.out7     op111.in0               3  
+	  4               ('SW_22.out3', 'in4', 4)                               out2                   INPUT_C.out7     op112.in0               3  
+	  3               ('SW_33.out1', 'in0', 3)                               out4                   INPUT_A.out6     op125.in0               3  
+	  3               ('SW_33.out1', 'in0', 3)                               out4                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in0': True, 'in3': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True, 'out4': True, 'out2': True}
+
+adgNode: SW_22
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out6     op13.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out7     op15.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out6     op29.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out7     op31.in0                3  
+	  4               ('SW_15.out4', 'in0', 4)                               out2                   INPUT_A.out4     op41.in0                2  
+	 23           ('PE_21.Add32.out0', 'in2', 23)                            out1                     op38.out0      op40.in0                1  
+	  4               ('SW_15.out4', 'in0', 4)                               out2                   INPUT_A.out5     op43.in0                2  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out6     op45.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out7     op47.in0                3  
+	  4               ('SW_15.out4', 'in0', 4)                               out2                   INPUT_A.out4     op57.in0                2  
+	 23           ('PE_21.Add32.out0', 'in2', 23)                            out1                     op54.out0      op56.in0                1  
+	  4               ('SW_15.out4', 'in0', 4)                               out2                   INPUT_A.out5     op59.in0                2  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out6     op61.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out1                   INPUT_A.out7     op63.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out4                   INPUT_A.out6     op77.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out4                   INPUT_A.out7     op79.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out4                   INPUT_A.out6     op93.in0                3  
+	  4               ('SW_28.out1', 'in1', 4)                               out4                   INPUT_A.out7     op95.in0                3  
+	  3               ('SW_16.out2', 'in4', 3)                               out3                   INPUT_C.out6     op96.in0                3  
+	  3               ('SW_16.out2', 'in4', 3)                               out3                   INPUT_C.out7     op112.in0               3  
+	inPortUsed:{'in1': True, 'in0': True, 'in2': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out2': True, 'out4': True, 'out3': True}
+
+adgNode: SW_16
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  5               ('SW_22.out1', 'in0', 5)                               out1                   INPUT_A.out6     op13.in0                3  
+	  5               ('SW_22.out1', 'in0', 5)                               out1                   INPUT_A.out7     op15.in0                3  
+	  5               ('SW_22.out1', 'in0', 5)                               out1                   INPUT_A.out6     op29.in0                3  
+	  5               ('SW_22.out1', 'in0', 5)                               out1                   INPUT_A.out7     op31.in0                3  
+	 24              ('SW_22.out1', 'in0', 24)                               out3                     op38.out0      op40.in0                1  
+	  5               ('SW_22.out1', 'in0', 5)                               out4                   INPUT_A.out6     op45.in0                3  
+	  5               ('SW_22.out1', 'in0', 5)                               out4                   INPUT_A.out7     op47.in0                3  
+	 24              ('SW_22.out1', 'in0', 24)                               out3                     op54.out0      op56.in0                1  
+	  5               ('SW_22.out1', 'in0', 5)                               out4                   INPUT_A.out6     op61.in0                3  
+	  5               ('SW_22.out1', 'in0', 5)                               out4                   INPUT_A.out7     op63.in0                3  
+	  2               ('SW_11.out3', 'in4', 2)                               out2                   INPUT_C.out6     op96.in0                3  
+	  2               ('SW_11.out3', 'in4', 2)                               out2                   INPUT_C.out7     op112.in0               3  
+	inPortUsed:{'in0': True, 'in4': True}
+	outPortUsed:{'out1': True, 'out3': True, 'out4': True, 'out2': True}
+
+adgNode: SW_11
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6               ('SW_16.out1', 'in1', 6)                               out2                   INPUT_A.out6     op13.in0                3  
+	 32           ('PE_10.Add32.out0', 'in2', 32)                            out2                     op10.out0      op12.in0                2  
+	  6               ('SW_16.out1', 'in1', 6)                               out2                   INPUT_A.out7     op15.in0                3  
+	  6               ('SW_16.out1', 'in1', 6)                               out2                   INPUT_A.out6     op29.in0                3  
+	 32           ('PE_10.Add32.out0', 'in2', 32)                            out2                     op26.out0      op28.in0                2  
+	  6               ('SW_16.out1', 'in1', 6)                               out2                   INPUT_A.out7     op31.in0                3  
+	  1               ('SW_4.out0', 'in4', 1)                                out3                   INPUT_C.out6     op96.in0                3  
+	  1               ('SW_4.out0', 'in4', 1)                                out3                   INPUT_C.out7     op112.in0               3  
+	inPortUsed:{'in1': True, 'in2': True, 'in4': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: PE_12
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  8          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out6     op13.in0      Mul32     3  
+	                                                                        reg_0                    B_6_0.out0      op13.in0      reg_0        
+	 34          [('in1', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op10.out0      op12.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out7     op15.in0      Mul32     3  
+	                                                                        reg_1                    B_7_0.out0      op15.in0      reg_1        
+	 39         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                   op12.out0      op14.in0      Add32     3  
+	  8          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out6     op29.in0      Mul32     3  
+	                                                                        reg_2                    B_6_1.out0      op29.in0      reg_2        
+	 34          [('in1', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op26.out0      op28.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out7     op31.in0      Mul32     3  
+	                                                                        reg_3                    B_7_1.out0      op31.in0      reg_3        
+	 39         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                   op28.out0      op30.in0      Add32     3  
+	inPortUsed:{'in1': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_17
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 40           ('PE_12.Add32.out0', 'in2', 40)                            out2                     op14.out0    OUTPUT_C.in0              3  
+	 40           ('PE_12.Add32.out0', 'in2', 40)                            out2                     op30.out0    OUTPUT_C.in1              3  
+	 33              ('SW_24.out1', 'in0', 33)                               out3                     op42.out0      op44.in0                2  
+	 33              ('SW_24.out1', 'in0', 33)                               out3                     op58.out0      op60.in0                2  
+	inPortUsed:{'in2': True, 'in0': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: SW_24
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 41              ('SW_17.out2', 'in4', 41)                               out3                     op14.out0    OUTPUT_C.in0              3  
+	 41              ('SW_17.out2', 'in4', 41)                               out3                     op30.out0    OUTPUT_C.in1              3  
+	  6               ('SW_16.out4', 'in0', 6)                               out2                   INPUT_A.out6     op45.in0                3  
+	 32           ('PE_23.Add32.out0', 'in2', 32)                            out1                     op42.out0      op44.in0                2  
+	  6               ('SW_16.out4', 'in0', 6)                               out2                   INPUT_A.out7     op47.in0                3  
+	  6               ('SW_16.out4', 'in0', 6)                               out2                   INPUT_A.out6     op61.in0                3  
+	 32           ('PE_23.Add32.out0', 'in2', 32)                            out1                     op58.out0      op60.in0                2  
+	  6               ('SW_16.out4', 'in0', 6)                               out2                   INPUT_A.out7     op63.in0                3  
+	inPortUsed:{'in4': True, 'in0': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out2': True, 'out1': True}
+
+adgNode: SW_29
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 42              ('SW_24.out3', 'in4', 42)                               out2                     op14.out0    OUTPUT_C.in0              3  
+	 42              ('SW_24.out3', 'in4', 42)                               out2                     op30.out0    OUTPUT_C.in1              3  
+	 26              ('SW_35.out1', 'in0', 26)                               out3                     op70.out0      op72.in0                2  
+	  5               ('SW_22.out4', 'in3', 5)                               out4                   INPUT_A.out6     op77.in0                3  
+	  5               ('SW_22.out4', 'in3', 5)                               out4                   INPUT_A.out7     op79.in0                3  
+	 26              ('SW_35.out1', 'in0', 26)                               out3                     op86.out0      op88.in0                2  
+	  5               ('SW_22.out4', 'in3', 5)                               out4                   INPUT_A.out6     op93.in0                3  
+	  5               ('SW_22.out4', 'in3', 5)                               out4                   INPUT_A.out7     op95.in0                3  
+	inPortUsed:{'in4': True, 'in0': True, 'in3': True}
+	outPortUsed:{'out2': True, 'out3': True, 'out4': True}
+
+adgNode: SW_35
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 43              ('SW_29.out2', 'in4', 43)                               out3                     op14.out0    OUTPUT_C.in0              3  
+	 43              ('SW_29.out2', 'in4', 43)                               out3                     op30.out0    OUTPUT_C.in1              3  
+	  4               ('SW_28.out4', 'in0', 4)                               out2                   INPUT_A.out4     op73.in0                2  
+	 25           ('PE_34.Add32.out0', 'in2', 25)                            out1                     op70.out0      op72.in0                2  
+	  4               ('SW_28.out4', 'in0', 4)                               out2                   INPUT_A.out5     op75.in0                2  
+	  4               ('SW_28.out4', 'in0', 4)                               out2                   INPUT_A.out4     op89.in0                2  
+	 25           ('PE_34.Add32.out0', 'in2', 25)                            out1                     op86.out0      op88.in0                2  
+	  4               ('SW_28.out4', 'in0', 4)                               out2                   INPUT_A.out5     op91.in0                2  
+	  4               ('SW_28.out4', 'in0', 4)                               out4                   INPUT_A.out6     op109.in0               3  
+	  4               ('SW_28.out4', 'in0', 4)                               out4                   INPUT_A.out7     op111.in0               3  
+	  4               ('SW_28.out4', 'in0', 4)                               out4                   INPUT_A.out6     op125.in0               3  
+	  4               ('SW_28.out4', 'in0', 4)                               out4                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in4': True, 'in0': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out2': True, 'out1': True, 'out4': True}
+
+adgNode: SW_41
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 44              ('SW_35.out3', 'in4', 44)                               out2                     op14.out0    OUTPUT_C.in0              3  
+	 44              ('SW_35.out3', 'in4', 44)                               out2                     op30.out0    OUTPUT_C.in1              3  
+	  3               ('SW_33.out4', 'in3', 3)                               out3                   INPUT_A.out2     op101.in0               1  
+	 19              ('SW_46.out1', 'in0', 19)                               out3                     op98.out0      op100.in0               3  
+	  3               ('SW_33.out4', 'in3', 3)                               out3                   INPUT_A.out3     op103.in0               1  
+	  3               ('SW_33.out4', 'in3', 3)                               out4                   INPUT_A.out4     op105.in0               2  
+	  3               ('SW_33.out4', 'in3', 3)                               out4                   INPUT_A.out5     op107.in0               2  
+	  3               ('SW_33.out4', 'in3', 3)                               out3                   INPUT_A.out2     op117.in0               1  
+	 19              ('SW_46.out1', 'in0', 19)                               out3                    op114.out0      op116.in0               3  
+	  3               ('SW_33.out4', 'in3', 3)                               out3                   INPUT_A.out3     op119.in0               1  
+	  3               ('SW_33.out4', 'in3', 3)                               out4                   INPUT_A.out4     op121.in0               2  
+	  3               ('SW_33.out4', 'in3', 3)                               out4                   INPUT_A.out5     op123.in0               2  
+	inPortUsed:{'in4': True, 'in3': True, 'in0': True}
+	outPortUsed:{'out2': True, 'out3': True, 'out4': True}
+
+adgNode: SW_46
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 45              ('SW_41.out2', 'in4', 45)                               out3                     op14.out0    OUTPUT_C.in0              3  
+	 45              ('SW_41.out2', 'in4', 45)                               out3                     op30.out0    OUTPUT_C.in1              3  
+	 18           ('PE_45.Add32.out0', 'in2', 18)                            out1                     op98.out0      op100.in0               3  
+	 18           ('PE_45.Add32.out0', 'in2', 18)                            out1                    op114.out0      op116.in0               3  
+	inPortUsed:{'in4': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out1': True}
+
+adgNode: SW_53
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 46              ('SW_46.out3', 'in2', 46)                               out2                     op14.out0    OUTPUT_C.in0              3  
+	 46              ('SW_46.out3', 'in2', 46)                               out2                     op30.out0    OUTPUT_C.in1              3  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out2': True}
+
+adgNode: PE_19
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  3          [('in0', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out0     op33.in0      Mul32        
+	                                                                        reg_0                    B_0_2.out0      op33.in0      reg_0        
+	  8          [('reg_4', 'in1'), ('in0', 'in0')]                       ['reg_5']                   op33.out0      op32.in0      Add32        
+	  3          [('in0', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out1     op35.in0      Mul32        
+	                                                                        reg_1                    B_1_2.out0      op35.in0      reg_1        
+	 13         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op32.out0      op34.in0      Add32     1  
+	  3          [('in0', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out0     op49.in0      Mul32        
+	                                                                        reg_2                    B_0_3.out0      op49.in0      reg_2        
+	  8          [('reg_7', 'in1'), ('in0', 'in0')]                       ['reg_8']                   op49.out0      op48.in0      Add32        
+	  3          [('in0', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out1     op51.in0      Mul32        
+	                                                                        reg_3                    B_1_3.out0      op51.in0      reg_3        
+	 13         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op48.out0      op50.in0      Add32     1  
+	inPortUsed:{'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_2
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_60.out1', 'in4', 0)                             out0                   INPUT_C.out2     op32.in0                1  
+	               ('OutPort_60.out1', 'in4', 0)                             out0                   INPUT_C.out3     op48.in0                1  
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out0': True}
+
+adgNode: PE_21
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out2     op37.in0      Mul32     1  
+	                                                                        reg_0                    B_2_2.out0      op37.in0      reg_0        
+	 17          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op34.out0      op36.in0      Add32     1  
+	  4          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out3     op39.in0      Mul32     1  
+	                                                                        reg_1                    B_3_2.out0      op39.in0      reg_1        
+	 22         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op36.out0      op38.in0      Add32     1  
+	  4          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out2     op53.in0      Mul32     1  
+	                                                                        reg_2                    B_2_3.out0      op53.in0      reg_2        
+	 17          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op50.out0      op52.in0      Add32     1  
+	  4          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out3     op55.in0      Mul32     1  
+	                                                                        reg_3                    B_3_3.out0      op55.in0      reg_3        
+	 22         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op52.out0      op54.in0      Add32     1  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_23
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out4     op41.in0      Mul32     2  
+	                                                                        reg_0                    B_4_2.out0      op41.in0      reg_0        
+	 26          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op38.out0      op40.in0      Add32     1  
+	  6          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out5     op43.in0      Mul32     2  
+	                                                                        reg_1                    B_5_2.out0      op43.in0      reg_1        
+	 31         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op40.out0      op42.in0      Add32     2  
+	  6          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out4     op57.in0      Mul32     2  
+	                                                                        reg_2                    B_4_3.out0      op57.in0      reg_2        
+	 26          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op54.out0      op56.in0      Add32     1  
+	  6          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out5     op59.in0      Mul32     2  
+	                                                                        reg_3                    B_5_3.out0      op59.in0      reg_3        
+	 31         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op56.out0      op58.in0      Add32     2  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_25
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  8          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out6     op45.in0      Mul32     3  
+	                                                                        reg_0                    B_6_2.out0      op45.in0      reg_0        
+	 35          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op42.out0      op44.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out7     op47.in0      Mul32     3  
+	                                                                        reg_1                    B_7_2.out0      op47.in0      reg_1        
+	 40         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                   op44.out0      op46.in0      Add32     3  
+	  8          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out6     op61.in0      Mul32     3  
+	                                                                        reg_2                    B_6_3.out0      op61.in0      reg_2        
+	 35          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op58.out0      op60.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out7     op63.in0      Mul32     3  
+	                                                                        reg_3                    B_7_3.out0      op63.in0      reg_3        
+	 40         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                   op60.out0      op62.in0      Add32     3  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_30
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 41           ('PE_25.Add32.out0', 'in2', 41)                            out2                     op46.out0    OUTPUT_C.in2              3  
+	 41           ('PE_25.Add32.out0', 'in2', 41)                            out2                     op62.out0    OUTPUT_C.in3              3  
+	 35              ('SW_37.out1', 'in0', 35)                               out3                     op74.out0      op76.in0                2  
+	 35              ('SW_37.out1', 'in0', 35)                               out3                     op90.out0      op92.in0                2  
+	inPortUsed:{'in2': True, 'in0': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: SW_37
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 42              ('SW_30.out2', 'in4', 42)                               out3                     op46.out0    OUTPUT_C.in2              3  
+	 42              ('SW_30.out2', 'in4', 42)                               out3                     op62.out0    OUTPUT_C.in3              3  
+	  6               ('SW_29.out4', 'in0', 6)                               out2                   INPUT_A.out6     op77.in0                3  
+	 34           ('PE_36.Add32.out0', 'in2', 34)                            out1                     op74.out0      op76.in0                2  
+	  6               ('SW_29.out4', 'in0', 6)                               out2                   INPUT_A.out7     op79.in0                3  
+	  6               ('SW_29.out4', 'in0', 6)                               out2                   INPUT_A.out6     op93.in0                3  
+	 34           ('PE_36.Add32.out0', 'in2', 34)                            out1                     op90.out0      op92.in0                2  
+	  6               ('SW_29.out4', 'in0', 6)                               out2                   INPUT_A.out7     op95.in0                3  
+	inPortUsed:{'in4': True, 'in0': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out2': True, 'out1': True}
+
+adgNode: SW_42
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 43              ('SW_37.out3', 'in4', 43)                               out2                     op46.out0    OUTPUT_C.in2              3  
+	 43              ('SW_37.out3', 'in4', 43)                               out2                     op62.out0    OUTPUT_C.in3              3  
+	 28              ('SW_48.out1', 'in0', 28)                               out3                    op102.out0      op104.in0               3  
+	  5               ('SW_35.out4', 'in3', 5)                               out4                   INPUT_A.out6     op109.in0               3  
+	  5               ('SW_35.out4', 'in3', 5)                               out4                   INPUT_A.out7     op111.in0               3  
+	 28              ('SW_48.out1', 'in0', 28)                               out3                    op118.out0      op120.in0               3  
+	  5               ('SW_35.out4', 'in3', 5)                               out4                   INPUT_A.out6     op125.in0               3  
+	  5               ('SW_35.out4', 'in3', 5)                               out4                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in4': True, 'in0': True, 'in3': True}
+	outPortUsed:{'out2': True, 'out3': True, 'out4': True}
+
+adgNode: SW_48
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 44              ('SW_42.out2', 'in4', 44)                               out3                     op46.out0    OUTPUT_C.in2              3  
+	 44              ('SW_42.out2', 'in4', 44)                               out3                     op62.out0    OUTPUT_C.in3              3  
+	  4               ('SW_41.out4', 'in0', 4)                               out2                   INPUT_A.out4     op105.in0               2  
+	 27           ('PE_47.Add32.out0', 'in2', 27)                            out1                    op102.out0      op104.in0               3  
+	  4               ('SW_41.out4', 'in0', 4)                               out2                   INPUT_A.out5     op107.in0               2  
+	  4               ('SW_41.out4', 'in0', 4)                               out2                   INPUT_A.out4     op121.in0               2  
+	 27           ('PE_47.Add32.out0', 'in2', 27)                            out1                    op118.out0      op120.in0               3  
+	  4               ('SW_41.out4', 'in0', 4)                               out2                   INPUT_A.out5     op123.in0               2  
+	inPortUsed:{'in4': True, 'in0': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out2': True, 'out1': True}
+
+adgNode: SW_54
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 45              ('SW_48.out3', 'in2', 45)                               out2                     op46.out0    OUTPUT_C.in2              3  
+	 45              ('SW_48.out3', 'in2', 45)                               out2                     op62.out0    OUTPUT_C.in3              3  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out2': True}
+
+adgNode: PE_32
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  5          [('in0', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out0     op65.in0      Mul32        
+	                                                                        reg_0                    B_0_4.out0      op65.in0      reg_0        
+	 10          [('reg_4', 'in1'), ('in0', 'in0')]                       ['reg_5']                   op65.out0      op64.in0      Add32        
+	  5          [('in0', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out1     op67.in0      Mul32        
+	                                                                        reg_1                    B_1_4.out0      op67.in0      reg_1        
+	 15         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op64.out0      op66.in0      Add32     2  
+	  5          [('in0', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out0     op81.in0      Mul32        
+	                                                                        reg_2                    B_0_5.out0      op81.in0      reg_2        
+	 10          [('reg_7', 'in1'), ('in0', 'in0')]                       ['reg_8']                   op81.out0      op80.in0      Add32        
+	  5          [('in0', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out1     op83.in0      Mul32        
+	                                                                        reg_3                    B_1_5.out0      op83.in0      reg_3        
+	 15         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op80.out0      op82.in0      Add32     2  
+	inPortUsed:{'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_3
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_60.out2', 'in4', 0)                             out0                   INPUT_C.out4     op64.in0                2  
+	               ('OutPort_60.out2', 'in4', 0)                             out0                   INPUT_C.out5     op80.in0                2  
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out0': True}
+
+adgNode: PE_34
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  4          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out2     op69.in0      Mul32     1  
+	                                                                        reg_0                    B_2_4.out0      op69.in0      reg_0        
+	 19          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op66.out0      op68.in0      Add32     2  
+	  4          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out3     op71.in0      Mul32     1  
+	                                                                        reg_1                    B_3_4.out0      op71.in0      reg_1        
+	 24         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op68.out0      op70.in0      Add32     2  
+	  4          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out2     op85.in0      Mul32     1  
+	                                                                        reg_2                    B_2_5.out0      op85.in0      reg_2        
+	 19          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op82.out0      op84.in0      Add32     2  
+	  4          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out3     op87.in0      Mul32     1  
+	                                                                        reg_3                    B_3_5.out0      op87.in0      reg_3        
+	 24         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op84.out0      op86.in0      Add32     2  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_36
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out4     op73.in0      Mul32     2  
+	                                                                        reg_0                    B_4_4.out0      op73.in0      reg_0        
+	 28          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op70.out0      op72.in0      Add32     2  
+	  6          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out5     op75.in0      Mul32     2  
+	                                                                        reg_1                    B_5_4.out0      op75.in0      reg_1        
+	 33         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op72.out0      op74.in0      Add32     2  
+	  6          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out4     op89.in0      Mul32     2  
+	                                                                        reg_2                    B_4_5.out0      op89.in0      reg_2        
+	 28          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op86.out0      op88.in0      Add32     2  
+	  6          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out5     op91.in0      Mul32     2  
+	                                                                        reg_3                    B_5_5.out0      op91.in0      reg_3        
+	 33         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                   op88.out0      op90.in0      Add32     2  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_38
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  8          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out6     op77.in0      Mul32     3  
+	                                                                        reg_0                    B_6_4.out0      op77.in0      reg_0        
+	 37          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op74.out0      op76.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out7     op79.in0      Mul32     3  
+	                                                                        reg_1                    B_7_4.out0      op79.in0      reg_1        
+	 42         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                   op76.out0      op78.in0      Add32     3  
+	  8          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out6     op93.in0      Mul32     3  
+	                                                                        reg_2                    B_6_5.out0      op93.in0      reg_2        
+	 37          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                   op90.out0      op92.in0      Add32     2  
+	  8          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out7     op95.in0      Mul32     3  
+	                                                                        reg_3                    B_7_5.out0      op95.in0      reg_3        
+	 42         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                   op92.out0      op94.in0      Add32     3  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_43
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 43           ('PE_38.Add32.out0', 'in2', 43)                            out2                     op78.out0    OUTPUT_C.in4              3  
+	 43           ('PE_38.Add32.out0', 'in2', 43)                            out2                     op94.out0    OUTPUT_C.in5              3  
+	 37              ('SW_50.out1', 'in0', 37)                               out3                    op106.out0      op108.in0               3  
+	 37              ('SW_50.out1', 'in0', 37)                               out3                    op122.out0      op124.in0               3  
+	inPortUsed:{'in2': True, 'in0': True}
+	outPortUsed:{'out2': True, 'out3': True}
+
+adgNode: SW_50
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 44              ('SW_43.out2', 'in4', 44)                               out3                     op78.out0    OUTPUT_C.in4              3  
+	 44              ('SW_43.out2', 'in4', 44)                               out3                     op94.out0    OUTPUT_C.in5              3  
+	  6               ('SW_42.out4', 'in0', 6)                               out2                   INPUT_A.out6     op109.in0               3  
+	 36           ('PE_49.Add32.out0', 'in2', 36)                            out1                    op106.out0      op108.in0               3  
+	  6               ('SW_42.out4', 'in0', 6)                               out2                   INPUT_A.out7     op111.in0               3  
+	  6               ('SW_42.out4', 'in0', 6)                               out2                   INPUT_A.out6     op125.in0               3  
+	 36           ('PE_49.Add32.out0', 'in2', 36)                            out1                    op122.out0      op124.in0               3  
+	  6               ('SW_42.out4', 'in0', 6)                               out2                   INPUT_A.out7     op127.in0               3  
+	inPortUsed:{'in4': True, 'in0': True, 'in2': True}
+	outPortUsed:{'out3': True, 'out2': True, 'out1': True}
+
+adgNode: SW_55
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 45              ('SW_50.out3', 'in2', 45)                               out2                     op78.out0    OUTPUT_C.in4              3  
+	 45              ('SW_50.out3', 'in2', 45)                               out2                     op94.out0    OUTPUT_C.in5              3  
+	inPortUsed:{'in2': True}
+	outPortUsed:{'out2': True}
+
+adgNode: PE_45
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  7          [('in0', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out0     op97.in0      Mul32        
+	                                                                        reg_0                    B_0_6.out0      op97.in0      reg_0        
+	 12          [('reg_4', 'in1'), ('in0', 'in0')]                       ['reg_5']                   op97.out0      op96.in0      Add32        
+	  7          [('in0', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out1     op99.in0      Mul32        
+	                                                                        reg_1                    B_1_6.out0      op99.in0      reg_1        
+	 17         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                   op96.out0      op98.in0      Add32     3  
+	  7          [('in0', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out0     op113.in0     Mul32        
+	                                                                        reg_2                    B_0_7.out0      op113.in0     reg_2        
+	 12          [('reg_7', 'in1'), ('in0', 'in0')]                       ['reg_8']                  op113.out0      op112.in0     Add32        
+	  7          [('in0', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out1     op115.in0     Mul32        
+	                                                                        reg_3                    B_1_7.out0      op115.in0     reg_3        
+	 17         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                  op112.out0      op114.in0     Add32     3  
+	inPortUsed:{'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_4
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	               ('OutPort_60.out3', 'in4', 0)                             out0                   INPUT_C.out6     op96.in0                3  
+	               ('OutPort_60.out3', 'in4', 0)                             out0                   INPUT_C.out7     op112.in0               3  
+	inPortUsed:{'in4': True}
+	outPortUsed:{'out0': True}
+
+adgNode: PE_47
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  5          [('in0', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out2     op101.in0     Mul32     1  
+	                                                                        reg_0                    B_2_6.out0      op101.in0     reg_0        
+	 21          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                   op98.out0      op100.in0     Add32     3  
+	  5          [('in0', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out3     op103.in0     Mul32     1  
+	                                                                        reg_1                    B_3_6.out0      op103.in0     reg_1        
+	 26         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                  op100.out0      op102.in0     Add32     3  
+	  5          [('in0', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out2     op117.in0     Mul32     1  
+	                                                                        reg_2                    B_2_7.out0      op117.in0     reg_2        
+	 21          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                  op114.out0      op116.in0     Add32     3  
+	  5          [('in0', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out3     op119.in0     Mul32     1  
+	                                                                        reg_3                    B_3_7.out0      op119.in0     reg_3        
+	 26         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                  op116.out0      op118.in0     Add32     3  
+	inPortUsed:{'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_49
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  6          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out4     op105.in0     Mul32     2  
+	                                                                        reg_0                    B_4_6.out0      op105.in0     reg_0        
+	 30          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                  op102.out0      op104.in0     Add32     3  
+	  6          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out5     op107.in0     Mul32     2  
+	                                                                        reg_1                    B_5_6.out0      op107.in0     reg_1        
+	 35         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out0']                  op104.out0      op106.in0     Add32     3  
+	  6          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out4     op121.in0     Mul32     2  
+	                                                                        reg_2                    B_4_7.out0      op121.in0     reg_2        
+	 30          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                  op118.out0      op120.in0     Add32     3  
+	  6          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out5     op123.in0     Mul32     2  
+	                                                                        reg_3                    B_5_7.out0      op123.in0     reg_3        
+	 35         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out0']                  op120.out0      op122.in0     Add32     3  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out0': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: PE_51
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	  8          [('in1', 'in0'), ('reg_0', 'in1')]                       ['reg_4']                 INPUT_A.out6     op109.in0     Mul32     3  
+	                                                                        reg_0                    B_6_6.out0      op109.in0     reg_0        
+	 39          [('in0', 'in0'), ('reg_4', 'in1')]                       ['reg_5']                  op106.out0      op108.in0     Add32     3  
+	  8          [('in1', 'in0'), ('reg_1', 'in1')]                       ['reg_6']                 INPUT_A.out7     op111.in0     Mul32     3  
+	                                                                        reg_1                    B_7_6.out0      op111.in0     reg_1        
+	 44         [('reg_5', 'in0'), ('reg_6', 'in1')]                       ['out1']                  op108.out0      op110.in0     Add32     3  
+	  8          [('in1', 'in0'), ('reg_2', 'in1')]                       ['reg_7']                 INPUT_A.out6     op125.in0     Mul32     3  
+	                                                                        reg_2                    B_6_7.out0      op125.in0     reg_2        
+	 39          [('in0', 'in0'), ('reg_7', 'in1')]                       ['reg_8']                  op122.out0      op124.in0     Add32     3  
+	  8          [('in1', 'in0'), ('reg_3', 'in1')]                       ['reg_9']                 INPUT_A.out7     op127.in0     Mul32     3  
+	                                                                        reg_3                    B_7_7.out0      op127.in0     reg_3        
+	 44         [('reg_8', 'in0'), ('reg_9', 'in1')]                       ['out1']                  op124.out0      op126.in0     Add32     3  
+	inPortUsed:{'in1': True, 'in0': True, 'reg_4': True, 'reg_5': True, 'reg_6': True, 'reg_7': True, 'reg_8': True, 'reg_9': True}
+	outPortUsed:{'reg_0': True, 'reg_1': True, 'out1': True, 'reg_2': True, 'reg_3': True}
+
+adgNode: SW_56
+edgeInfo
+	time                      srcport                                      dstPort                  edge fr      edge to       operator    logic_time
+	 45           ('PE_51.Add32.out0', 'in0', 45)                            out2                    op110.out0    OUTPUT_C.in6              3  
+	 45           ('PE_51.Add32.out0', 'in0', 45)                            out2                    op126.out0    OUTPUT_C.in7              3  
+	inPortUsed:{'in0': True}
+	outPortUsed:{'out2': True}
+
+{'preLoad': 34, 'compute': 47}

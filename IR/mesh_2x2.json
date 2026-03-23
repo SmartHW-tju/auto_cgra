@@ -1,0 +1,749 @@
+{
+  "ubAddrBits" : 18,
+  "cfg_buff_size" : 1024,
+  "ubMaskBits" : 8,
+  "hasIn2" : true,
+  "name" : "fullmesh",
+  "aff_config_data_width" : 64,
+  "In2" : 18,
+  "Out1AddrGen_rd" : 24,
+  "identifier" : [ "id", "nodeType" ],
+  "In2Port" : 2,
+  "Out1AddrGen_wr" : 25,
+  "mem_data_width" : 512,
+  "configure" : "Config_512_Mem_64_Data_64_AffCfg_8_UB_64_ComCfg",
+  "hasIn1" : true,
+  "Out1" : 20,
+  "numCol" : 7,
+  "In1" : 17,
+  "In1Port" : 2,
+  "links" : [ {
+    "source_out_idx" : 0,
+    "source" : [ 3, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 1, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 5, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 1, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 5, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 2, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 7, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 2, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 8, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 3, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 1, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 3, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 1, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 4, "processing element" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 3, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 4, "processing element" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 1, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 5, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 8, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 5, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 4, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 5, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 9, "switch" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 5, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 2, "switch" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 5, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 2, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 6, "processing element" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 5, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 6, "processing element" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 2, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 7, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 9, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 7, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 6, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 7, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 10, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 8, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 12, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 8, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 4, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 8, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 3, "switch" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 8, "switch" ]
+  }, {
+    "source_out_idx" : 3,
+    "source" : [ 5, "switch" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 8, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 12, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 9, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 14, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 9, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 6, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 9, "switch" ]
+  }, {
+    "source_out_idx" : 4,
+    "source" : [ 5, "switch" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 9, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 7, "switch" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 9, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 15, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 10, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 8, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 10, "switch" ]
+  }, {
+    "source_out_idx" : 3,
+    "source" : [ 8, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 11, "processing element" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 10, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 11, "processing element" ]
+  }, {
+    "source_out_idx" : 4,
+    "source" : [ 8, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 12, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 15, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 12, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 11, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 12, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 16, "switch" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 12, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 9, "switch" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 12, "switch" ]
+  }, {
+    "source_out_idx" : 3,
+    "source" : [ 9, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 13, "processing element" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 12, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 13, "processing element" ]
+  }, {
+    "source_out_idx" : 4,
+    "source" : [ 9, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 14, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 16, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 14, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 13, "processing element" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 14, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 11, "processing element" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 15, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 10, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 15, "switch" ]
+  }, {
+    "source_out_idx" : 3,
+    "source" : [ 12, "switch" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 15, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 13, "processing element" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 16, "switch" ]
+  }, {
+    "source_out_idx" : 4,
+    "source" : [ 12, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 16, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 14, "switch" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 16, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 18, "input port" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 3, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 18, "input port" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 10, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 17, "input port" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 1, "switch" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 19, "input port" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 1, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 15, "switch" ],
+    "sink_in_idx" : 0,
+    "sink" : [ 20, "output port" ]
+  }, {
+    "source_out_idx" : 0,
+    "source" : [ 20, "output port" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 1, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 17, "input port" ],
+    "sink_in_idx" : 2,
+    "sink" : [ 2, "switch" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 19, "input port" ],
+    "sink_in_idx" : 3,
+    "sink" : [ 2, "switch" ]
+  }, {
+    "source_out_idx" : 2,
+    "source" : [ 16, "switch" ],
+    "sink_in_idx" : 1,
+    "sink" : [ 20, "output port" ]
+  }, {
+    "source_out_idx" : 1,
+    "source" : [ 20, "output port" ],
+    "sink_in_idx" : 4,
+    "sink" : [ 2, "switch" ]
+  } ],
+  "In1AddrGen" : 21,
+  "numRow" : 7,
+  "nodes" : [ {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 2,
+    "output_nodes" : [ [ 3, "switch" ], [ 4, "processing element" ], [ 5, "switch" ] ],
+    "row_idx" : 1,
+    "id" : 1,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 3, "switch" ], [ 5, "switch" ], [ 17, "input port" ], [ 19, "input port" ], [ 20, "output port" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 4,
+    "output_nodes" : [ [ 5, "switch" ], [ 6, "processing element" ], [ 7, "switch" ] ],
+    "row_idx" : 1,
+    "id" : 2,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 5, "switch" ], [ 7, "switch" ], [ 17, "input port" ], [ 19, "input port" ], [ 20, "output port" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 1,
+    "output_nodes" : [ [ 1, "switch" ], [ 4, "processing element" ], [ 8, "switch" ] ],
+    "row_idx" : 2,
+    "id" : 3,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 8, "switch" ], [ 1, "switch" ], [ 18, "input port" ] ]
+  }, {
+    "operation_latency" : [ 1, 2, 3, 1, 1 ],
+    "num_node" : 25,
+    "operations" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_read_latency" : 3,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 2,
+    "col_idx" : 2,
+    "operation_operands" : [ 1, 2, 2, 2, 2 ],
+    "output_nodes" : [ [ 5, "switch" ], [ 8, "switch" ] ],
+    "row_idx" : 2,
+    "max_delay" : 4,
+    "id" : 4,
+    "data_width" : 64,
+    "nodeType" : "processing element",
+    "granularity" : 8,
+    "config_width" : 64,
+    "instructions" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_file_size" : 16,
+    "input_nodes" : [ [ 1, "switch" ], [ 3, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 5,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 3,
+    "output_nodes" : [ [ 1, "switch" ], [ 2, "switch" ], [ 6, "processing element" ], [ 8, "switch" ], [ 9, "switch" ] ],
+    "row_idx" : 2,
+    "id" : 5,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 1, "switch" ], [ 8, "switch" ], [ 4, "processing element" ], [ 9, "switch" ], [ 2, "switch" ] ]
+  }, {
+    "operation_latency" : [ 1, 2, 3, 1, 1 ],
+    "num_node" : 25,
+    "operations" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_read_latency" : 3,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 2,
+    "col_idx" : 4,
+    "operation_operands" : [ 1, 2, 2, 2, 2 ],
+    "output_nodes" : [ [ 7, "switch" ], [ 9, "switch" ] ],
+    "row_idx" : 2,
+    "max_delay" : 4,
+    "id" : 6,
+    "data_width" : 64,
+    "nodeType" : "processing element",
+    "granularity" : 8,
+    "config_width" : 64,
+    "instructions" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_file_size" : 16,
+    "input_nodes" : [ [ 2, "switch" ], [ 5, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 5,
+    "output_nodes" : [ [ 2, "switch" ], [ 9, "switch" ] ],
+    "row_idx" : 2,
+    "id" : 7,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 2, "switch" ], [ 9, "switch" ], [ 6, "processing element" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 5,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 2,
+    "output_nodes" : [ [ 3, "switch" ], [ 5, "switch" ], [ 10, "switch" ], [ 11, "processing element" ], [ 12, "switch" ] ],
+    "row_idx" : 3,
+    "id" : 8,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 10, "switch" ], [ 12, "switch" ], [ 4, "processing element" ], [ 3, "switch" ], [ 5, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 5,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 4,
+    "output_nodes" : [ [ 5, "switch" ], [ 7, "switch" ], [ 12, "switch" ], [ 13, "processing element" ], [ 14, "switch" ] ],
+    "row_idx" : 3,
+    "id" : 9,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 12, "switch" ], [ 14, "switch" ], [ 6, "processing element" ], [ 5, "switch" ], [ 7, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 1,
+    "output_nodes" : [ [ 8, "switch" ], [ 11, "processing element" ], [ 15, "switch" ] ],
+    "row_idx" : 4,
+    "id" : 10,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 15, "switch" ], [ 8, "switch" ], [ 18, "input port" ] ]
+  }, {
+    "operation_latency" : [ 1, 2, 3, 1, 1 ],
+    "num_node" : 25,
+    "operations" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_read_latency" : 3,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 2,
+    "col_idx" : 2,
+    "operation_operands" : [ 1, 2, 2, 2, 2 ],
+    "output_nodes" : [ [ 12, "switch" ], [ 15, "switch" ] ],
+    "row_idx" : 4,
+    "max_delay" : 4,
+    "id" : 11,
+    "data_width" : 64,
+    "nodeType" : "processing element",
+    "granularity" : 8,
+    "config_width" : 64,
+    "instructions" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_file_size" : 16,
+    "input_nodes" : [ [ 8, "switch" ], [ 10, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 5,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 5,
+    "col_idx" : 3,
+    "output_nodes" : [ [ 8, "switch" ], [ 9, "switch" ], [ 13, "processing element" ], [ 15, "switch" ], [ 16, "switch" ] ],
+    "row_idx" : 4,
+    "id" : 12,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 8, "switch" ], [ 15, "switch" ], [ 11, "processing element" ], [ 16, "switch" ], [ 9, "switch" ] ]
+  }, {
+    "operation_latency" : [ 1, 2, 3, 1, 1 ],
+    "num_node" : 25,
+    "operations" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_read_latency" : 3,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 2,
+    "col_idx" : 4,
+    "operation_operands" : [ 1, 2, 2, 2, 2 ],
+    "output_nodes" : [ [ 14, "switch" ], [ 16, "switch" ] ],
+    "row_idx" : 4,
+    "max_delay" : 4,
+    "id" : 13,
+    "data_width" : 64,
+    "nodeType" : "processing element",
+    "granularity" : 8,
+    "config_width" : 64,
+    "instructions" : [ "Pass", "Add32x2", "Mul32x2", "Add32", "Mul32" ],
+    "register_file_size" : 16,
+    "input_nodes" : [ [ 9, "switch" ], [ 12, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 2,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 5,
+    "output_nodes" : [ [ 9, "switch" ], [ 16, "switch" ] ],
+    "row_idx" : 4,
+    "id" : 14,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 9, "switch" ], [ 16, "switch" ], [ 13, "processing element" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 2,
+    "output_nodes" : [ [ 10, "switch" ], [ 12, "switch" ], [ 20, "output port" ] ],
+    "row_idx" : 5,
+    "id" : 15,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 11, "processing element" ], [ 10, "switch" ], [ 12, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 3,
+    "flow_control" : true,
+    "max_util" : 16,
+    "num_input" : 3,
+    "col_idx" : 4,
+    "output_nodes" : [ [ 12, "switch" ], [ 14, "switch" ], [ 20, "output port" ] ],
+    "row_idx" : 5,
+    "id" : 16,
+    "data_width" : 64,
+    "nodeType" : "switch",
+    "granularity" : 8,
+    "config_width" : 64,
+    "input_nodes" : [ [ 13, "processing element" ], [ 12, "switch" ], [ 14, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_output" : 2,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "col_idx" : 3,
+    "output_nodes" : [ [ 1, "switch" ], [ 2, "switch" ] ],
+    "row_idx" : 0,
+    "config_type_width" : 3,
+    "port_sel_addr_width" : 4,
+    "cyc_int_bit" : 8,
+    "id" : 17,
+    "fetch_addr_width" : 1,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "input port",
+    "config_width" : 64,
+    "height_addr_width" : 3,
+    "rd_wr_addr_width" : 4,
+    "mem_height" : 8
+  }, {
+    "num_node" : 25,
+    "num_output" : 2,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "col_idx" : 0,
+    "output_nodes" : [ [ 3, "switch" ], [ 10, "switch" ] ],
+    "row_idx" : 3,
+    "config_type_width" : 3,
+    "port_sel_addr_width" : 4,
+    "cyc_int_bit" : 8,
+    "id" : 18,
+    "fetch_addr_width" : 1,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "input port",
+    "config_width" : 64,
+    "height_addr_width" : 3,
+    "rd_wr_addr_width" : 4,
+    "mem_height" : 8
+  }, {
+    "num_node" : 25,
+    "num_output" : 2,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "col_idx" : 4,
+    "output_nodes" : [ [ 1, "switch" ], [ 2, "switch" ] ],
+    "row_idx" : 0,
+    "config_type_width" : 3,
+    "port_sel_addr_width" : 4,
+    "cyc_int_bit" : 8,
+    "id" : 19,
+    "fetch_addr_width" : 1,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "input port",
+    "config_width" : 64,
+    "height_addr_width" : 3,
+    "rd_wr_addr_width" : 4,
+    "mem_height" : 8
+  }, {
+    "num_node" : 25,
+    "num_ports" : 2,
+    "num_output" : 2,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 2,
+    "col_idx" : 3,
+    "output_nodes" : [ [ 1, "switch" ], [ 2, "switch" ] ],
+    "row_idx" : 6,
+    "config_type_width" : 4,
+    "port_sel_addr_width" : 4,
+    "cyc_int_bit" : 8,
+    "id" : 20,
+    "fetch_addr_width" : 1,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "output port",
+    "config_width" : 64,
+    "height_addr_width" : 3,
+    "rd_wr_addr_width" : 4,
+    "mem_height" : 8,
+    "input_nodes" : [ [ 15, "switch" ], [ 16, "switch" ] ]
+  }, {
+    "num_node" : 25,
+    "num_ports" : 0,
+    "num_output" : 0,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "cyc_int_bit" : 8,
+    "id" : 21,
+    "addr_width" : 18,
+    "correlative" : 17,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "inpAddrGen",
+    "config_width" : 64
+  }, {
+    "num_node" : 25,
+    "num_ports" : 0,
+    "num_output" : 0,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "cyc_int_bit" : 8,
+    "id" : 22,
+    "addr_width" : 18,
+    "correlative" : 18,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "inpAddrGen",
+    "config_width" : 64
+  }, {
+    "num_node" : 25,
+    "num_ports" : 0,
+    "num_output" : 0,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "cyc_int_bit" : 8,
+    "id" : 23,
+    "addr_width" : 18,
+    "correlative" : 19,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "inpAddrGen",
+    "config_width" : 64
+  }, {
+    "num_node" : 25,
+    "num_ports" : "N/A",
+    "num_output" : 0,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "cyc_int_bit" : 8,
+    "id" : 24,
+    "addr_width" : 18,
+    "correlative" : 20,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "outAddrGen_rd",
+    "config_width" : 64
+  }, {
+    "num_node" : 25,
+    "num_ports" : "N/A",
+    "num_output" : 0,
+    "max_dim" : 6,
+    "mask_bits" : 8,
+    "num_input" : 0,
+    "cyc_int_bit" : 8,
+    "id" : 25,
+    "addr_width" : 18,
+    "correlative" : 20,
+    "cyc_decimal_bit" : 3,
+    "nodeType" : "outAddrGen_wr",
+    "config_width" : 64
+  } ],
+  "hasIn4" : false,
+  "comp_data_width" : 64,
+  "hasOut1" : true,
+  "granularity" : 8,
+  "comp_config_data_width" : 64,
+  "target" : "Xilinx",
+  "module_type" : "rsat.top.XilinxCGRAFabric",
+  "Out1Port" : 2,
+  "In2AddrGen" : 22,
+  "In3" : 19,
+  "inst_buff_size" : 1024,
+  "hasIn3" : true,
+  "In3Port" : 2,
+  "In3AddrGen" : 23,
+  "data_buff_size" : 1024
+}

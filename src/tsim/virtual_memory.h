@@ -1,0 +1,127 @@
+/*!
+ * \file virtual_memory.h
+ * \brief The virtual memory manager for device simulation
+ */
+
+#ifndef RSAT_VMEM_H_
+#define RSAT_VMEM_H_
+
+#include <cstdint>
+#include <type_traits>
+#include <mutex>
+#include <vector>
+#include <map>
+#include <unordered_map>
+#include <memory>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <rsat/hw_spec_const.h>
+#include <rsat/driver.h>
+
+enum VMemCopyType {
+  kVirtualMemCopyFromHost = 0,
+  kVirtualMemCopyToHost = 1
+};
+
+
+namespace rsat {
+namespace vmem {
+
+/*!
+ * \brief DRAM memory manager
+ *  Implements simple paging to allow physical address translation.
+ */
+class VirtualMemoryManager {
+ public:
+  /*!
+   * \brief Get virtual address given physical address.
+   * \param phy_addr The simulator phyiscal address.
+   * \return The true virtual address;
+   */
+  void* GetAddr(uint64_t phy_addr);
+  /*!
+   * \brief Get physical address
+   * \param buf The virtual address.
+   * \return The true physical address;
+   */
+  rsat_phy_addr_t GetPhyAddr(void* buf);
+  /*!
+   * \brief Allocate memory from manager
+   * \param size The size of memory
+   * \return The virtual address
+   */
+  void* Alloc(size_t size);
+  /*!
+   * \brief Free the memory.
+   * \param size The size of memory
+   * \return The virtual address
+   */
+  void Free(void* data);
+  /*!
+   * \brief Copy from the host memory to device memory (virtual).
+   * \param dst The device memory address (virtual)
+   * \param src The host memory address
+   * \param size The size of memory
+   */
+  void MemCopyFromHost(void* dst, const void * src, size_t size);
+  /*!
+   * \brief Copy from the device memory (virtual) to host memory.
+   * \param dst The host memory address
+   * \param src The device memory address (virtual)
+   * \param size The size of memory
+   */
+  void MemCopyToHost(void* dst, const void * src, size_t size);
+  static VirtualMemoryManager* Global();
+
+
+  /*!
+   * \brief write data that storedin the device memory (virtual) to the filemame.
+   * \param filename The path of file
+   */
+ void WriteVirtualMemoryToFile();
+ void ReadDataFromFile();
+
+  std::string tempDirPath_;
+
+  std::string datafileName_;
+
+ private:
+  // The bits in page table
+  static constexpr rsat_phy_addr_t kPageBits = RSAT_PAGE_BITS;
+  // page size, also the maximum allocable size 16 K
+  static constexpr rsat_phy_addr_t kPageSize = RSAT_PAGE_BYTES;
+  /*! \brief A page in the DRAM */
+  struct Page {
+    /*! \brief Data Type */
+    using DType = typename std::aligned_storage<kPageSize, 256>::type;
+    /*! \brief Start location in page table */
+    size_t ptable_begin;
+    /*! \brief The total number of pages */
+    size_t num_pages;
+    /*! \brief Data */
+    DType* data{nullptr};
+    // construct a new page
+    explicit Page(size_t ptable_begin, size_t num_pages)
+        : ptable_begin(ptable_begin), num_pages(num_pages) {
+      data = new DType[num_pages];
+    }
+    ~Page() {
+      delete [] data;
+    }
+  };
+  // Internal lock
+  std::mutex mutex_;
+  // Physical address -> page
+  std::vector<Page*> ptable_;
+  // virtual addres -> page
+  std::unordered_map<void*, std::unique_ptr<Page> > pmap_;
+  // Free map
+  std::multimap<size_t, Page*> free_map_;
+};
+
+
+}  // namespace vmem
+}  // namespace rsat
+
+#endif  // RSAT_VMEM_VIRTUAL_MEMORY_H_

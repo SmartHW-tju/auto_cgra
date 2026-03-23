@@ -1,0 +1,349 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#f46049", "id": 6, "label": "PE 6", "shape": "square", "size": 25, "title": "Processing element\n6\n"}, {"color": "#f46049", "id": 8, "label": "PE 8", "shape": "square", "size": 25, "title": "Processing element\n8\n"}, {"color": "#f46049", "id": 10, "label": "PE 10", "shape": "square", "size": 25, "title": "Processing element\n10\n"}, {"color": "#f46049", "id": 12, "label": "PE 12", "shape": "square", "size": 25, "title": "Processing element\n12\n"}, {"color": "#f46049", "id": 19, "label": "PE 19", "shape": "square", "size": 25, "title": "Processing element\n19\n"}, {"color": "#f46049", "id": 21, "label": "PE 21", "shape": "square", "size": 25, "title": "Processing element\n21\n"}, {"color": "#f46049", "id": 23, "label": "PE 23", "shape": "square", "size": 25, "title": "Processing element\n23\n"}, {"color": "#f46049", "id": 25, "label": "PE 25", "shape": "square", "size": 25, "title": "Processing element\n25\n"}, {"color": "#f46049", "id": 32, "label": "PE 32", "shape": "square", "size": 25, "title": "Processing element\n32\n"}, {"color": "#f46049", "id": 34, "label": "PE 34", "shape": "square", "size": 25, "title": "Processing element\n34\n"}, {"color": "#f46049", "id": 36, "label": "PE 36", "shape": "square", "size": 25, "title": "Processing element\n36\n"}, {"color": "#f46049", "id": 38, "label": "PE 38", "shape": "square", "size": 25, "title": "Processing element\n38\n"}, {"color": "#f46049", "id": 45, "label": "PE 45", "shape": "square", "size": 25, "title": "Processing element\n45\n"}, {"color": "#f46049", "id": 47, "label": "PE 47", "shape": "square", "size": 25, "title": "Processing element\n47\n"}, {"color": "#f46049", "id": 49, "label": "PE 49", "shape": "square", "size": 25, "title": "Processing element\n49\n"}, {"color": "#f46049", "id": 51, "label": "PE 51", "shape": "square", "size": 25, "title": "Processing element\n51\n"}, {"color": "#ADF7B6", "id": 1, "label": "SW 1", "shape": "circle", "size": 25, "title": "Switch\n1\n"}, {"color": "#ADF7B6", "id": 2, "label": "SW 2", "shape": "circle", "size": 25, "title": "Switch\n2\n"}, {"color": "#ADF7B6", "id": 3, "label": "SW 3", "shape": "circle", "size": 25, "title": "Switch\n3\n"}, {"color": "#ADF7B6", "id": 4, "label": "SW 4", "shape": "circle", "size": 25, "title": "Switch\n4\n"}, {"color": "#ADF7B6", "id": 5, "label": "SW 5", "shape": "circle", "size": 25, "title": "Switch\n5\n"}, {"color": "#ADF7B6", "id": 7, "label": "SW 7", "shape": "circle", "size": 25, "title": "Switch\n7\n"}, {"color": "#ADF7B6", "id": 9, "label": "SW 9", "shape": "circle", "size": 25, "title": "Switch\n9\n"}, {"color": "#ADF7B6", "id": 11, "label": "SW 11", "shape": "circle", "size": 25, "title": "Switch\n11\n"}, {"color": "#ADF7B6", "id": 13, "label": "SW 13", "shape": "circle", "size": 25, "title": "Switch\n13\n"}, {"color": "#ADF7B6", "id": 14, "label": "SW 14", "shape": "circle", "size": 25, "title": "Switch\n14\n"}, {"color": "#ADF7B6", "id": 15, "label": "SW 15", "shape": "circle", "size": 25, "title": "Switch\n15\n"}, {"color": "#ADF7B6", "id": 16, "label": "SW 16", "shape": "circle", "size": 25, "title": "Switch\n16\n"}, {"color": "#ADF7B6", "id": 17, "label": "SW 17", "shape": "circle", "size": 25, "title": "Switch\n17\n"}, {"color": "#ADF7B6", "id": 18, "label": "SW 18", "shape": "circle", "size": 25, "title": "Switch\n18\n"}, {"color": "#ADF7B6", "id": 20, "label": "SW 20", "shape": "circle", "size": 25, "title": "Switch\n20\n"}, {"color": "#ADF7B6", "id": 22, "label": "SW 22", "shape": "circle", "size": 25, "title": "Switch\n22\n"}, {"color": "#ADF7B6", "id": 24, "label": "SW 24", "shape": "circle", "size": 25, "title": "Switch\n24\n"}, {"color": "#ADF7B6", "id": 26, "label": "SW 26", "shape": "circle", "size": 25, "title": "Switch\n26\n"}, {"color": "#ADF7B6", "id": 27, "label": "SW 27", "shape": "circle", "size": 25, "title": "Switch\n27\n"}, {"color": "#ADF7B6", "id": 28, "label": "SW 28", "shape": "circle", "size": 25, "title": "Switch\n28\n"}, {"color": "#ADF7B6", "id": 29, "label": "SW 29", "shape": "circle", "size": 25, "title": "Switch\n29\n"}, {"color": "#ADF7B6", "id": 30, "label": "SW 30", "shape": "circle", "size": 25, "title": "Switch\n30\n"}, {"color": "#ADF7B6", "id": 31, "label": "SW 31", "shape": "circle", "size": 25, "title": "Switch\n31\n"}, {"color": "#ADF7B6", "id": 33, "label": "SW 33", "shape": "circle", "size": 25, "title": "Switch\n33\n"}, {"color": "#ADF7B6", "id": 35, "label": "SW 35", "shape": "circle", "size": 25, "title": "Switch\n35\n"}, {"color": "#ADF7B6", "id": 37, "label": "SW 37", "shape": "circle", "size": 25, "title": "Switch\n37\n"}, {"color": "#ADF7B6", "id": 39, "label": "SW 39", "shape": "circle", "size": 25, "title": "Switch\n39\n"}, {"color": "#ADF7B6", "id": 40, "label": "SW 40", "shape": "circle", "size": 25, "title": "Switch\n40\n"}, {"color": "#ADF7B6", "id": 41, "label": "SW 41", "shape": "circle", "size": 25, "title": "Switch\n41\n"}, {"color": "#ADF7B6", "id": 42, "label": "SW 42", "shape": "circle", "size": 25, "title": "Switch\n42\n"}, {"color": "#ADF7B6", "id": 43, "label": "SW 43", "shape": "circle", "size": 25, "title": "Switch\n43\n"}, {"color": "#ADF7B6", "id": 44, "label": "SW 44", "shape": "circle", "size": 25, "title": "Switch\n44\n"}, {"color": "#ADF7B6", "id": 46, "label": "SW 46", "shape": "circle", "size": 25, "title": "Switch\n46\n"}, {"color": "#ADF7B6", "id": 48, "label": "SW 48", "shape": "circle", "size": 25, "title": "Switch\n48\n"}, {"color": "#ADF7B6", "id": 50, "label": "SW 50", "shape": "circle", "size": 25, "title": "Switch\n50\n"}, {"color": "#ADF7B6", "id": 52, "label": "SW 52", "shape": "circle", "size": 25, "title": "Switch\n52\n"}, {"color": "#ADF7B6", "id": 53, "label": "SW 53", "shape": "circle", "size": 25, "title": "Switch\n53\n"}, {"color": "#ADF7B6", "id": 54, "label": "SW 54", "shape": "circle", "size": 25, "title": "Switch\n54\n"}, {"color": "#ADF7B6", "id": 55, "label": "SW 55", "shape": "circle", "size": 25, "title": "Switch\n55\n"}, {"color": "#ADF7B6", "id": 56, "label": "SW 56", "shape": "circle", "size": 25, "title": "Switch\n56\n"}, {"color": "#D7FFF1", "id": 57, "label": "transpose 57", "shape": "square"}, {"color": "#D7FFF1", "id": 58, "label": "transpose 58", "shape": "square"}, {"color": "#9BC1BC", "id": 59, "label": "aggregator 59", "shape": "square"}, {"color": "#DAF7DC", "id": 60, "label": "Inp1 AddrGen 60", "shape": "square"}, {"color": "#DAF7DC", "id": 61, "label": "Inp2 AddrGen 61", "shape": "square"}, {"color": "#FAFF81", "id": 62, "label": "Addrgen 62", "shape": "square"}, {"color": "#FAFF81", "id": 63, "label": "Addrgen 63", "shape": "square"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 5, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 1, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 7, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 1, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 7, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 2, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 9, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 2, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 9, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 3, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 11, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 3, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 11, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 4, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 13, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 4, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 14, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 5, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 1, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 5, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 1, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 6, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 5, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 6, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 1, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 7, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 14, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 7, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 6, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 7, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 15, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 7, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 2, "label": "0-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 7, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 2, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 8, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 7, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 8, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 2, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 9, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 15, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 9, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 8, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 9, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 16, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 9, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 3, "label": "0-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 9, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 3, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 10, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 9, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 10, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 3, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 11, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 16, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 11, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 10, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 11, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 17, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 11, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 4, "label": "0-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 11, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 4, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 12, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 11, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 12, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 4, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 13, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 17, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 13, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 12, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 13, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 18, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 14, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 20, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 14, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 6, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 14, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 5, "label": "2-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 14, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 7, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 14, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 20, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 15, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 22, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 15, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 8, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 15, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 7, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 15, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 9, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 15, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 22, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 16, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 24, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 16, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 10, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 16, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 9, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 16, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 11, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 16, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 24, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 17, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 26, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 17, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 12, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 17, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 11, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 17, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 13, "label": "1-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 17, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 27, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 18, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 14, "label": "2-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 18, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 14, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 19, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 18, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 19, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 14, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 20, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 27, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 20, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 19, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 20, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 28, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 20, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 15, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 20, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 15, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 21, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 20, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 21, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 15, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 22, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 28, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 22, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 21, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 22, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 29, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 22, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 16, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 22, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 16, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 23, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 22, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 23, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 16, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 24, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 29, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 24, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 23, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 24, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 30, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 24, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 17, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 24, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 17, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 25, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 24, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 25, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 17, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 26, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 30, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 26, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 25, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 26, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 31, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 27, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 33, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 27, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 19, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 27, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 18, "label": "2-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 27, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 20, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 27, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 33, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 28, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 35, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 28, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 21, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 28, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 20, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 28, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 22, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 28, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 35, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 29, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 37, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 29, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 23, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 29, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 22, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 29, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 24, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 29, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 37, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 30, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 39, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 30, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 25, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 30, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 24, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 30, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 26, "label": "1-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 30, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 40, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 31, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 27, "label": "2-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 31, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 27, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 32, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 31, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 32, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 27, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 33, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 40, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 33, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 32, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 33, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 41, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 33, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 28, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 33, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 28, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 34, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 33, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 34, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 28, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 35, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 41, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 35, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 34, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 35, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 42, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 35, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 29, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 35, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 29, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 36, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 35, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 36, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 29, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 37, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 42, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 37, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 36, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 37, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 43, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 37, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 30, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 37, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 30, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 38, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 37, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 38, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 30, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 39, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 43, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 39, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 38, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 39, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 44, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 40, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 46, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 40, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 32, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 40, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 31, "label": "2-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 40, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 33, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 40, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 46, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 41, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 48, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 41, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 34, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 41, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 33, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 41, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 35, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 41, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 48, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 42, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 50, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 42, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 36, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 42, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 35, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 42, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 37, "label": "3-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 42, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 50, "label": "1-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 43, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 52, "label": "0-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 43, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 38, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 43, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 37, "label": "4-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 43, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 39, "label": "1-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 43, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 53, "label": "0-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 44, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 40, "label": "2-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 44, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 40, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 45, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 44, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 45, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 40, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 46, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 53, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 46, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 45, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 46, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 54, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 46, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 41, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 46, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 41, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 47, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 46, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 47, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 41, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 48, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 54, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 48, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 47, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 48, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 55, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 48, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 42, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 48, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 42, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 49, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 48, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 49, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 42, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 50, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 55, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 50, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 49, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 50, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 56, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 50, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 43, "label": "2-\u003e4", "physics": true, "smooth": {"type": "dynamic"}, "to": 50, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 43, "label": "3-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 51, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 50, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 51, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 43, "label": "4-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 52, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 56, "label": "1-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 52, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 51, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 52, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 45, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 53, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 44, "label": "2-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 53, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 46, "label": "3-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 53, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 47, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 54, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 46, "label": "4-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 54, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 48, "label": "3-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 54, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 49, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 55, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 48, "label": "4-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 55, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 50, "label": "3-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 55, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 51, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 56, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 50, "label": "4-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 56, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 52, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 56, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 58, "label": "0-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 5, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 58, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 18, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 58, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 31, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 58, "label": "3-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 44, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 57, "label": "0-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 1, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 53, "label": "2-\u003e0", "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 59, "label": "0-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 1, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 57, "label": "1-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 2, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 54, "label": "2-\u003e1", "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 59, "label": "1-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 2, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 57, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 3, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 55, "label": "2-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 59, "label": "2-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 3, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 57, "label": "3-\u003e2", "physics": true, "smooth": {"type": "dynamic"}, "to": 4, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 56, "label": "2-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 59, "label": "3-\u003e3", "physics": true, "smooth": {"type": "dynamic"}, "to": 4, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 60, "physics": true, "smooth": {"type": "dynamic"}, "to": 57, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 61, "physics": true, "smooth": {"type": "dynamic"}, "to": 58, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 62, "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}, {"arrows": "to", "color": {"color": "#000000 ", "opacity": 0.1}, "dashes": true, "from": 63, "physics": true, "smooth": {"type": "dynamic"}, "to": 59, "weight": 5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

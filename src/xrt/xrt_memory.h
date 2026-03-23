@@ -1,0 +1,84 @@
+// Copyright 2021 Xilinx Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#pragma once
+
+#include "xrt/xrt_bo.h"
+#include "xrt/xrt_device.h"
+
+
+class DeviceBuffer {
+ public:
+  DeviceBuffer(const xrt::device *handle, void *data, size_t size);
+  virtual ~DeviceBuffer() {};
+  void *get_tensor_buffer() const { return tbuf_; }
+  size_t get_size() const { return size_; }
+  uint64_t get_phys_addr() const { return phys_addr_; }
+  virtual void upload() const = 0;
+  virtual void download() const = 0;
+
+  /**
+   * @brief Invalid cache for reading Before read, it is no-op 
+   * in case get_location() returns DEVICE_ONLY or HOST_VIRT.
+   * @param The start offset address.
+   * @param The data size.
+   */
+  virtual void sync_for_read(uint64_t offset, size_t size) = 0;
+  /**
+   * @brief Flush cache for writing after write, it is no-op
+   * in case get_location() returns DEVICE_ONLY or HOST_VIRT.
+   * @param The start offset address.
+   * @param The data size.
+   */
+  virtual void sync_for_write(uint64_t offset, size_t size) = 0;
+  /**
+   * @brief copy data from source buffer.
+   * @param source buffer start address.
+   * @param data size to be copied.
+   * @param the start offset to be copied.
+   */
+  virtual void copy_from_host(const void* buf, size_t size, size_t offset) = 0;
+  /**
+   * @brief copy data to destination buffer.
+   * @param destination buffer start address.
+   * @param data size to be copied.
+   * @param the start offset to be copied.
+   */
+  virtual void copy_to_host(void* buf, size_t size, size_t offset) = 0;
+
+ protected: 
+  const xrt::device *handle_;
+  void *buf *tbuf_;
+  size_t size_;
+  uint64_t phys_addr_;
+  void *data_;
+
+ private:
+  DeviceBuffer() = delete;
+};
+
+class XrtDeviceBuffer : public DeviceBuffer {
+ public:
+  XrtDeviceBuffer(const xrt::device *handle, void *data, size_t size);
+  ~XrtDeviceBuffer();
+  void upload() const override;
+  void download() const override;
+  void sync_for_read(uint64_t offset, size_t size) override;
+  void sync_for_write(uint64_t offset, size_t size) override;
+  void copy_from_host(const void* buf, size_t size, size_t offset) override;
+  void copy_to_host(void* buf, size_t size, size_t offset) override;
+
+ private:
+  xrt::bo mem_bo_;
+};

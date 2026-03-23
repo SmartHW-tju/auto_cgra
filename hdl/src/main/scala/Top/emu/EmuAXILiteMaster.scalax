@@ -1,0 +1,191 @@
+package rsat.top.emu
+
+import chisel3._
+import chisel3.util._
+import scala.collection.mutable
+import scala.collection.mutable.ListBuffer
+
+import rsat.top.dsl.IRPrintable
+import rsat.top.util.Encoding._
+import rsat.util.config._
+import rsat.axi._
+import rsat.ctrl._
+import rsat.mem._
+import rsat.comp._
+import rsat.comp.module._
+import rsat.ctrl.bundle._
+import rsat.mem.bundle._
+import rsat.comp.bundle._
+import rsat.ctrl.bundle.me._
+import rsat.ctrl.bundle.ctrl._
+import rsat.top.config.DefaultConfig
+import chisel3.util.experimental.loadMemoryFromFile
+import firrtl.annotations.MemoryLoadFileType
+
+class EmuAXILiteMaster(implicit val p: Parameters) extends Module{
+    // add the initial property
+
+    val mp = p(CoreKey).hostParams
+	val readDelay = 2
+	val mem_depth = 19
+	val write_reg_num = 19
+
+	val addr = List(
+		"10", // inst_count
+		"20", // inst_addr
+		"24", 
+		"28", // afg_addr
+		"2c",
+		"30", // aff_addr
+		"34",
+		"38", // inp1_addr
+		"3c",
+		"40", // inp2_addr
+		"44",
+		"48", // inp3_addr
+		"4c",
+		"50", // inp4_addr
+		"54",
+		"58", // out1_addr
+		"5c",
+		"60", // out2_addr
+		"64",
+	)
+	val data = List(
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		"0", 
+		"0",
+		)
+	
+
+    val io = new AXILiteMaster(mp)
+
+	val axi_awaddr = RegInit(0.U(mp.addrBits.W))
+    val axi_awvalid = RegInit(false.B)
+	val axi_wdata = RegInit(0.U(mp.dataBits.W))
+    val axi_wvalid = RegInit(false.B)
+    val axi_wlast = RegInit(false.B)
+    val axi_bready = RegInit(false.B)
+    val axi_araddr = RegInit(0.U(mp.addrBits.W))
+    val axi_arvalid = RegInit(false.B)
+    val axi_rready = RegInit(false.B)
+
+	io.aw.valid := axi_awvalid
+	io.aw.bits.addr := axi_awaddr
+	io.w.valid := axi_wvalid
+	io.w.bits.data := axi_wdata
+	io.b.ready := axi_bready
+	io.ar.valid := axi_arvalid
+	io.ar.bits.addr := axi_araddr 
+	io.r.ready := axi_rready
+
+	val addr_bits = for(i <- 0 until mem_depth) yield {
+		BigInt(addr(i), 16).U(mp.addrBits.W)
+	}
+
+	val data_bits = for(i <- 0 until mem_depth) yield {
+		BigInt(data(i), 16).U(mp.dataBits.W)
+	}
+
+	val Host_data: Vec[UInt] = RegInit(VecInit(addr_bits.padTo(mem_depth, 0.U)))
+	val Host_addr: Vec[UInt] = RegInit(VecInit(data_bits.padTo(mem_depth, 0.U)))
+
+	val mem_data_addr = RegInit(0.U(log2Ceil(mem_depth).W))
+	val mem_addr_addr = RegInit(0.U(log2Ceil(mem_depth).W))
+
+	val write_Reg_num = RegInit(0.U(log2Ceil(write_reg_num).W))
+
+	val sIdle :: sWrite :: sActive :: sWait :: sFinished :: Nil = Enum(5)
+	val sState = RegInit(sIdle)
+
+	switch(sState){
+		is(sIdle){
+		when(io.aw.ready){
+			sState := sWrite
+			}
+		}
+		is(sWrite){
+			when(write_Reg_num === write_reg_num.U(log2Ceil(write_reg_num).W)){
+				sState := sActive
+			}
+		}
+		is(sActive){
+			when(io.aw.ready){
+				sState := sWait
+			}
+		}
+		is(sWait){
+			when(io.r.fire() & (io.r.bits.data === 2.U)){
+				sState := sFinished
+			}
+		}
+		is(sFinished){
+			sState := sIdle
+		}
+	}
+
+	when(sState === sWrite){
+		when(!axi_awvalid) {
+			axi_awvalid := ShiftRegister(true.B, readDelay, resetData = false.B, en = true.B)
+		} .elsewhen(io.aw.ready && axi_awvalid) {
+			axi_awvalid := false.B
+			mem_addr_addr := mem_addr_addr + 1.U
+			write_Reg_num := write_Reg_num + 1.U
+		} .otherwise {
+			axi_awvalid :=axi_awvalid
+		}
+		axi_awaddr := Host_addr(mem_addr_addr)
+		when(!axi_wvalid) {
+			axi_wvalid := ShiftRegister(true.B, readDelay, resetData = false.B, en = true.B)
+		} .elsewhen(io.w.fire()) {
+			axi_wvalid := false.B
+			mem_data_addr := mem_data_addr + 1.U
+		} .otherwise {
+			axi_wvalid := axi_wvalid
+		}
+		axi_wdata := Host_data(mem_data_addr)
+	}.elsewhen(sState === sActive){
+		when(!axi_awvalid) {
+			axi_awvalid := true.B
+		} .elsewhen(io.aw.ready && axi_awvalid) {
+			axi_awvalid := false.B
+		} .otherwise {
+			axi_awvalid :=axi_awvalid
+		}
+		axi_awaddr := 0.U(mp.addrBits.W)
+		axi_wdata := 1.U(mp.dataBits.W)
+	}.elsewhen(sState === sWait){
+		when(!axi_arvalid) {
+			axi_arvalid := true.B
+			axi_araddr := 0.U
+		} .elsewhen(io.ar.ready && axi_arvalid) {
+			axi_arvalid := false.B
+		} .otherwise {
+			axi_arvalid := axi_arvalid
+		}
+	}
+}
+
+object EmuAXILiteMasterDriver extends App {
+  implicit val p: Parameters = new DefaultConfig
+  (new chisel3.stage.ChiselStage).emitVerilog(new EmuAXILiteMaster)
+}

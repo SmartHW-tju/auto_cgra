@@ -1,0 +1,122 @@
+package rsat.top
+
+import chisel3._
+import chisel3.util._
+import scala.collection.mutable
+import scala.collection.mutable.ListBuffer
+
+import rsat.top.dsl.IRPrintable
+import rsat.top.util.Encoding._
+import rsat.util.config._
+import rsat.axi._
+import rsat.ctrl._
+import rsat.mem._
+import rsat.comp._
+import rsat.top.emu._
+import rsat.comp.module._
+import rsat.ctrl.bundle._
+import rsat.mem.bundle._
+import rsat.comp.bundle._
+import rsat.ctrl.bundle.me._
+import rsat.ctrl.bundle.ctrl._
+import rsat.top.config.DefaultConfig
+
+class EmuCore(prop:mutable.Map[String, Any], debug: Boolean = true)(implicit val p: Parameters) extends Module
+  with IRPrintable {
+  // add the initial property
+  apply(prop)
+
+  val ap_clk = IO(Input(Clock()))
+  val ap_rst_n = IO(Input(Bool()))
+  val interrupt = IO(Output(Bool()))
+
+  val cgra = withClockAndReset(clock = ap_clk, reset = ~ap_rst_n) {
+    Module(new DefualtCGRAFabric(prop))
+  }
+
+  val m_axi_control = withClockAndReset(clock = ap_clk, reset = ~ap_rst_n) {
+    EmuAXILiteMaster(new DefualtCGRAFabric(prop))
+  }
+
+  val s_axi_gmem = withClockAndReset(clock = ap_clk, reset = ~ap_rst_n) {
+    EmuAXISlave(new DefualtCGRAFabric(prop))
+  }
+
+  // memory
+  s_axi_gmem.io.AWVALID := cgra.io.mem.aw.valid
+  cgra.io.mem.aw.ready := s_axi_gmem.io.AWREADY
+  s_axi_gmem.io.AWADDR := cgra.io.mem.aw.bits.addr
+  s_axi_gmem.io.AWID := cgra.io.mem.aw.bits.id
+  s_axi_gmem.io.AWUSER := cgra.io.mem.aw.bits.user
+  s_axi_gmem.io.AWLEN := cgra.io.mem.aw.bits.len
+  s_axi_gmem.io.AWSIZE := cgra.io.mem.aw.bits.size
+  s_axi_gmem.io.AWBURST := cgra.io.mem.aw.bits.burst
+  s_axi_gmem.io.AWLOCK := cgra.io.mem.aw.bits.lock
+  s_axi_gmem.io.AWCACHE := cgra.io.mem.aw.bits.cache
+  s_axi_gmem.io.AWPROT := cgra.io.mem.aw.bits.prot
+  s_axi_gmem.io.AWQOS := cgra.io.mem.aw.bits.qos
+  s_axi_gmem.io.AWREGION := cgra.io.mem.aw.bits.region
+
+  s_axi_gmem.io.WVALID := cgra.io.mem.w.valid
+  cgra.io.mem.w.ready := s_axi_gmem.io.WREADY
+  s_axi_gmem.io.WDATA := cgra.io.mem.w.bits.data
+  s_axi_gmem.io.WSTRB := cgra.io.mem.w.bits.strb
+  s_axi_gmem.io.WLAST := cgra.io.mem.w.bits.last
+  s_axi_gmem.io.WID := cgra.io.mem.w.bits.id
+  s_axi_gmem.io.WUSER := cgra.io.mem.w.bits.user
+
+  cgra.io.mem.b.valid := s_axi_gmem.io.BVALID
+  s_axi_gmem.io.BREADY := cgra.io.mem.b.valid
+  cgra.io.mem.b.bits.resp := s_axi_gmem.io.BRESP
+  cgra.io.mem.b.bits.id := s_axi_gmem.io.BID
+  cgra.io.mem.b.bits.user := s_axi_gmem.io.BUSER
+
+  s_axi_gmem.io.ARVALID := cgra.io.mem.ar.valid
+  cgra.io.mem.ar.ready := s_axi_gmem.io.ARREADY
+  s_axi_gmem.io.ARADDR := cgra.io.mem.ar.bits.addr
+  s_axi_gmem.io.ARID := cgra.io.mem.ar.bits.id
+  s_axi_gmem.io.ARUSER := cgra.io.mem.ar.bits.user
+  s_axi_gmem.io.ARLEN := cgra.io.mem.ar.bits.len
+  s_axi_gmem.io.ARSIZE := cgra.io.mem.ar.bits.size
+  s_axi_gmem.io.ARBURST := cgra.io.mem.ar.bits.burst
+  s_axi_gmem.io.ARLOCK := cgra.io.mem.ar.bits.lock
+  s_axi_gmem.io.ARCACHE := cgra.io.mem.ar.bits.cache
+  s_axi_gmem.io.ARPROT := cgra.io.mem.ar.bits.prot
+  s_axi_gmem.io.ARQOS := cgra.io.mem.ar.bits.qos
+  s_axi_gmem.io.ARREGION := cgra.io.mem.ar.bits.region
+
+  cgra.io.mem.r.valid := s_axi_gmem.io.RVALID
+  s_axi_gmem.io.RREADY := cgra.io.mem.r.ready
+  cgra.io.mem.r.bits.data := s_axi_gmem.io.RDATA
+  cgra.io.mem.r.bits.resp := s_axi_gmem.io.RRESP
+  cgra.io.mem.r.bits.last := s_axi_gmem.io.RLAST
+  cgra.io.mem.r.bits.id := s_axi_gmem.io.RID
+  cgra.io.mem.r.bits.user := s_axi_gmem.io.RUSER
+
+  // host
+  cgra.io.host.aw.valid := m_axi_control.io.AWVALID
+  m_axi_control.io.AWREADY := cgra.io.host.aw.ready
+  cgra.io.host.aw.bits.addr := m_axi_control.io.AWADDR
+
+  cgra.io.host.w.valid := m_axi_control.io.WVALID
+  m_axi_control.io.WREADY := cgra.io.host.w.ready
+  cgra.io.host.w.bits.data := m_axi_control.io.WDATA
+  cgra.io.host.w.bits.strb := m_axi_control.io.WSTRB
+
+  m_axi_control.io.BVALID := cgra.io.host.b.valid
+  cgra.io.host.b.ready := m_axi_control.io.BREADY
+  m_axi_control.io.BRESP := cgra.io.host.b.bits.resp
+
+  cgra.io.host.ar.valid := m_axi_control.io.ARVALID
+  m_axi_control.io.ARREADY := cgra.io.host.ar.ready
+  cgra.io.host.ar.bits.addr := m_axi_control.io.ARADDR
+
+  m_axi_control.io.RVALID := cgra.io.host.r.valid
+  cgra.io.host.r.ready := m_axi_control.io.RREADY
+  m_axi_control.io.RDATA := cgra.io.host.r.bits.data
+  m_axi_control.io.RRESP := cgra.io.host.r.bits.resp
+
+  interrupt := cgra.io.host.interrupt
+
+  override def postprocess(): Unit = {}
+}

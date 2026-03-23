@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:47 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Tue Jan 16 11:14:08 2024
+# Process ID: 10517
+# Current directory: /media/mprl/5C66D7AEC9E9D2F5/fpga/wzz/auto_cgra
+# Command line: vivado
+# Log file: /media/mprl/5C66D7AEC9E9D2F5/fpga/wzz/auto_cgra/vivado.log
+# Journal file: /media/mprl/5C66D7AEC9E9D2F5/fpga/wzz/auto_cgra/vivado.jou
+#-----------------------------------------------------------
+start_gui
+exit
+INFO: [Common 17-206] Exiting Vivado at Tue Jan 16 11:17:00 2024...
